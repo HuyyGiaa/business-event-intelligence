@@ -57,9 +57,13 @@ It verifies:
 
 ## Source rights and P1.2 gate
 
-- [x] Existing P1.1 feasibility findings are retained with VERIFIED / NOT VERIFIED / BLOCKED states.
+- [x] P1.1 findings are updated from official evidence with separate VERIFIED / NOT VERIFIED / BLOCKED states for technical access and rights.
 - [x] RSS and robots availability are not treated as full-text/ML permission.
 - [x] No full-text collection or mass scraping was performed.
+- [x] CafeF, VnExpress and Tuổi Trẻ were audited for historical/live feasibility, rights, attribution/retention, label fit and cross-source overlap.
+- [x] Additional Vietnamese-language candidates were evaluated; the recommendation list is limited to five.
+- [x] A lawful annotation-dataset path requires item-level ownership and explicit collect/store/annotate/train permissions.
+- [x] P1.1 verdict is `P1_1_BLOCKED`: priority publishers lack a full-text annotation/training grant, and the conditional VOA subset is not yet representative.
 - [ ] Owner/legal confirms collection, storage, annotation, and ML-training rights for the exact source/content set.
 - [ ] Owner approves user-agent, request rate, attribution, retention, and takedown behavior.
 - [ ] A rights-approved 50–100 item pilot validates metadata, canonical identity, timestamp parsing, revisions, and cursor overlap.

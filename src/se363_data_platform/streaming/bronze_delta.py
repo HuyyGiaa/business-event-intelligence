@@ -20,8 +20,8 @@ class IngestionConflict(RuntimeError):
     """Raised when one ingestion identity is associated with different payloads."""
 
 
-def merge_bronze_batch(batch: DataFrame, batch_id: int, table_path: str) -> None:
-    """Fail invalid batches and idempotently insert observations by ``ingestion_id``."""
+def validate_bronze_batch(batch: DataFrame, batch_id: int) -> DataFrame:
+    """Validate a P3-A-shaped batch and return its 14 Bronze contract columns."""
 
     invalid = batch.filter(F.col(ERROR_COLUMN).isNotNull())
     invalid_evidence = invalid.select(
@@ -38,7 +38,13 @@ def merge_bronze_batch(batch: DataFrame, batch_id: int, table_path: str) -> None
         )
         raise InvalidBronzeBatch(f"invalid Bronze batch_id={batch_id}: {details}")
 
-    observations = batch.select(*BRONZE_FIELD_NAMES)
+    return batch.select(*BRONZE_FIELD_NAMES)
+
+
+def merge_bronze_batch(batch: DataFrame, batch_id: int, table_path: str) -> None:
+    """Fail invalid batches and idempotently insert observations by ``ingestion_id``."""
+
+    observations = validate_bronze_batch(batch, batch_id)
     if observations.isEmpty():
         return
 

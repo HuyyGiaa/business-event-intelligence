@@ -62,7 +62,7 @@ def normalize_bronze_observation(observation: Mapping[str, Any]) -> dict[str, An
 
     source = str(observation["source"]).strip().lower()
     canonical_url = canonicalize_url(str(observation["original_url"]))
-    published_at = _publication_timestamp(observation.get("published_at_raw"))
+    published_at = publication_timestamp(observation.get("published_at_raw"))
     collected_at = _required_utc_timestamp(observation["collected_at"])
     language = _detect_language(f"{title}\n{content}")
     return {
@@ -98,7 +98,9 @@ def _inline_content(observation: Mapping[str, Any]) -> str:
     return ""
 
 
-def _publication_timestamp(value: Any) -> datetime | None:
+def publication_timestamp(value: Any) -> datetime | None:
+    """Parse a source publication timestamp using the shared Silver semantics."""
+
     if value is None or not str(value).strip():
         return None
     try:
@@ -128,4 +130,8 @@ def _parse_datetime(value: Any) -> datetime:
 
 
 def _detect_language(value: str) -> str:
-    return "vi" if any(character.lower() in VIETNAMESE_MARKERS for character in value) else "und"
+    return (
+        "vi"
+        if any(character.lower() in VIETNAMESE_MARKERS for character in value)
+        else "und"
+    )

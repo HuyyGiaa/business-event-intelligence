@@ -30,6 +30,7 @@ class SilverStreamingConfig:
     source_wait_timeout_seconds: int = 120
     available_now: bool = False
     fail_after_silver_commit: bool = False
+    publish_news_clean: bool = True
 
     def __post_init__(self) -> None:
         for name in (
@@ -56,7 +57,9 @@ class SilverStreamingConfig:
             raise ValueError("source_wait_timeout_seconds must not be negative")
 
 
-def process_silver_batch(batch: DataFrame, batch_id: int, *, config: SilverStreamingConfig) -> None:
+def process_silver_batch(
+    batch: DataFrame, batch_id: int, *, config: SilverStreamingConfig
+) -> None:
     """Commit Silver first, then reconcile Kafka publication acknowledgements."""
 
     affected = commit_silver_batch(batch, batch_id, config.silver_path)
@@ -66,6 +69,8 @@ def process_silver_batch(batch: DataFrame, batch_id: int, *, config: SilverStrea
         raise InjectedPostCommitFailure(
             f"injected failure after Silver batch_id={batch_id} commit and before news.clean"
         )
+    if not config.publish_news_clean:
+        return
     reconcile_news_clean(
         affected,
         silver_path=config.silver_path,
@@ -109,6 +114,11 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser.add_argument("--source-wait-timeout-seconds", type=int, default=120)
     parser.add_argument("--available-now", action="store_true")
     parser.add_argument("--fail-after-silver-commit", action="store_true")
+    parser.add_argument(
+        "--no-publish-news-clean",
+        action="store_true",
+        help="advance Silver/checkpoint without publishing historical rows",
+    )
     options = parser.parse_args(arguments)
     run(
         SilverStreamingConfig(
@@ -121,6 +131,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
             source_wait_timeout_seconds=options.source_wait_timeout_seconds,
             available_now=options.available_now,
             fail_after_silver_commit=options.fail_after_silver_commit,
+            publish_news_clean=not options.no_publish_news_clean,
         )
     )
     return 0

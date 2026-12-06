@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/medallion/gold.event_state_history.schema.json",
+  "title": "gold.event_state_history row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["update_id", "event_id", "event_version", "action", "previous_status", "new_status", "state_snapshot", "updated_at"],
+  "properties": {
+    "update_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "event_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "event_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "action": {"$ref": "../common.schema.json#/$defs/eventAction"},
+    "previous_status": {"oneOf": [{"$ref": "../common.schema.json#/$defs/lifecycleStatus"}, {"type": "null"}]},
+    "new_status": {"$ref": "../common.schema.json#/$defs/lifecycleStatus"},
+    "state_snapshot": {"$ref": "gold.business_events.schema.json"},
+    "updated_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+  }
+}

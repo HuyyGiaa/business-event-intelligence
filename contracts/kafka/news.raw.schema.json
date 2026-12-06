@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/kafka/news.raw.schema.json",
+  "title": "news.raw message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["key", "value"],
+  "properties": {
+    "key": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "value": {"$ref": "../medallion/bronze.news_articles.schema.json"}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/nlp/target_impact_input.schema.json",
+  "title": "Target-aware Impact inference input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "article_version", "title", "clean_content", "target_company_id", "target_company_name"],
+  "properties": {
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "title": {"type": "string", "minLength": 1},
+    "clean_content": {"type": "string", "minLength": 1},
+    "target_company_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "target_company_name": {"$ref": "../common.schema.json#/$defs/nonEmptyString"}
+  }
+}

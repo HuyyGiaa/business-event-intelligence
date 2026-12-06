@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/nlp/event_type_input.schema.json",
+  "title": "Event Type inference input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "article_version", "title", "clean_content"],
+  "properties": {
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "title": {"type": "string", "minLength": 1},
+    "clean_content": {"type": "string", "minLength": 1}
+  }
+}

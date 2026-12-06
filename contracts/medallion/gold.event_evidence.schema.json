@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/medallion/gold.event_evidence.schema.json",
+  "title": "gold.event_evidence row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence_id", "event_id", "article_id", "article_version", "source", "original_url", "evidence_excerpt", "published_at"],
+  "properties": {
+    "evidence_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "event_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "source": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "original_url": {"type": "string", "format": "uri", "minLength": 1},
+    "evidence_excerpt": {"type": ["string", "null"]},
+    "published_at": {"$ref": "../common.schema.json#/$defs/nullableUtcTimestamp"}
+  }
+}

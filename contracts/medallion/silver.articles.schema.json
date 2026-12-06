@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/medallion/silver.articles.schema.json",
+  "title": "silver.articles row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "article_version", "source", "canonical_url", "title", "clean_content", "published_at", "collected_at", "language", "author", "content_hash", "word_count", "published_date", "processing_status"],
+  "properties": {
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "source": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "canonical_url": {"type": "string", "format": "uri", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "clean_content": {"type": "string", "minLength": 1},
+    "published_at": {"$ref": "../common.schema.json#/$defs/nullableUtcTimestamp"},
+    "collected_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
+    "language": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "author": {"type": ["string", "null"]},
+    "content_hash": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "word_count": {"type": "integer", "minimum": 0},
+    "published_date": {"type": ["string", "null"], "format": "date"},
+    "processing_status": {"$ref": "../common.schema.json#/$defs/processingStatus"}
+  }
+}

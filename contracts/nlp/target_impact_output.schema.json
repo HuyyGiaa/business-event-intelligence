@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/nlp/target_impact_output.schema.json",
+  "title": "Target-aware Impact inference output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "article_version", "target_company_id", "target_company_name", "impact", "impact_confidence", "prediction_status", "model_version", "analyzed_at"],
+  "properties": {
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "target_company_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "target_company_name": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "impact": {"oneOf": [{"$ref": "../common.schema.json#/$defs/impact"}, {"type": "null"}]},
+    "impact_confidence": {"oneOf": [{"$ref": "../common.schema.json#/$defs/confidence"}, {"type": "null"}]},
+    "prediction_status": {"$ref": "../common.schema.json#/$defs/predictionStatus"},
+    "model_version": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "analyzed_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+  },
+  "allOf": [
+    {"if": {"properties": {"prediction_status": {"const": "PREDICTED"}}}, "then": {"properties": {"impact": {"$ref": "../common.schema.json#/$defs/impact"}, "impact_confidence": {"$ref": "../common.schema.json#/$defs/confidence"}}}},
+    {"if": {"properties": {"prediction_status": {"const": "NEEDS_REVIEW"}}}, "then": {"properties": {"impact": {"type": "null"}}}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample-001",
+  "article_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "article_version": 2,
+  "target_company_id": "company-a",
+  "target_company_name": "Doanh nghiệp A",
+  "event_type": "business_deal",
+  "impact": "positive",
+  "annotator_id": "annotator-01",
+  "annotation_status": "COMPLETED",
+  "review_status": "AGREED",
+  "guideline_version": "guideline-v1",
+  "evidence_span": "Synthetic evidence only.",
+  "notes": null,
+  "event_group_id": "event-group-001"
+}

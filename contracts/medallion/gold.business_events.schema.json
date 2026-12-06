@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/medallion/gold.business_events.schema.json",
+  "title": "gold.business_events row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "event_type", "companies", "first_seen", "last_seen", "article_count", "source_count", "lifecycle_status", "event_version", "updated_at"],
+  "properties": {
+    "event_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "event_type": {"$ref": "../common.schema.json#/$defs/eventType"},
+    "companies": {"type": "array", "minItems": 1, "items": {"$ref": "../common.schema.json#/$defs/companyImpact"}},
+    "first_seen": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
+    "last_seen": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
+    "article_count": {"type": "integer", "minimum": 1},
+    "source_count": {"type": "integer", "minimum": 1},
+    "lifecycle_status": {"$ref": "../common.schema.json#/$defs/lifecycleStatus"},
+    "event_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "updated_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+  }
+}

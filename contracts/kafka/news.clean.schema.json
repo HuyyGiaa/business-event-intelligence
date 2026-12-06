@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/kafka/news.clean.schema.json",
+  "title": "news.clean message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["key", "value"],
+  "properties": {
+    "key": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "value": {"$ref": "../medallion/silver.articles.schema.json"}
+  }
+}

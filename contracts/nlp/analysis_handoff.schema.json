@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/nlp/analysis_handoff.schema.json",
+  "title": "Internal NLP Worker to Event Matching handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "article_version", "event_type", "event_confidence", "model_version", "analyzed_at", "target_impacts", "embedding"],
+  "properties": {
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "event_type": {"$ref": "../common.schema.json#/$defs/eventType"},
+    "event_confidence": {"$ref": "../common.schema.json#/$defs/confidence"},
+    "model_version": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "analyzed_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
+    "target_impacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_company_id", "target_company_name", "impact", "impact_confidence", "prediction_status"],
+        "properties": {
+          "target_company_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+          "target_company_name": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+          "impact": {"oneOf": [{"$ref": "../common.schema.json#/$defs/impact"}, {"type": "null"}]},
+          "impact_confidence": {"oneOf": [{"$ref": "../common.schema.json#/$defs/confidence"}, {"type": "null"}]},
+          "prediction_status": {"$ref": "../common.schema.json#/$defs/predictionStatus"}
+        }
+      }
+    },
+    "embedding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_version", "dimension", "vector"],
+      "properties": {
+        "model_version": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+        "dimension": {"type": "integer", "minimum": 1},
+        "vector": {"type": "array", "minItems": 1, "items": {"type": "number"}}
+      }
+    }
+  }
+}

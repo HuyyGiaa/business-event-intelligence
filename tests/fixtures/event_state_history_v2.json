@@ -1,0 +1,21 @@
+{
+  "update_id": "update-002",
+  "event_id": "event-001",
+  "event_version": 2,
+  "action": "ARTICLE_ATTACHED",
+  "previous_status": "NEW",
+  "new_status": "DEVELOPING",
+  "state_snapshot": {
+    "event_id": "event-001",
+    "event_type": "business_deal",
+    "companies": [{"company_id": "company-a", "impact": "positive"}],
+    "first_seen": "2026-12-05T01:00:00Z",
+    "last_seen": "2026-12-05T01:00:00Z",
+    "article_count": 1,
+    "source_count": 1,
+    "lifecycle_status": "DEVELOPING",
+    "event_version": 2,
+    "updated_at": "2026-12-05T03:06:00Z"
+  },
+  "updated_at": "2026-12-05T03:06:00Z"
+}

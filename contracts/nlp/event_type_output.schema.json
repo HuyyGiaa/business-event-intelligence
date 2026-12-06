@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/nlp/event_type_output.schema.json",
+  "title": "Event Type inference output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "article_version", "event_type", "event_confidence", "model_version", "analyzed_at"],
+  "properties": {
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "event_type": {"$ref": "../common.schema.json#/$defs/eventType"},
+    "event_confidence": {"$ref": "../common.schema.json#/$defs/confidence"},
+    "model_version": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "analyzed_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+  }
+}

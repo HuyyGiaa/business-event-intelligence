@@ -1,0 +1,13 @@
+{
+  "article_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "article_version": 2,
+  "target_company_id": "company-b",
+  "target_company_name": "Doanh nghiệp B",
+  "event_type": "business_deal",
+  "impact": null,
+  "event_confidence": 0.87,
+  "impact_confidence": 0.42,
+  "prediction_status": "NEEDS_REVIEW",
+  "model_version": "nlp-v1",
+  "analyzed_at": "2026-12-05T03:05:00Z"
+}

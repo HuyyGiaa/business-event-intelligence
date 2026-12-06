@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/medallion/gold.event_membership.schema.json",
+  "title": "gold.event_membership row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "article_version", "event_id", "matching_score", "matching_version", "assigned_at"],
+  "properties": {
+    "article_id": {"$ref": "../common.schema.json#/$defs/sha256"},
+    "article_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+    "event_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "matching_score": {"$ref": "../common.schema.json#/$defs/confidence"},
+    "matching_version": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "assigned_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+  }
+}

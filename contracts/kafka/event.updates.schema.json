@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/kafka/event.updates.schema.json",
+  "title": "event.updates message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["key", "value"],
+  "properties": {
+    "key": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "update_id", "event_id", "event_version", "action", "previous_status", "new_status", "state_snapshot", "article_analyses", "memberships", "evidence", "updated_at"],
+      "properties": {
+        "schema_version": {"const": "1.0.0"},
+        "update_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+        "event_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+        "event_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
+        "action": {"$ref": "../common.schema.json#/$defs/eventAction"},
+        "previous_status": {"oneOf": [{"$ref": "../common.schema.json#/$defs/lifecycleStatus"}, {"type": "null"}]},
+        "new_status": {"$ref": "../common.schema.json#/$defs/lifecycleStatus"},
+        "state_snapshot": {"$ref": "../medallion/gold.business_events.schema.json"},
+        "article_analyses": {"type": "array", "items": {"$ref": "../medallion/gold.article_analysis.schema.json"}},
+        "memberships": {"type": "array", "items": {"$ref": "../medallion/gold.event_membership.schema.json"}},
+        "evidence": {"type": "array", "items": {"$ref": "../medallion/gold.event_evidence.schema.json"}},
+        "updated_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+      }
+    }
+  }
+}

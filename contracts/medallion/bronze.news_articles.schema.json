@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/medallion/bronze.news_articles.schema.json",
+  "title": "bronze.news_articles row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ingestion_id", "source", "source_item_id", "original_url", "raw_title", "raw_content", "raw_html", "raw_object_uri", "published_at_raw", "collected_at", "content_hash", "collector_version", "schema_version", "ingestion_timestamp"],
+  "properties": {
+    "ingestion_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "source": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "source_item_id": {"type": ["string", "null"], "minLength": 1},
+    "original_url": {"type": "string", "format": "uri", "minLength": 1},
+    "raw_title": {"type": ["string", "null"]},
+    "raw_content": {"type": ["string", "null"]},
+    "raw_html": {"type": ["string", "null"]},
+    "raw_object_uri": {"type": ["string", "null"], "format": "uri"},
+    "published_at_raw": {"type": ["string", "null"]},
+    "collected_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
+    "content_hash": {"oneOf": [{"$ref": "../common.schema.json#/$defs/sha256"}, {"type": "null"}]},
+    "collector_version": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
+    "schema_version": {"const": "1.0.0"},
+    "ingestion_timestamp": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+  },
+  "anyOf": [
+    {"properties": {"raw_content": {"type": "string", "minLength": 1}}},
+    {"properties": {"raw_html": {"type": "string", "minLength": 1}}},
+    {"properties": {"raw_object_uri": {"type": "string", "format": "uri", "minLength": 1}}}
+  ]
+}

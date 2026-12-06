@@ -1,0 +1,19 @@
+{
+  "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "value": {
+    "article_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "article_version": 2,
+    "source": "synthetic",
+    "canonical_url": "https://example.invalid/business/source-001",
+    "title": "Doanh nghiệp A ký hợp đồng thử nghiệm",
+    "clean_content": "Dữ liệu tổng hợp đã được cập nhật với một chi tiết mới.",
+    "published_at": "2026-12-05T01:00:00Z",
+    "collected_at": "2026-12-05T03:00:00Z",
+    "language": "vi",
+    "author": null,
+    "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "word_count": 13,
+    "published_date": "2026-12-05",
+    "processing_status": "VALID_REVISED"
+  }
+}

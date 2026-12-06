@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/contracts/common.schema.json",
+  "$defs": {
+    "nonEmptyString": {"type": "string", "minLength": 1},
+    "positiveVersion": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "utcTimestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "nullableUtcTimestamp": {
+      "oneOf": [{"$ref": "#/$defs/utcTimestamp"}, {"type": "null"}]
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "eventType": {
+      "type": "string",
+      "enum": ["earnings", "business_deal", "legal_regulatory", "product_operations", "corporate_change", "other"]
+    },
+    "impact": {"type": "string", "enum": ["positive", "negative", "neutral"]},
+    "predictionStatus": {"type": "string", "enum": ["PREDICTED", "NEEDS_REVIEW"]},
+    "processingStatus": {
+      "type": "string",
+      "enum": ["VALID", "VALID_REVISED", "INVALID", "DUPLICATE", "LATE"]
+    },
+    "lifecycleStatus": {
+      "type": "string",
+      "enum": ["NEW", "DEVELOPING", "CONFIRMED", "CONFLICTING", "STALE", "CLOSED"]
+    },
+    "eventAction": {
+      "type": "string",
+      "enum": ["CREATED", "ARTICLE_ATTACHED", "EVIDENCE_ADDED", "STATUS_CHANGED", "EVENT_REOPENED"]
+    },
+    "annotationStatus": {
+      "type": "string",
+      "enum": ["PENDING", "IN_PROGRESS", "COMPLETED"]
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["NOT_REVIEWED", "AGREED", "NEEDS_ADJUDICATION", "ADJUDICATED"]
+    },
+    "companyImpact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["company_id", "impact"],
+      "properties": {
+        "company_id": {"$ref": "#/$defs/nonEmptyString"},
+        "impact": {"$ref": "#/$defs/impact"}
+      }
+    }
+  }
+}

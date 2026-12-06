@@ -1,0 +1,39 @@
+services:
+  spark-processing:
+    build:
+      context: ../../..
+      dockerfile: infra/docker/spark-processing/Dockerfile
+    image: se363-spark-processing:local
+    command:
+      - --master
+      - local[2]
+      - --packages
+      - io.delta:delta-spark_2.12:3.3.2,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10
+      - --conf
+      - spark.jars.ivy=/opt/spark/ivy
+      - --conf
+      - spark.driver.memory=1g
+      - /opt/se363/src/se363_data_platform/streaming/bronze_app.py
+      - --brokers
+      - redpanda:9092
+      - --table-path
+      - /data/bronze/news_articles
+      - --checkpoint-path
+      - /data/checkpoints/news_raw_to_bronze
+      - --trigger-interval
+      - 2 seconds
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      create-news-raw:
+        condition: service_completed_successfully
+    environment:
+      TZ: UTC
+    volumes:
+      - bronze-data:/data/bronze
+      - checkpoint-data:/data/checkpoints
+    restart: "no"
+
+volumes:
+  bronze-data:
+  checkpoint-data:

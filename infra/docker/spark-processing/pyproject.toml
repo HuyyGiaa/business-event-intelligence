@@ -1,0 +1,29 @@
+[project]
+name = "se363-spark-processing"
+version = "0.1.0"
+description = "SE363 Spark Structured Streaming and Delta Lake runtime"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "delta-spark==3.3.2",
+    "jsonschema>=4.26,<5",
+    "pyspark==3.5.10",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["../../../src"]
+
+[tool.ruff]
+line-length = 100
+src = ["../../../src/se363_data_platform", "../../../tests/data_platform"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2,<10",
+    "ruff>=0.17,<0.18",
+]

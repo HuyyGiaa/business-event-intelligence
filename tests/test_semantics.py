@@ -8,6 +8,7 @@ from se363_contracts.semantics import (
     canonicalize_url,
     content_hash_for,
     count_logical_articles,
+    validate_embedding,
 )
 
 
@@ -113,6 +114,13 @@ class MembershipAndReplayTests(unittest.TestCase):
                 "lifecycle_status": status,
             },
         }
+
+
+class NlpHandoffTests(unittest.TestCase):
+    def test_embedding_dimension_must_match_vector_length(self) -> None:
+        validate_embedding({"model_version": "embedding-v1", "dimension": 3, "vector": [0.1, 0.2, 0.3]})
+        with self.assertRaises(ValueError):
+            validate_embedding({"model_version": "embedding-v1", "dimension": 2, "vector": [0.1, 0.2, 0.3]})
 
 
 if __name__ == "__main__":

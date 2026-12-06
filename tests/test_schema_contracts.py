@@ -75,6 +75,12 @@ class SchemaContractTests(unittest.TestCase):
         validate(schema_path, load_json("tests/fixtures/silver_historical.json"))
         validate(schema_path, load_json("tests/fixtures/silver_live_revision.json"))
 
+    def test_news_clean_only_carries_inference_eligible_revisions(self) -> None:
+        payload = copy.deepcopy(load_json("tests/fixtures/news_clean_message.json"))
+        payload["value"]["processing_status"] = "DUPLICATE"
+        with self.assertRaises(ValidationError):
+            validate("contracts/kafka/news.clean.schema.json", payload)
+
     def test_article_analysis_rejects_aspect(self) -> None:
         payload = load_json("tests/fixtures/article_analysis_predicted.json")
         payload["aspect"] = "finance"
@@ -98,6 +104,35 @@ class SchemaContractTests(unittest.TestCase):
         payload["clean_content"] = "licensed article text must not be copied here"
         with self.assertRaises(ValidationError):
             validate("contracts/annotation.schema.json", payload)
+
+    def test_annotation_keeps_event_type_at_article_grain_and_impacts_by_target(self) -> None:
+        payload = load_json("tests/fixtures/annotation_sample.json")
+        self.assertNotIn("target_company_id", payload)
+        self.assertNotIn("impact", payload)
+        self.assertEqual(2, len(payload["target_impacts"]))
+        validate("contracts/annotation.schema.json", payload)
+
+    def test_event_type_handoff_does_not_require_a_resolved_target(self) -> None:
+        payload = load_json("tests/fixtures/analysis_handoff.json")
+        payload["target_impacts"] = []
+        validate("contracts/nlp/analysis_handoff.schema.json", payload)
+
+    def test_handoff_preserves_impact_abstention(self) -> None:
+        payload = copy.deepcopy(load_json("tests/fixtures/analysis_handoff.json"))
+        payload["target_impacts"][0]["prediction_status"] = "NEEDS_REVIEW"
+        payload["target_impacts"][0]["impact"] = "neutral"
+        with self.assertRaises(ValidationError):
+            validate("contracts/nlp/analysis_handoff.schema.json", payload)
+
+    def test_event_time_range_stays_null_when_publication_times_are_unknown(self) -> None:
+        payload = copy.deepcopy(load_json("tests/fixtures/business_event_v2.json"))
+        payload["first_seen"] = None
+        payload["last_seen"] = None
+        validate("contracts/medallion/gold.business_events.schema.json", payload)
+
+        payload["last_seen"] = "2026-12-05T02:00:00Z"
+        with self.assertRaises(ValidationError):
+            validate("contracts/medallion/gold.business_events.schema.json", payload)
 
     def test_contract_inventory_has_exactly_five_gold_tables_and_three_topics(self) -> None:
         gold = sorted((ROOT / "contracts/medallion").glob("gold.*.schema.json"))

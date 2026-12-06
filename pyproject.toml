@@ -1,0 +1,9 @@
+[project]
+name = "se363-contracts"
+version = "0.1.0"
+description = "P0 executable data contracts for SE363"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["jsonschema>=4.19,<5"]

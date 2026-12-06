@@ -117,6 +117,16 @@ def count_logical_articles(memberships: Iterable[Mapping[str, object]], event_id
     return len({row["article_id"] for row in memberships if row["event_id"] == event_id})
 
 
+def validate_embedding(embedding: Mapping[str, object]) -> None:
+    """Validate the cross-field invariant JSON Schema cannot express."""
+    dimension = embedding.get("dimension")
+    vector = embedding.get("vector")
+    if not isinstance(dimension, int) or isinstance(dimension, bool) or dimension < 1:
+        raise ValueError("embedding dimension must be a positive integer")
+    if not isinstance(vector, list) or len(vector) != dimension:
+        raise ValueError("embedding dimension must equal vector length")
+
+
 def apply_event_update(
     current_state: Mapping[str, object] | None,
     seen_update_ids: frozenset[str],

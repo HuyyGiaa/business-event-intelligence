@@ -7,6 +7,11 @@
   "required": ["key", "value"],
   "properties": {
     "key": {"$ref": "../common.schema.json#/$defs/sha256"},
-    "value": {"$ref": "../medallion/silver.articles.schema.json"}
+    "value": {
+      "allOf": [
+        {"$ref": "../medallion/silver.articles.schema.json"},
+        {"properties": {"processing_status": {"enum": ["VALID", "VALID_REVISED"]}}}
+      ]
+    }
   }
 }

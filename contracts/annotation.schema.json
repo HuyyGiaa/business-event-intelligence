@@ -4,15 +4,25 @@
   "title": "Annotation sample V1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["sample_id", "article_id", "article_version", "target_company_id", "target_company_name", "event_type", "impact", "annotator_id", "annotation_status", "review_status", "guideline_version", "evidence_span", "notes", "event_group_id"],
+  "required": ["sample_id", "article_id", "article_version", "event_type", "target_impacts", "annotator_id", "annotation_status", "review_status", "guideline_version", "evidence_span", "notes", "event_group_id"],
   "properties": {
     "sample_id": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
     "article_id": {"$ref": "common.schema.json#/$defs/sha256"},
     "article_version": {"$ref": "common.schema.json#/$defs/positiveVersion"},
-    "target_company_id": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
-    "target_company_name": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
     "event_type": {"oneOf": [{"$ref": "common.schema.json#/$defs/eventType"}, {"type": "null"}]},
-    "impact": {"oneOf": [{"$ref": "common.schema.json#/$defs/impact"}, {"type": "null"}]},
+    "target_impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_company_id", "target_company_name", "impact"],
+        "properties": {
+          "target_company_id": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+          "target_company_name": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
+          "impact": {"$ref": "common.schema.json#/$defs/impact"}
+        }
+      }
+    },
     "annotator_id": {"$ref": "common.schema.json#/$defs/nonEmptyString"},
     "annotation_status": {"$ref": "common.schema.json#/$defs/annotationStatus"},
     "review_status": {"$ref": "common.schema.json#/$defs/reviewStatus"},
@@ -24,7 +34,7 @@
   "allOf": [
     {
       "if": {"properties": {"annotation_status": {"const": "COMPLETED"}}},
-      "then": {"properties": {"event_type": {"$ref": "common.schema.json#/$defs/eventType"}, "impact": {"$ref": "common.schema.json#/$defs/impact"}}}
+      "then": {"properties": {"event_type": {"$ref": "common.schema.json#/$defs/eventType"}}}
     }
   ]
 }

@@ -14,7 +14,6 @@
     "analyzed_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
     "target_impacts": {
       "type": "array",
-      "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -25,7 +24,22 @@
           "impact": {"oneOf": [{"$ref": "../common.schema.json#/$defs/impact"}, {"type": "null"}]},
           "impact_confidence": {"oneOf": [{"$ref": "../common.schema.json#/$defs/confidence"}, {"type": "null"}]},
           "prediction_status": {"$ref": "../common.schema.json#/$defs/predictionStatus"}
-        }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"prediction_status": {"const": "PREDICTED"}}},
+            "then": {
+              "properties": {
+                "impact": {"$ref": "../common.schema.json#/$defs/impact"},
+                "impact_confidence": {"$ref": "../common.schema.json#/$defs/confidence"}
+              }
+            }
+          },
+          {
+            "if": {"properties": {"prediction_status": {"const": "NEEDS_REVIEW"}}},
+            "then": {"properties": {"impact": {"type": "null"}}}
+          }
+        ]
       }
     },
     "embedding": {

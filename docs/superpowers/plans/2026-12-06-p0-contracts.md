@@ -42,10 +42,10 @@
 - Consumes: owner-approved P0 decisions and source-of-truth fields.
 - Produces: Draft 2020-12 schemas addressed by relative `$ref` paths.
 
-- [ ] Write schema tests for valid fixtures and prohibited Aspect/invalid abstention payloads.
-- [ ] Run tests and observe failure because schemas/fixtures do not exist.
-- [ ] Add the minimal schemas and fixtures.
-- [ ] Run schema tests and require all cases to pass.
+- [x] Write schema tests for valid fixtures and prohibited Aspect/invalid abstention payloads.
+- [x] Run tests and observe failure because schemas/fixtures do not exist.
+- [x] Add the minimal schemas and fixtures.
+- [x] Run schema tests and require all cases to pass.
 
 ### Task 2: Identity, revision, and replay semantics
 
@@ -58,10 +58,10 @@
 - Consumes: Bronze/Silver identity fields, membership records, and event update envelopes from Task 1.
 - Produces: `canonicalize_url`, `article_id_for`, `content_hash_for`, `assign_article_versions`, `count_logical_articles`, and `apply_event_update`.
 
-- [ ] Write tests for canonical identity, duplicate observations, revisions, unique membership counts, replay, stale versions, and gaps.
-- [ ] Run tests and observe missing-module/function failures.
-- [ ] Implement minimal pure functions.
-- [ ] Run all tests and require all cases to pass.
+- [x] Write tests for canonical identity, duplicate observations, revisions, unique membership counts, replay, stale versions, and gaps.
+- [x] Run tests and observe missing-module/function failures.
+- [x] Implement minimal pure functions.
+- [x] Run all tests and require all cases to pass.
 
 ### Task 3: P0 documentation and acceptance evidence
 
@@ -78,8 +78,7 @@
 - Consumes: schemas and tested semantics from Tasks 1-2.
 - Produces: human-readable ownership, provenance, open rights gates, test command, and P1.2 entry conditions.
 
-- [ ] Document exact algorithms, types/nullability, provenance, identities, compatibility, and idempotency.
-- [ ] Retain VERIFIED/NOT VERIFIED/BLOCKED source results and rights restrictions.
-- [ ] Run the full test suite and schema self-check.
-- [ ] Review the complete diff against the acceptance checklist and commit locally.
-
+- [x] Document exact algorithms, types/nullability, provenance, identities, compatibility, and idempotency.
+- [x] Retain VERIFIED/NOT VERIFIED/BLOCKED source results and rights restrictions.
+- [x] Run the full test suite and schema self-check.
+- [x] Review the complete diff against the acceptance checklist and commit locally.

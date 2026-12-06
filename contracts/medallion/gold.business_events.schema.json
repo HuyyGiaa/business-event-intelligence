@@ -9,12 +9,26 @@
     "event_id": {"$ref": "../common.schema.json#/$defs/nonEmptyString"},
     "event_type": {"$ref": "../common.schema.json#/$defs/eventType"},
     "companies": {"type": "array", "minItems": 1, "items": {"$ref": "../common.schema.json#/$defs/companyImpact"}},
-    "first_seen": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
-    "last_seen": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
+    "first_seen": {"$ref": "../common.schema.json#/$defs/nullableUtcTimestamp"},
+    "last_seen": {"$ref": "../common.schema.json#/$defs/nullableUtcTimestamp"},
     "article_count": {"type": "integer", "minimum": 1},
     "source_count": {"type": "integer", "minimum": 1},
     "lifecycle_status": {"$ref": "../common.schema.json#/$defs/lifecycleStatus"},
     "event_version": {"$ref": "../common.schema.json#/$defs/positiveVersion"},
     "updated_at": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
-  }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "first_seen": {"$ref": "../common.schema.json#/$defs/utcTimestamp"},
+        "last_seen": {"$ref": "../common.schema.json#/$defs/utcTimestamp"}
+      }
+    },
+    {
+      "properties": {
+        "first_seen": {"type": "null"},
+        "last_seen": {"type": "null"}
+      }
+    }
+  ]
 }

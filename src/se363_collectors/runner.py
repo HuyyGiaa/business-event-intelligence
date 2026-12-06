@@ -62,13 +62,28 @@ class HistoricalCollector:
         discoveries: list[dict[str, object]] = []
         for article in selected:
             article_id = article_id_for(article.source, article.url)
-            if self._state.was_discovered(source, category, article_id):
+            metadata_hash = content_hash_for(article.title or "", article.summary or "")
+            was_discovered = self._state.was_discovered(source, category, article_id)
+            if (
+                self._state.discovery_hash(source, category, article_id)
+                == metadata_hash
+            ):
                 continue
+            disposition = (
+                "METADATA_CHANGED" if was_discovered else "DISCOVERED_METADATA_ONLY"
+            )
             published_at = (
                 _utc_iso(article.published_at) if article.published_at else None
             )
-            self._state.record_discovery(source, category, article_id, published_at)
-            discoveries.append(_discovery_record(article, article_id))
+            self._state.record_discovery(
+                source,
+                category,
+                article_id,
+                published_at,
+                metadata_hash=metadata_hash,
+                processing_disposition=disposition,
+            )
+            discoveries.append(_discovery_record(article, article_id, disposition))
         return discoveries
 
     def collect_fixtures(
@@ -93,7 +108,15 @@ class HistoricalCollector:
             published_at = (
                 _utc_iso(article.published_at) if article.published_at else None
             )
-            self._state.record_discovery(source, category, article_id, published_at)
+            self._state.record_discovery(
+                source,
+                category,
+                article_id,
+                published_at,
+                metadata_hash=content_hash_for(
+                    article.title or "", article.summary or ""
+                ),
+            )
             extracted = adapter.extract(article_loader(article))
             content_hash = content_hash_for(extracted.title, extracted.content)
             if (
@@ -154,7 +177,9 @@ class HistoricalCollector:
         return selected[: bounds.max_articles], missing_timestamp
 
 
-def _discovery_record(article: DiscoveredArticle, article_id: str) -> dict[str, object]:
+def _discovery_record(
+    article: DiscoveredArticle, article_id: str, disposition: str
+) -> dict[str, object]:
     return {
         "source": article.source,
         "category": article.category,
@@ -169,6 +194,7 @@ def _discovery_record(article: DiscoveredArticle, article_id: str) -> dict[str, 
         if article.published_at
         else None,
         "rights_scope": "METADATA_DISCOVERY_ONLY",
+        "processing_disposition": disposition,
     }
 
 

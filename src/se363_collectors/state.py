@@ -38,9 +38,17 @@ class JsonStateStore:
         category: str,
         article_id: str,
         published_at: str | None,
+        *,
+        metadata_hash: str | None = None,
+        processing_disposition: str = "DISCOVERED_METADATA_ONLY",
     ) -> None:
         feed = self._feed(source, category)
-        feed["discovered"][article_id] = {"published_at": published_at}
+        feed["discovered"][article_id] = {
+            "published_at": published_at,
+            "metadata_hash": metadata_hash,
+            "rights_scope": "METADATA_DISCOVERY_ONLY",
+            "processing_disposition": processing_disposition,
+        }
         candidate = {"published_at": published_at, "article_id": article_id}
         if published_at is not None and self._cursor_key(candidate) > self._cursor_key(
             feed.get("cursor")
@@ -51,6 +59,14 @@ class JsonStateStore:
     def was_discovered(self, source: str, category: str, article_id: str) -> bool:
         feed = self._feed(source, category, create=False)
         return article_id in feed.get("discovered", {})
+
+    def discovery_hash(self, source: str, category: str, article_id: str) -> str | None:
+        feed = self._feed(source, category, create=False)
+        discovery = feed.get("discovered", {}).get(article_id)
+        if not discovery:
+            return None
+        value = discovery.get("metadata_hash")
+        return str(value) if value else None
 
     def reserve_observation(
         self,
@@ -113,6 +129,59 @@ class JsonStateStore:
         )
         return str(observation["status"]) if observation else None
 
+    def publication_status(
+        self,
+        source: str,
+        category: str,
+        article_id: str,
+        content_hash: str,
+        topic: str,
+    ) -> str | None:
+        feed = self._feed(source, category, create=False)
+        publication = (
+            feed.get("publications", {})
+            .get(topic, {})
+            .get("records", {})
+            .get(self._observation_key(article_id, content_hash))
+        )
+        return str(publication["status"]) if publication else None
+
+    def publication_cursor(
+        self, source: str, category: str, topic: str
+    ) -> dict[str, str] | None:
+        feed = self._feed(source, category, create=False)
+        cursor = feed.get("publications", {}).get(topic, {}).get("cursor")
+        return dict(cursor) if cursor else None
+
+    def acknowledge_publication(
+        self,
+        source: str,
+        category: str,
+        article_id: str,
+        content_hash: str,
+        topic: str,
+        published_at: str | None = None,
+    ) -> None:
+        feed = self._feed(source, category)
+        key = self._observation_key(article_id, content_hash)
+        if key not in feed["observations"]:
+            raise StateError(f"cannot publish unreserved observation: {key}")
+        publications = feed["publications"].setdefault(
+            topic, {"cursor": None, "records": {}}
+        )
+        records = publications["records"]
+        changed = records.get(key, {}).get("status") != "ACKNOWLEDGED"
+        if changed:
+            records[key] = {"status": "ACKNOWLEDGED"}
+        candidate = {"published_at": published_at, "article_id": article_id}
+        if published_at is not None and self._cursor_key(candidate) > self._cursor_key(
+            publications.get("cursor")
+        ):
+            publications["cursor"] = candidate
+            changed = True
+        if changed:
+            self._write()
+
     def _load(self) -> dict[str, Any]:
         if not self.path.exists():
             return {"version": 1, "feeds": {}}
@@ -136,8 +205,15 @@ class JsonStateStore:
         if key not in feeds:
             if not create:
                 return {}
-            feeds[key] = {"cursor": None, "discovered": {}, "observations": {}}
-        return feeds[key]
+            feeds[key] = {
+                "cursor": None,
+                "discovered": {},
+                "observations": {},
+                "publications": {},
+            }
+        feed = feeds[key]
+        feed.setdefault("publications", {})
+        return feed
 
     def _write(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)

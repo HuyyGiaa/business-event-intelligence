@@ -66,7 +66,11 @@ def build_bronze_observation(
 
 
 def validate_bronze(record: Mapping[str, Any]) -> None:
-    with BRONZE_SCHEMA_PATH.open(encoding="utf-8") as handle:
+    validate_contract(BRONZE_SCHEMA_PATH, record)
+
+
+def validate_contract(schema_path: Path, record: Mapping[str, Any]) -> None:
+    with schema_path.open(encoding="utf-8") as handle:
         schema = json.load(handle)
     validator_class = validators.validator_for(schema)
     validator_class.check_schema(schema)

@@ -13,10 +13,16 @@ Status: implemented P0 draft, 06/12/2026. The only approved topics are `news.raw
 ## `news.raw`
 
 - Purpose: Collector to Bronze ingestion.
-- Key: `ingestion_id`.
+- Key: stable `article_id`, computed by `se363_contracts.semantics.article_id_for`
+  from normalized `source` and canonical URL. All observations and revisions of one
+  logical article therefore share a partition key.
 - Value: `schema_version` plus one complete `bronze.news_articles` observation.
-- Identity: a new source observation gets a new `ingestion_id`; retries of that same observation reuse it.
-- Delivery: duplicate deliveries of the same `ingestion_id` are idempotent writes. A distinct observation of the same article is retained in Bronze even when content is unchanged.
+- Identity: the key identifies the logical article. A new source observation gets a new
+  `ingestion_id`; retries of that same observation reuse it. `ingestion_id` and
+  `source_item_id` are never used as the Kafka key.
+- Delivery: duplicate physical deliveries are allowed. Downstream Bronze writes treat a repeated
+  `ingestion_id` idempotently; a distinct observation of the same article is retained even when
+  content is unchanged.
 - Ordering: no cross-observation ordering guarantee is required. Bronze uses `collected_at` and `ingestion_id` for deterministic processing.
 - Rights gate: `raw_content`/`raw_html` may be populated only for sources and uses with verified permission.
 

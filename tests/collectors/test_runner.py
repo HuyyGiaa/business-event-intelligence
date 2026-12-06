@@ -164,6 +164,36 @@ def test_metadata_discovery_is_incremental_but_does_not_create_observations(
     )
 
 
+def test_metadata_discovery_emits_changed_item_without_marking_it_published(
+    tmp_path: Path,
+) -> None:
+    collector, state, _ = _collector(tmp_path)
+    bounds = CollectionBounds(date(2026, 12, 4), date(2026, 12, 5), 10)
+    original = (FIXTURES / "sample.rss").read_bytes()
+    changed = original.replace(
+        "Tóm tắt bài thứ hai.".encode(), "Tóm tắt đã cập nhật.".encode()
+    )
+
+    first = collector.discover("vnexpress", "kinh-doanh", original, bounds)
+    second = collector.discover("vnexpress", "kinh-doanh", changed, bounds)
+
+    assert len(first) == 2
+    assert len(second) == 1
+    assert second[0]["article_id"] == first[1]["article_id"]
+    assert second[0]["processing_disposition"] == "METADATA_CHANGED"
+    assert second[0]["rights_scope"] == "METADATA_DISCOVERY_ONLY"
+    assert (
+        state.publication_status(
+            "vnexpress",
+            "kinh-doanh",
+            second[0]["article_id"],
+            "any-content-hash",
+            "news.raw",
+        )
+        is None
+    )
+
+
 def test_jsonl_sink_rejects_same_ingestion_id_with_different_payload(
     tmp_path: Path,
 ) -> None:

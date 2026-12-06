@@ -1,9 +1,10 @@
 [project]
 name = "se363-collectors"
 version = "0.1.0"
-description = "SE363 historical news collector runtime"
+description = "SE363 historical and live news collector runtime"
 requires-python = ">=3.11,<3.14"
 dependencies = [
+    "confluent-kafka>=2.12,<3",
     "feedparser>=6.0.14",
     "httpx>=0.29.0",
     "jsonschema>=4.26.0",

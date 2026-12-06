@@ -7,6 +7,8 @@ from urllib.parse import unquote, urlparse
 from jsonschema import FormatChecker, ValidationError, validators
 from referencing import Registry, Resource
 
+from se363_contracts.semantics import article_id_for
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,6 +76,16 @@ class SchemaContractTests(unittest.TestCase):
         schema_path = "contracts/medallion/silver.articles.schema.json"
         validate(schema_path, load_json("tests/fixtures/silver_historical.json"))
         validate(schema_path, load_json("tests/fixtures/silver_live_revision.json"))
+
+    def test_news_raw_key_is_the_stable_article_identity(self) -> None:
+        message = load_json("tests/fixtures/news_raw_message.json")
+        value = message["value"]
+
+        self.assertEqual(
+            article_id_for(value["source"], value["original_url"]), message["key"]
+        )
+        self.assertNotEqual(value["ingestion_id"], message["key"])
+        self.assertNotEqual(value["source_item_id"], message["key"])
 
     def test_news_clean_only_carries_inference_eligible_revisions(self) -> None:
         payload = copy.deepcopy(load_json("tests/fixtures/news_clean_message.json"))

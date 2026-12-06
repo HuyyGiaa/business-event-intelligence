@@ -1,7 +1,11 @@
 import json
 from pathlib import Path
 
+import pytest
+
+from se363_collectors import cli
 from se363_collectors.cli import main
+from se363_collectors.kafka import PublishReceipt
 from se363_contracts.semantics import article_id_for
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -89,3 +93,93 @@ def test_collect_fixtures_cli_writes_bronze_records(
     assert len(rows) == 2
     assert {row["schema_version"] for row in rows} == {"1.0.0"}
     assert "emitted=2" in captured.err
+
+
+def test_poll_live_cli_runs_metadata_only_without_publication(
+    tmp_path: Path, capsys: object
+) -> None:
+    state_path = tmp_path / "state.json"
+
+    exit_code = main(
+        [
+            "poll-live",
+            "--source",
+            "vnexpress",
+            "--category",
+            "kinh-doanh",
+            "--max-articles",
+            "10",
+            "--poll-interval",
+            "0.001",
+            "--max-cycles",
+            "1",
+            "--state",
+            str(state_path),
+            "--rss-file",
+            str(FIXTURES / "sample.rss"),
+        ]
+    )
+
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    assert exit_code == 0
+    assert "rights_scope" in captured.out
+    assert "published=0" in captured.err
+    assert state["feeds"]["vnexpress:kinh-doanh"]["observations"] == {}
+    assert state["feeds"]["vnexpress:kinh-doanh"]["publications"] == {}
+
+
+def test_publish_fixtures_cli_uses_acknowledged_kafka_path(
+    tmp_path: Path, capsys: object, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    article_dir = tmp_path / "articles"
+    article_dir.mkdir()
+    html = (FIXTURES / "vnexpress_article.html").read_text(encoding="utf-8")
+    for url in (
+        "https://example.invalid/business/source-001",
+        "https://example.invalid/business/source-002?utm_source=rss",
+    ):
+        (article_dir / f"{article_id_for('vnexpress', url)}.html").write_text(
+            html, encoding="utf-8"
+        )
+
+    class Transport:
+        def __init__(self, **_: object) -> None:
+            self.calls: list[bytes] = []
+
+        def send(
+            self, *, topic: str, key: bytes, value: bytes, timeout_seconds: float
+        ) -> PublishReceipt:
+            self.calls.append(value)
+            return PublishReceipt(topic=topic, partition=0, offset=len(self.calls) - 1)
+
+        def close(self, timeout_seconds: float) -> None:
+            return None
+
+    transport = Transport()
+    monkeypatch.setattr(cli, "ConfluentKafkaTransport", lambda **_: transport)
+
+    exit_code = main(
+        [
+            "publish-fixtures",
+            "--source",
+            "vnexpress",
+            "--category",
+            "kinh-doanh",
+            "--max-articles",
+            "10",
+            "--state",
+            str(tmp_path / "state.json"),
+            "--rss-file",
+            str(FIXTURES / "sample.rss"),
+            "--article-dir",
+            str(article_dir),
+            "--brokers",
+            "redpanda.invalid:9092",
+        ]
+    )
+
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    assert exit_code == 0
+    assert len(transport.calls) == 2
+    assert "published=2" in captured.err

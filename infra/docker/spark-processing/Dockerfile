@@ -12,13 +12,14 @@ COPY infra/docker/spark-processing/pyproject.toml infra/docker/spark-processing/
 RUN uv sync --project /opt/se363/runtime --locked --no-dev --no-install-package pyspark
 
 COPY infra/docker/spark-processing/warm_jars.py /opt/se363/runtime/warm_jars.py
-RUN mkdir -p /opt/spark/ivy /data/bronze /data/checkpoints \
+RUN mkdir -p /opt/spark/ivy /data/bronze /data/silver /data/state /data/checkpoints \
     && /opt/spark/bin/spark-submit \
        --master local[1] \
        --packages io.delta:delta-spark_2.12:3.3.2,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10 \
        --conf spark.jars.ivy=/opt/spark/ivy \
        /opt/se363/runtime/warm_jars.py \
-    && chown -R spark:spark /opt/se363 /opt/spark/ivy /data/bronze /data/checkpoints
+    && chown -R spark:spark \
+       /opt/se363 /opt/spark/ivy /data/bronze /data/silver /data/state /data/checkpoints
 
 COPY --chown=spark:spark src /opt/se363/src
 COPY --chown=spark:spark contracts /opt/se363/contracts

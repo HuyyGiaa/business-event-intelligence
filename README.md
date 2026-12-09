@@ -27,3 +27,4 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
 No news article full text is included. Candidate-source rights remain blocked until explicit collection, storage, and ML-use permission is verified.
+# business-event-intelligence

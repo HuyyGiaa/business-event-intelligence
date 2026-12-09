@@ -1,12 +1,16 @@
-"""Registry for the three approved P1.2A source adapters."""
+"""Registry for metadata-only and permission-gated source adapters."""
 
 from se363_collectors.extraction import SourceAdapter
 
 from .cafef import ADAPTER as CAFEF
 from .tuoitre import ADAPTER as TUOITRE
 from .vnexpress import ADAPTER as VNEXPRESS
+from .voa import ADAPTER as VOA
+from .worldbank import ADAPTER as WORLDBANK
 
-_ADAPTERS = {adapter.source: adapter for adapter in (CAFEF, VNEXPRESS, TUOITRE)}
+_ADAPTERS = {
+    adapter.source: adapter for adapter in (CAFEF, VNEXPRESS, TUOITRE, VOA, WORLDBANK)
+}
 
 
 def get_source_adapter(source: str) -> SourceAdapter:

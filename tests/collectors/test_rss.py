@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from pathlib import Path
 
-from se363_collectors.rss import parse_rss
+from se363_collectors.rss import parse_published_at, parse_rss
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -30,3 +30,9 @@ def test_parse_rss_keeps_missing_or_invalid_timestamp_nullable() -> None:
 
     assert article.published_at is None
     assert article.published_at_raw == "not-a-date"
+
+
+def test_naive_vietnamese_rss_timestamp_uses_publisher_timezone() -> None:
+    assert parse_published_at("12/10/2026 12:53:00 AM") == datetime(
+        2026, 12, 9, 17, 53, tzinfo=UTC
+    )

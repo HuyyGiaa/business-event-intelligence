@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
 import feedparser
 from dateutil import parser as date_parser
@@ -11,6 +12,8 @@ from selectolax.lexbor import LexborHTMLParser
 from se363_contracts.semantics import normalize_text
 
 from .models import DiscoveredArticle
+
+PUBLISHER_TIMEZONE = ZoneInfo("Asia/Ho_Chi_Minh")
 
 
 def parse_published_at(raw: str | None) -> datetime | None:
@@ -21,7 +24,7 @@ def parse_published_at(raw: str | None) -> datetime | None:
     except (OverflowError, TypeError, ValueError):
         return None
     if parsed.utcoffset() is None:
-        return None
+        parsed = parsed.replace(tzinfo=PUBLISHER_TIMEZONE)
     return parsed.astimezone(UTC)
 
 

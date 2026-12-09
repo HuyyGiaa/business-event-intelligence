@@ -10,6 +10,8 @@ from zoneinfo import ZoneInfo
 from se363_contracts.semantics import article_id_for, canonicalize_url, content_hash_for
 
 from .bronze import build_bronze_observation
+from .extraction import ExtractionError
+from .http import ArticleFetcher
 from .models import DiscoveredArticle
 from .output import JsonlSink
 from .rss import parse_rss
@@ -37,6 +39,13 @@ class CollectionResult:
     emitted: int
     skipped_committed: int
     skipped_missing_timestamp: int
+
+
+@dataclass(frozen=True)
+class RemoteCollectionResult:
+    emitted: int
+    skipped_committed: int
+    failed_extraction: int
 
 
 class HistoricalCollector:
@@ -147,6 +156,78 @@ class HistoricalCollector:
             emitted=emitted,
             skipped_committed=skipped_committed,
             skipped_missing_timestamp=missing_timestamp,
+        )
+
+    def collect_remote(
+        self,
+        source: str,
+        category: str,
+        articles: list[DiscoveredArticle] | tuple[DiscoveredArticle, ...],
+        fetcher: ArticleFetcher,
+    ) -> RemoteCollectionResult:
+        adapter = get_source_adapter(source)
+        if self._sink is None:
+            raise ValueError("remote collection requires a Bronze output sink")
+        for article in articles:
+            if article.source != source or article.category != category:
+                raise ValueError(
+                    "remote article source/category does not match collection"
+                )
+        fetched = fetcher.fetch_many(articles, adapter)
+        emitted = 0
+        skipped_committed = 0
+        failed_extraction = 0
+        for item in fetched:
+            article = item.article
+            article_id = article_id_for(article.source, article.url)
+            published_at = (
+                _utc_iso(article.published_at) if article.published_at else None
+            )
+            self._state.record_discovery(
+                source,
+                category,
+                article_id,
+                published_at,
+                metadata_hash=content_hash_for(
+                    article.title or "", article.summary or ""
+                ),
+                processing_disposition="FULL_TEXT_FETCHED",
+            )
+            try:
+                extracted = adapter.extract_network(item.html)
+            except ExtractionError:
+                failed_extraction += 1
+                continue
+            content_hash = content_hash_for(extracted.title, extracted.content)
+            if (
+                self._state.observation_status(
+                    source, category, article_id, content_hash
+                )
+                == "COMMITTED"
+            ):
+                skipped_committed += 1
+                continue
+            reservation = self._state.reserve_observation(
+                source,
+                category,
+                article_id,
+                content_hash,
+                collected_at=self._clock(),
+            )
+            prepared = build_bronze_observation(
+                discovered=article,
+                extracted=extracted,
+                ingestion_id=reservation.ingestion_id,
+                collected_at=reservation.collected_at,
+                collector_version="0.2.0",
+            )
+            self._sink.write(prepared.record)
+            self._state.commit_observation(source, category, article_id, content_hash)
+            emitted += 1
+        return RemoteCollectionResult(
+            emitted=emitted,
+            skipped_committed=skipped_committed,
+            failed_extraction=failed_extraction,
         )
 
     @staticmethod

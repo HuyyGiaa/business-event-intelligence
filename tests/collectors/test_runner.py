@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from se363_collectors.http import FetchedArticle
+from se363_collectors.models import DiscoveredArticle
 from se363_collectors.output import JsonlSink, OutputConflict
 from se363_collectors.runner import CollectionBounds, HistoricalCollector
 from se363_collectors.state import JsonStateStore
@@ -209,3 +211,101 @@ def test_collection_bounds_reject_invalid_range_and_limit() -> None:
         CollectionBounds(date(2026, 12, 6), date(2026, 12, 5), 10)
     with pytest.raises(ValueError, match="max_articles"):
         CollectionBounds(date(2026, 12, 5), date(2026, 12, 5), 0)
+
+
+def _worldbank_article(identifier: str) -> DiscoveredArticle:
+    return DiscoveredArticle(
+        source="worldbank",
+        category="vietnamese-press-releases",
+        source_item_id=identifier,
+        url=f"https://www.worldbank.org/vi/news/press-release/2026/12/09/{identifier}",
+        title="Tin kinh tế Việt Nam",
+        summary="Thông tin kinh tế.",
+        published_at_raw="2026-12-09T03:31:17Z",
+        published_at=datetime(2026, 12, 9, 3, 31, 17, tzinfo=UTC),
+    )
+
+
+def _worldbank_html(title: str, content: str) -> str:
+    return f"""
+    <html><main><div></div><div>
+      <div class="news-metadata"><div><div>jcrtitle</div><div>{title}</div></div></div>
+      <div class="custom-text"><div></div><div>{content}</div></div>
+    </div></main></html>
+    """
+
+
+def test_remote_collection_emits_valid_articles_and_reports_extraction_failures(
+    tmp_path: Path,
+) -> None:
+    collector, _, output = _collector(tmp_path)
+    first = _worldbank_article("valid")
+    second = _worldbank_article("invalid")
+    valid_content = (
+        "Kinh tế Việt Nam tiếp tục tăng trưởng nhờ đầu tư, xuất khẩu và năng suất của "
+        "doanh nghiệp trong nước. Báo cáo đề xuất phát triển thị trường vốn, củng cố "
+        "hệ thống ngân hàng và tạo thêm nhiều việc làm có chất lượng trong dài hạn."
+    )
+
+    class Fetcher:
+        def fetch_many(self, articles, adapter):
+            del adapter
+            return [
+                FetchedArticle(
+                    article=articles[0],
+                    html=_worldbank_html("Báo cáo kinh tế Việt Nam", valid_content),
+                ),
+                FetchedArticle(
+                    article=articles[1],
+                    html=_worldbank_html("Tin lỗi", "Quá ngắn."),
+                ),
+            ]
+
+    result = collector.collect_remote(
+        "worldbank",
+        "vietnamese-press-releases",
+        [first, second],
+        Fetcher(),
+    )
+
+    rows = [
+        json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()
+    ]
+    assert result.emitted == 1
+    assert result.failed_extraction == 1
+    assert result.skipped_committed == 0
+    assert rows[0]["source"] == "worldbank"
+    assert rows[0]["source_item_id"] == "valid"
+    assert rows[0]["raw_content"] == valid_content
+
+
+def test_remote_collection_replay_is_idempotent(tmp_path: Path) -> None:
+    collector, _, output = _collector(tmp_path)
+    article = _worldbank_article("replay")
+    content = (
+        "Ngân hàng Thế giới công bố một báo cáo dài về đầu tư, thương mại và năng suất "
+        "doanh nghiệp tại Việt Nam. Nội dung này đủ dài để vượt qua kiểm tra chất lượng "
+        "và tạo một quan sát Bronze hợp lệ cho bài kiểm thử phát lại."
+    )
+
+    class Fetcher:
+        def fetch_many(self, articles, adapter):
+            del adapter
+            return [
+                FetchedArticle(
+                    article=articles[0],
+                    html=_worldbank_html("Báo cáo đầu tư Việt Nam", content),
+                )
+            ]
+
+    first = collector.collect_remote(
+        "worldbank", "vietnamese-press-releases", [article], Fetcher()
+    )
+    replay = collector.collect_remote(
+        "worldbank", "vietnamese-press-releases", [article], Fetcher()
+    )
+
+    assert first.emitted == 1
+    assert replay.emitted == 0
+    assert replay.skipped_committed == 1
+    assert len(output.read_text(encoding="utf-8").splitlines()) == 1

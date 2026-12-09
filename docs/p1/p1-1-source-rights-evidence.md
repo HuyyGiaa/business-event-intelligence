@@ -2,6 +2,9 @@
 
 Evidence date: 06/12/2026 (Asia/Ho_Chi_Minh). Scope: Historical Corpus and Live Ingestion feasibility only. No production crawler, full-text download, mass scraping or P1.2 work was performed.
 
+P1.2B implementation addendum date: 10/12/2026. The World Bank educational-use pilot and VOA
+availability check described below were performed after the original audit.
+
 ## Decision rule
 
 An item may enter an annotation/training corpus only when evidence covers all four actions: collection, storage, annotation/derivative labels, and model training. Public visibility, RSS, a sitemap, `robots.txt`, an attribution footer, or the absence of a prohibition is insufficient.
@@ -48,6 +51,26 @@ Required evidence to unblock: entity-eligibility confirmation plus a separate wr
 - **VERIFIED — rights:** VOA's [copyright statement](https://www.voatiengviet.com/p/3943.html) places material produced exclusively by VOA in the public domain and requests VOA credit.
 - **BLOCKED — exclusions:** the same statement excludes third-party/licensed content and AP material. Blog, contributor, user-submitted, wire, photo and multimedia content cannot be presumed public domain.
 - **Fit risk:** likely too few Vietnamese target-company events for a representative dataset. It is suitable for a small, manually rights-reviewed seed only.
+- **P1.2B availability result:** the configured Vietnamese RSS hostname did not resolve from the
+  execution environment, and the corresponding `voanews.com` API path returned no items. The
+  provenance-enforcing adapter is implemented and fixture-tested, but the pilot collected zero
+  VOA articles. No third-party item was downloaded or accepted.
+
+### World Bank Vietnamese press releases — coursework pilot
+
+- **VERIFIED — discovery:** the official World Bank search API exposes bounded Vietnamese press
+  release results with canonical URL, title, description, publication timestamp and identifier.
+- **VERIFIED — narrow reuse basis:** the official
+  [terms and conditions](https://www.worldbank.org/ext/en/legal/terms-conditions) authorize
+  personal, educational and noncommercial use with attribution, subject to the stated exclusions.
+  This is the basis for the local SE363 coursework pilot, not a general-purpose corpus license.
+- **IMPLEMENTED — controls:** requests are bounded, robots-aware, host-restricted, rate-limited,
+  retried with bounded backoff, response-size limited and validated before P0 Bronze emission.
+- **PILOT RESULT (10/12/2026):** 32 of 32 selected Vietnamese press releases extracted
+  successfully; generated content remains under ignored local `data/` storage. The unchanged P3-C
+  path produced 32 Bronze observations and 32 valid Vietnamese Silver revisions.
+- **LIMIT:** attribution remains mandatory, generated text must not be committed, and this grant
+  does not authorize CafeF, VnExpress, Tuổi Trẻ or unrelated third-party content.
 
 ### Báo Điện tử Chính phủ / Cổng TTĐT Chính phủ
 

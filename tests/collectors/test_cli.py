@@ -183,3 +183,65 @@ def test_publish_fixtures_cli_uses_acknowledged_kafka_path(
     assert exit_code == 0
     assert len(transport.calls) == 2
     assert "published=2" in captured.err
+
+
+def test_collect_remote_rejects_unapproved_target_before_article_http(
+    tmp_path: Path,
+) -> None:
+    with pytest.raises(ValueError, match="currently available only"):
+        main(
+            [
+                "collect-remote",
+                "--source",
+                "vnexpress",
+                "--category",
+                "kinh-doanh",
+                "--start-date",
+                "2026-12-01",
+                "--end-date",
+                "2026-12-10",
+                "--max-articles",
+                "10",
+                "--state",
+                str(tmp_path / "state.json"),
+                "--output",
+                str(tmp_path / "bronze.jsonl"),
+            ]
+        )
+
+    assert not (tmp_path / "bronze.jsonl").exists()
+
+
+def test_quality_report_cli_writes_local_report(tmp_path: Path) -> None:
+    bronze = tmp_path / "bronze.jsonl"
+    bronze.write_text(
+        json.dumps(
+            {
+                "ingestion_id": "i1",
+                "source": "worldbank",
+                "original_url": "https://example.test/a",
+                "content_hash": "h1",
+                "raw_title": "Tin",
+                "raw_content": "Nội dung",
+                "published_at_raw": "2026-12-09T00:00:00Z",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    report_path = tmp_path / "quality.json"
+
+    assert (
+        main(
+            [
+                "quality-report",
+                "--input",
+                str(bronze),
+                "--output",
+                str(report_path),
+            ]
+        )
+        == 0
+    )
+
+    assert json.loads(report_path.read_text(encoding="utf-8"))["article_count"] == 1

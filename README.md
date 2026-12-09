@@ -25,12 +25,13 @@ share the same contracts, identity rules, Bronze writer, and Silver processor.
 
 - P0 — executable JSON Schemas, identity/versioning semantics, and synthetic fixtures.
 - P1.2A — rights-gated collector runtime and source adapters.
+- P1.2B — permission-gated real HTTP/archive collection and live full-text publication.
 - P2 — local Redpanda `news.raw` ingestion with retry and acknowledgement state.
 - P3-A — Spark Structured Streaming to Bronze Delta.
 - P3-B — canonical Silver revisions and acknowledgement-aware `news.clean` publication.
 - P3-C — bounded historical batch processing and exact 14-field batch/streaming parity.
 
-Not yet implemented: P1.2B authorized publisher full-text corpus, P4 annotation dataset, NLP
+Not yet implemented: authorized CafeF/VnExpress/Tuổi Trẻ full-text collection, P4 annotation dataset, NLP
 training/inference, Event Matching/Fusion, Gold and PostgreSQL serving, agents, or production
 deployment.
 
@@ -71,10 +72,13 @@ The opt-in real integrations and their isolated-state commands are documented in
 
 Contract definitions and phase context are in [P0 data contracts](docs/p0/data-contracts-v1.md),
 [Kafka topic contracts](docs/p0/kafka-topic-contracts.md), and the
-[P1.2A collector runbook](docs/p1/p1-2a-historical-collector.md).
+[P1.2A collector runbook](docs/p1/p1-2a-historical-collector.md). Permission-gated real collection
+is documented in the [P1.2B runbook](docs/p1/p1-2b-real-news-collection.md).
 
 ## Source rights
 
-Synthetic integration is complete. Rights to collect, store, annotate, and train on publisher
-full text have not been established, so P1.2B remains blocked. Do not collect or use publisher
-content beyond the permissions recorded in the source-rights documentation.
+CafeF, VnExpress, and Tuổi Trẻ remain metadata-only: full-text corpus rights have not been
+established. Real full-text collection is enabled only per adapter after a documented grant; the
+coursework pilot uses World Bank Vietnamese press releases under its educational,
+noncommercial-use terms. Do not use collected text beyond the source-specific permissions in the
+source-rights documentation.

@@ -13,11 +13,13 @@ from pathlib import Path
 
 from se363_contracts.semantics import article_id_for
 
-from .http import HttpFetcher
+from .archive import WorldBankArchiveDiscovery, WorldBankSearchClient
+from .http import ArticleFetcher, HttpFetcher
 from .kafka import ConfluentKafkaTransport, NewsRawProducer
 from .live import LiveNewsIngestion, PollingLoop, RetryingRssFetcher
 from .models import DiscoveredArticle
 from .output import JsonlSink
+from .quality import build_quality_report
 from .runner import CollectionBounds, HistoricalCollector
 from .sources import get_source_adapter, source_names
 from .state import JsonStateStore
@@ -31,6 +33,19 @@ def main(arguments: Sequence[str] | None = None) -> int:
         return _poll_live(options)
     if options.command == "publish-fixtures":
         return _publish_fixtures(options)
+    if options.command == "publish-remote":
+        return _publish_remote(options)
+    if options.command == "quality-report":
+        report = build_quality_report(
+            options.input, silver_path=options.silver_readback
+        )
+        rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
+        if options.output is None:
+            print(rendered)
+        else:
+            options.output.parent.mkdir(parents=True, exist_ok=True)
+            options.output.write_text(rendered + "\n", encoding="utf-8")
+        return 0
 
     bounds = CollectionBounds(
         start_date=options.start_date,
@@ -40,6 +55,23 @@ def main(arguments: Sequence[str] | None = None) -> int:
     adapter = get_source_adapter(options.source)
     adapter.rss_url(options.category)
     state = JsonStateStore(options.state)
+
+    if options.command == "collect-remote":
+        discovery = _discover_remote(options, bounds)
+        collector = HistoricalCollector(state=state, sink=JsonlSink(options.output))
+        result = collector.collect_remote(
+            options.source,
+            options.category,
+            discovery.articles,
+            _article_fetcher(options),
+        )
+        print(
+            f"discovered={len(discovery.articles)} pages_fetched={discovery.pages_fetched} "
+            f"emitted={result.emitted} skipped_committed={result.skipped_committed} "
+            f"failed_extraction={result.failed_extraction}",
+            file=sys.stderr,
+        )
+        return 0
 
     if options.command == "discover":
         if options.rss_file is None:
@@ -125,6 +157,37 @@ def _build_parser() -> argparse.ArgumentParser:
     publish.add_argument("--brokers", required=True)
     publish.add_argument("--publish-attempts", type=int, default=3)
     publish.add_argument("--ack-timeout", type=float, default=10.0)
+
+    remote = subparsers.add_parser(
+        "collect-remote",
+        help="collect bounded full text from a permission-approved archive",
+    )
+    _add_common_arguments(remote)
+    _add_remote_http_arguments(remote)
+    remote.add_argument("--page-size", type=int, default=25)
+    remote.add_argument("--max-pages", type=int, default=4)
+    remote.add_argument("--output", type=Path, required=True)
+
+    publish_remote = subparsers.add_parser(
+        "publish-remote",
+        help="poll an approved archive and publish full text to news.raw",
+    )
+    _add_common_arguments(publish_remote)
+    _add_remote_http_arguments(publish_remote)
+    publish_remote.add_argument("--page-size", type=int, default=25)
+    publish_remote.add_argument("--max-pages", type=int, default=4)
+    publish_remote.add_argument("--poll-interval", type=float, required=True)
+    publish_remote.add_argument("--max-cycles", type=int)
+    publish_remote.add_argument("--brokers", required=True)
+    publish_remote.add_argument("--publish-attempts", type=int, default=3)
+    publish_remote.add_argument("--ack-timeout", type=float, default=10.0)
+
+    quality = subparsers.add_parser(
+        "quality-report", help="summarize a local Bronze JSONL corpus"
+    )
+    quality.add_argument("--input", type=Path, required=True)
+    quality.add_argument("--silver-readback", type=Path)
+    quality.add_argument("--output", type=Path)
     return parser
 
 
@@ -142,6 +205,15 @@ def _add_live_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--category", required=True)
     parser.add_argument("--max-articles", required=True, type=int)
     parser.add_argument("--state", required=True, type=Path)
+
+
+def _add_remote_http_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--user-agent", default="SE363-Coursework/0.2")
+    parser.add_argument("--fetch-workers", type=int, default=2)
+    parser.add_argument("--minimum-interval", type=float, default=1.0)
+    parser.add_argument("--fetch-attempts", type=int, default=3)
+    parser.add_argument("--retry-backoff", type=float, default=1.0)
+    parser.add_argument("--maximum-response-bytes", type=int, default=2_000_000)
 
 
 def _poll_live(options: argparse.Namespace) -> int:
@@ -224,6 +296,78 @@ def _publish_fixtures(options: argparse.Namespace) -> int:
         f"skipped_acknowledged={result.skipped_acknowledged}",
         file=sys.stderr,
     )
+    return 0
+
+
+def _discover_remote(options: argparse.Namespace, bounds: CollectionBounds):
+    if options.source != "worldbank" or options.category != "vietnamese-press-releases":
+        raise ValueError(
+            "bounded remote discovery is currently available only for "
+            "worldbank/vietnamese-press-releases"
+        )
+    client = WorldBankSearchClient(
+        user_agent=options.user_agent,
+        max_attempts=options.fetch_attempts,
+        retry_backoff_seconds=options.retry_backoff,
+    )
+    return WorldBankArchiveDiscovery(fetch_page=client.fetch_page).discover(
+        bounds, page_size=options.page_size, max_pages=options.max_pages
+    )
+
+
+def _article_fetcher(options: argparse.Namespace) -> ArticleFetcher:
+    return ArticleFetcher(
+        http=HttpFetcher(user_agent=options.user_agent),
+        max_workers=options.fetch_workers,
+        minimum_interval_seconds=options.minimum_interval,
+        max_attempts=options.fetch_attempts,
+        retry_backoff_seconds=options.retry_backoff,
+        maximum_response_bytes=options.maximum_response_bytes,
+    )
+
+
+def _publish_remote(options: argparse.Namespace) -> int:
+    bounds = CollectionBounds(
+        options.start_date, options.end_date, options.max_articles
+    )
+    transport = ConfluentKafkaTransport(brokers=options.brokers)
+    ingestion = LiveNewsIngestion(
+        state=JsonStateStore(options.state),
+        producer=NewsRawProducer(
+            transport=transport,
+            max_attempts=options.publish_attempts,
+            acknowledgement_timeout_seconds=options.ack_timeout,
+        ),
+    )
+    fetcher = _article_fetcher(options)
+    stop_event = threading.Event()
+
+    def poll_once() -> None:
+        discovery = _discover_remote(options, bounds)
+        result = ingestion.publish_remote(
+            options.source, options.category, discovery.articles, fetcher
+        )
+        print(
+            f"examined={result.examined} published={result.published} "
+            f"skipped_acknowledged={result.skipped_acknowledged} "
+            f"failed_extraction={result.failed_extraction}",
+            file=sys.stderr,
+        )
+
+    previous_handlers = _install_signal_handlers(stop_event)
+    try:
+        PollingLoop(
+            poll_once=poll_once,
+            close=ingestion.close,
+            interval_seconds=options.poll_interval,
+            stop_event=stop_event,
+            max_cycles=options.max_cycles,
+            on_error=lambda error: print(
+                f"poll_error={type(error).__name__}: {error}", file=sys.stderr
+            ),
+        ).run()
+    finally:
+        _restore_signal_handlers(previous_handlers)
     return 0
 
 

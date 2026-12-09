@@ -12,7 +12,8 @@ from typing import Protocol
 from se363_contracts.semantics import article_id_for, content_hash_for
 
 from .bronze import build_bronze_observation
-from .http import AccessBlocked, FetchError
+from .extraction import ExtractionError
+from .http import AccessBlocked, ArticleFetcher, FetchError
 from .kafka import NEWS_RAW_TOPIC, NewsRawProducer
 from .models import DiscoveredArticle
 from .rss import parse_rss
@@ -25,6 +26,7 @@ class LivePollResult:
     examined: int
     published: int
     skipped_acknowledged: int
+    failed_extraction: int = 0
 
 
 class LiveNewsIngestion:
@@ -108,6 +110,84 @@ class LiveNewsIngestion:
             examined=len(selected),
             published=published,
             skipped_acknowledged=skipped,
+        )
+
+    def publish_remote(
+        self,
+        source: str,
+        category: str,
+        articles: list[DiscoveredArticle] | tuple[DiscoveredArticle, ...],
+        fetcher: ArticleFetcher,
+    ) -> LivePollResult:
+        adapter = get_source_adapter(source)
+        for article in articles:
+            if article.source != source or article.category != category:
+                raise ValueError(
+                    "remote article source/category does not match publication"
+                )
+        fetched = fetcher.fetch_many(articles, adapter)
+        published = 0
+        skipped = 0
+        failed_extraction = 0
+        for item in fetched:
+            article = item.article
+            try:
+                extracted = adapter.extract_network(item.html)
+            except ExtractionError:
+                failed_extraction += 1
+                continue
+            article_id = article_id_for(article.source, article.url)
+            published_at = (
+                _utc_iso(article.published_at) if article.published_at else None
+            )
+            self._state.record_discovery(
+                source,
+                category,
+                article_id,
+                published_at,
+                metadata_hash=content_hash_for(
+                    article.title or "", article.summary or ""
+                ),
+                processing_disposition="FULL_TEXT_FETCHED",
+            )
+            content_hash = content_hash_for(extracted.title, extracted.content)
+            if (
+                self._state.publication_status(
+                    source, category, article_id, content_hash, NEWS_RAW_TOPIC
+                )
+                == "ACKNOWLEDGED"
+            ):
+                skipped += 1
+                continue
+            reservation = self._state.reserve_observation(
+                source,
+                category,
+                article_id,
+                content_hash,
+                collected_at=self._clock(),
+            )
+            prepared = build_bronze_observation(
+                discovered=article,
+                extracted=extracted,
+                ingestion_id=reservation.ingestion_id,
+                collected_at=reservation.collected_at,
+                collector_version="0.2.0",
+            )
+            self._producer.publish(prepared.record)
+            self._state.acknowledge_publication(
+                source,
+                category,
+                article_id,
+                content_hash,
+                NEWS_RAW_TOPIC,
+                published_at,
+            )
+            published += 1
+        return LivePollResult(
+            examined=len(articles),
+            published=published,
+            skipped_acknowledged=skipped,
+            failed_extraction=failed_extraction,
         )
 
     def close(self) -> None:

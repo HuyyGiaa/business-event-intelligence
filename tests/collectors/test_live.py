@@ -5,13 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from se363_collectors.http import FetchError
+from se363_collectors.http import FetchedArticle, FetchError
 from se363_collectors.kafka import (
     KafkaPublishError,
     NewsRawProducer,
     PublishReceipt,
 )
 from se363_collectors.live import LiveNewsIngestion, PollingLoop, RetryingRssFetcher
+from se363_collectors.models import DiscoveredArticle
 from se363_collectors.state import JsonStateStore
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -194,3 +195,51 @@ def test_polling_loop_can_run_a_bounded_number_of_cycles() -> None:
     loop.run()
 
     assert calls == ["poll", "poll", "close"]
+
+
+def test_live_remote_publication_uses_permission_checked_extraction_and_ack_replay(
+    tmp_path: Path,
+) -> None:
+    transport = RecordingTransport()
+    ingestion = LiveNewsIngestion(
+        state=JsonStateStore(tmp_path / "state.json"),
+        producer=_producer(transport),
+        clock=lambda: datetime(2026, 12, 10, 1, 0, tzinfo=UTC),
+    )
+    article = DiscoveredArticle(
+        source="worldbank",
+        category="vietnamese-press-releases",
+        source_item_id="wb-1",
+        url="https://www.worldbank.org/vi/news/press-release/2026/12/09/wb-1",
+        title="Kinh tế Việt Nam",
+        summary="Báo cáo mới.",
+        published_at_raw="2026-12-09T03:31:17Z",
+        published_at=datetime(2026, 12, 9, 3, 31, 17, tzinfo=UTC),
+    )
+    content = (
+        "Kinh tế Việt Nam tiếp tục tăng trưởng nhờ đầu tư và xuất khẩu. "
+        "Báo cáo đề xuất phát triển thị trường vốn, củng cố hệ thống ngân hàng "
+        "và tạo thêm nhiều việc làm có chất lượng trong dài hạn. Các chính sách "
+        "cũng cần hỗ trợ doanh nghiệp nâng cao năng suất và khả năng cạnh tranh."
+    )
+    html = f"""<html><main><div></div><div>
+      <div class="news-metadata"><div><div>x</div><div>Kinh tế Việt Nam</div></div></div>
+      <div class="custom-text"><div></div><div>{content}</div></div>
+    </div></main></html>"""
+
+    class Fetcher:
+        def fetch_many(self, articles, adapter):
+            assert adapter.source == "worldbank"
+            return [FetchedArticle(article=articles[0], html=html)]
+
+    first = ingestion.publish_remote(
+        "worldbank", "vietnamese-press-releases", [article], Fetcher()
+    )
+    replay = ingestion.publish_remote(
+        "worldbank", "vietnamese-press-releases", [article], Fetcher()
+    )
+
+    assert first.published == 1
+    assert replay.published == 0
+    assert replay.skipped_acknowledged == 1
+    assert len(transport.calls) == 1

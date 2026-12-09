@@ -9,10 +9,12 @@ This implementation is fixture-first and rights-gated. It supports:
 - Bronze-compatible JSONL output using the P0 schema and semantics;
 - durable local cursor and observation state with retry/replay idempotency.
 
-Live article-body fetching is deliberately absent. The `discover` command may fetch only
+For the three priority publishers, live article-body fetching remains deliberately disabled. The `discover` command may fetch only
 the configured RSS endpoint, emits `rights_scope=METADATA_DISCOVERY_ONLY`, and never follows
 article links. Full-text collection remains gated on source-specific permission and belongs to
-P1.2B. The collector does not bypass robots controls, rate limits, paywalls, or anti-bot systems.
+P1.2B. Permission-approved real collection is a separate workflow documented in
+`docs/p1/p1-2b-real-news-collection.md`. The collector does not bypass robots controls, rate
+limits, paywalls, or anti-bot systems.
 
 ## Runtime layout
 
@@ -94,5 +96,5 @@ annotation, and ML-training rights are not verified. Selector drift must be reva
 the relevant source-rights gate is approved. Anti-bot or access-denied responses are surfaced as
 errors; they are never worked around.
 
-This phase does not add Spark, Airflow, Kafka production publishing, crawler scheduling, or any
-P2-P10 component.
+This P1.2A command set does not add Spark, Airflow, Kafka production publishing, crawler
+scheduling, or any P2-P10 component.

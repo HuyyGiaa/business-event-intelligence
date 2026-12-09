@@ -51,7 +51,10 @@ is `article_id`. Only `VALID` and `VALID_REVISED` rows are eligible.
 - `published_at_raw` accepts timezone-aware ISO-8601 or RFC-style timestamps and is stored in UTC.
   Missing, invalid, or timezone-naive values stay null. There is no ingestion-time fallback.
 - `published_date` is derived in `Asia/Ho_Chi_Minh`; it stays null with `published_at`.
-- `collected_at` preserves the earliest Bronze observation time for a canonical content hash.
+- `collected_at` is selected from the earliest `(collected_at, ingestion_id)` observation among
+  duplicates present in the batch that first creates the canonical revision. Once the revision is
+  persisted, all 14 published fields are immutable. A later observation of the same canonical
+  content hash reuses the existing version without moving `collected_at` backward.
 - Bronze has no author provenance, so `author` remains null. The deterministic MVP language check
   emits `vi` or `und`; `und` is stored as `INVALID` and is not published.
 - Within one batch, `(article_id, content_hash)` is deterministically ranked by
@@ -61,8 +64,11 @@ is `article_id`. Only `VALID` and `VALID_REVISED` rows are eligible.
   an ambiguous late revision. P3-B does not manufacture an arbitrary version. A replay of any
   already-known hash remains idempotent, including an old hash observed after a newer revision.
 
-Delta `MERGE` inserts by `(article_id, article_version)` and never overwrites historical revision
-content. Duplicate observations may only move a revision's `collected_at` earlier.
+Delta `MERGE` inserts by `(article_id, article_version)` and never overwrites a persisted revision.
+This keeps the Silver row field-for-field consistent with the payload already handed to Kafka/NLP.
+The acknowledgement ledger remains keyed by `(article_id, article_version)`, so a technical
+duplicate neither creates a logical publication nor changes the payload represented by an existing
+acknowledgement.
 
 ## Incremental read and failure semantics
 
@@ -81,6 +87,12 @@ Delta acknowledgement ledger, published with Kafka `acks=all`, then acknowledged
 on restart, the same Silver version is selected and any unacknowledged revision is published.
 This is at-least-once delivery, not an atomic Delta/Kafka transaction. A crash after broker ACK but
 before ledger commit can create a physical duplicate; downstream must deduplicate the logical key.
+On a crash after Silver commit but before Kafka publication, replay reads the immutable persisted
+revision and publishes that same payload before acknowledging it.
+
+This remediation does not rewrite existing Delta tables. If a pre-existing revision was already
+mutated by the former earliest-observation update, an owner-approved data assessment is required
+before any rebuild or reconciliation; startup does not migrate or republish it automatically.
 
 ## Local operation
 
@@ -121,20 +133,23 @@ docker compose \
 
 ## Integration evidence
 
-The 2026-12-06 final local smoke passed in 212.72 seconds with real Redpanda, both Spark streams,
-and both Delta tables. Nine Bronze observations produced seven unique Silver article revisions and six
-contract-valid `news.clean` messages: four initial eligible revisions, one third revision after
-restart/replay, and one revision recovered after the injected post-Silver/pre-Kafka crash. The
-duplicate observation and replay did not create a Silver revision or a logical publication. One
-English synthetic article was persisted as `INVALID` and not published. Missing and invalid
-publication timestamps remained null; the offset timestamp normalized to UTC and the correct Ho Chi
-Minh City publication date.
+The 2026-12-10 remediation smoke passed in 149.74 seconds with real Redpanda, both Spark streams,
+and both Delta tables. Nine Bronze observations produced seven unique Silver article revisions and
+six contract-valid `news.clean` messages: four initial eligible revisions, one third revision after
+restart, and one revision recovered after the injected post-Silver/pre-Kafka crash. An earlier
+same-hash observation delivered after version 1 was published retained version 1's original
+`collected_at` in Silver and produced no extra logical Kafka message. One English synthetic article
+was persisted as `INVALID` and not published. Missing and invalid publication timestamps remained
+null; the offset timestamp normalized to UTC and the correct Ho Chi Minh City publication date.
 
 ## Known limitations
 
 - The local single-broker, `local[2]` runtime is verification evidence, not production readiness.
-- Language detection is deliberately minimal and deterministic; production-quality language
-  identification requires a later approved change while preserving the P0 contract.
+- Language detection is a deterministic lightweight heuristic. It combines Vietnamese diacritics,
+  common lexical evidence, minimum text evidence, and explicit English evidence. Clear unaccented
+  Vietnamese business prose is accepted, while short, company/number-heavy, or conflicting text
+  remains `und`. It is not a general-purpose language model and can still produce false positives
+  or false negatives for code-switching, unusual vocabulary, and very short articles.
 - Inline HTML cleaning is not publisher-specific boilerplate extraction. `raw_object_uri` resolution
   is unavailable in P3-B.
 - Ambiguous late new-content revisions fail for investigation instead of being reordered.

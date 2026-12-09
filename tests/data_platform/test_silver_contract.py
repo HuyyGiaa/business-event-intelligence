@@ -1,5 +1,5 @@
 import json
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 
 import pytest
 from pyspark.sql.types import DateType, IntegerType, TimestampType
@@ -23,8 +23,8 @@ def _record(status: str = "VALID") -> dict[str, object]:
         "canonical_url": "https://example.invalid/business/source-001",
         "title": "Doanh nghiệp A ký hợp đồng thử nghiệm",
         "clean_content": "Dữ liệu synthetic hợp lệ.",
-        "published_at": datetime(2026, 12, 5, 1, 0, tzinfo=UTC),
-        "collected_at": datetime(2026, 12, 5, 3, 0, tzinfo=UTC),
+        "published_at": datetime(2026, 12, 5, 1, 0, tzinfo=timezone.utc),
+        "collected_at": datetime(2026, 12, 5, 3, 0, tzinfo=timezone.utc),
         "language": "vi",
         "author": None,
         "content_hash": CONTENT_HASH,

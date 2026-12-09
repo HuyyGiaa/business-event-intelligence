@@ -105,7 +105,6 @@ def commit_silver_batch(batch: DataFrame, batch_id: int, table_path: str) -> Dat
                     .execute()
                 )
 
-            _update_earliest_observation(candidates, table_path)
             target = spark.read.format("delta").load(table_path)
             return (
                 candidates.select("article_id", "content_hash")
@@ -141,26 +140,6 @@ def _assign_versions(new_candidates: DataFrame, latest_existing: DataFrame) -> D
             .otherwise(F.lit("VALID_REVISED")),
         )
         .select(*SILVER_FIELD_NAMES)
-    )
-
-
-def _update_earliest_observation(candidates: DataFrame, table_path: str) -> None:
-    earliest = candidates.groupBy("article_id", "content_hash").agg(
-        F.min("collected_at").alias("collected_at")
-    )
-    (
-        DeltaTable.forPath(candidates.sparkSession, table_path)
-        .alias("existing")
-        .merge(
-            earliest.alias("incoming"),
-            "existing.article_id = incoming.article_id AND "
-            "existing.content_hash = incoming.content_hash",
-        )
-        .whenMatchedUpdate(
-            condition="incoming.collected_at < existing.collected_at",
-            set={"collected_at": "incoming.collected_at"},
-        )
-        .execute()
     )
 
 

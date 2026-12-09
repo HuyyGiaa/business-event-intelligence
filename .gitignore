@@ -1,7 +1,49 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .coverage
+.coverage.*
+htmlcov/
 .venv/
 .superpowers/
 
+# Local environment and credentials (keep sanitized templates tracked).
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+!*.example.pem
+!*.example.key
+!*.example.p12
+!*.example.pfx
+!credentials*.example.json
+!service-account*.example.json
+
+# Generated data and local Spark/Delta state.
+/data/
+/datasets/
+/output/
+/tmp/
+**/_delta_log/
+**/checkpoints/
+**/.checkpoint*/
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# Logs, temporary files, and editor/OS artifacts.
+*.log
+*.tmp
+*.swp
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/

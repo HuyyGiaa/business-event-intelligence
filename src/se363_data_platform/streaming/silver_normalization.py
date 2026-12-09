@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections.abc import Mapping
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -20,6 +22,95 @@ VIETNAM_TIMEZONE = ZoneInfo("Asia/Ho_Chi_Minh")
 VIETNAMESE_MARKERS = frozenset(
     "ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ"
 )
+VIETNAMESE_WORDS = frozenset(
+    {
+        "bao",
+        "bo",
+        "cac",
+        "cho",
+        "co",
+        "cong",
+        "cua",
+        "da",
+        "dau",
+        "doanh",
+        "duoc",
+        "gia",
+        "giam",
+        "hang",
+        "hop",
+        "ket",
+        "kinh",
+        "la",
+        "loi",
+        "mat",
+        "moi",
+        "nam",
+        "nay",
+        "ngan",
+        "nhuan",
+        "phan",
+        "phat",
+        "phieu",
+        "qua",
+        "quy",
+        "ra",
+        "san",
+        "se",
+        "tang",
+        "thi",
+        "thu",
+        "tram",
+        "trong",
+        "truong",
+        "tu",
+        "ty",
+        "va",
+        "ve",
+        "viet",
+        "voi",
+        "xuat",
+    }
+)
+ENGLISH_WORDS = frozenset(
+    {
+        "a",
+        "agreement",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "board",
+        "by",
+        "company",
+        "for",
+        "from",
+        "has",
+        "in",
+        "is",
+        "it",
+        "joins",
+        "launch",
+        "new",
+        "next",
+        "of",
+        "on",
+        "product",
+        "said",
+        "signed",
+        "the",
+        "this",
+        "to",
+        "today",
+        "was",
+        "week",
+        "will",
+        "with",
+    }
+)
+WORD_PATTERN = re.compile(r"[a-z]+")
 
 
 class SilverNormalizationError(ValueError):
@@ -130,8 +221,28 @@ def _parse_datetime(value: Any) -> datetime:
 
 
 def _detect_language(value: str) -> str:
-    return (
-        "vi"
-        if any(character.lower() in VIETNAMESE_MARKERS for character in value)
-        else "und"
-    )
+    folded = _fold_vietnamese(value)
+    tokens = WORD_PATTERN.findall(folded)
+    if len(tokens) < 6 or len(set(tokens)) < 4:
+        return "und"
+
+    vietnamese_evidence = sum(token in VIETNAMESE_WORDS for token in tokens)
+    english_evidence = sum(token in ENGLISH_WORDS for token in tokens)
+    diacritic_evidence = sum(character.lower() in VIETNAMESE_MARKERS for character in value)
+
+    if english_evidence >= 4 and english_evidence > vietnamese_evidence:
+        return "und"
+    if vietnamese_evidence >= 4 and vietnamese_evidence >= english_evidence + 2:
+        return "vi"
+    if (
+        diacritic_evidence >= 2
+        and vietnamese_evidence >= 2
+        and vietnamese_evidence >= english_evidence
+    ):
+        return "vi"
+    return "und"
+
+
+def _fold_vietnamese(value: str) -> str:
+    decomposed = unicodedata.normalize("NFD", value.lower().replace("đ", "d"))
+    return "".join(character for character in decomposed if not unicodedata.combining(character))

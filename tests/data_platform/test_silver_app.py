@@ -4,7 +4,6 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from se363_data_platform.streaming import silver_app
 from se363_data_platform.streaming.silver_app import SilverStreamingConfig
 
@@ -19,9 +18,7 @@ class _Affected:
         return self.empty
 
 
-def test_silver_config_requires_distinct_source_sink_state_and_checkpoint_paths() -> (
-    None
-):
+def test_silver_config_requires_distinct_source_sink_state_and_checkpoint_paths() -> None:
     values = {
         "brokers": "redpanda:9092",
         "bronze_path": "/data/bronze/news_articles",
@@ -76,9 +73,7 @@ def test_empty_micro_batch_does_not_publish_or_inject_failure(monkeypatch) -> No
         trigger_interval="2 seconds",
         fail_after_silver_commit=True,
     )
-    monkeypatch.setattr(
-        silver_app, "commit_silver_batch", lambda *_args: _Affected(True)
-    )
+    monkeypatch.setattr(silver_app, "commit_silver_batch", lambda *_args: _Affected(True))
 
     def unexpected_publish(*_args, **_kwargs) -> None:
         raise AssertionError("empty batches must not reach Kafka reconciliation")
@@ -100,14 +95,10 @@ def test_process_only_batch_commits_silver_without_kafka_publication(
         trigger_interval="2 seconds",
         publish_news_clean=False,
     )
-    monkeypatch.setattr(
-        silver_app, "commit_silver_batch", lambda *_args: _Affected(False)
-    )
+    monkeypatch.setattr(silver_app, "commit_silver_batch", lambda *_args: _Affected(False))
 
     def unexpected_publish(*_args, **_kwargs) -> None:
-        raise AssertionError(
-            "historical process-only batches must not publish news.clean"
-        )
+        raise AssertionError("historical process-only batches must not publish news.clean")
 
     monkeypatch.setattr(silver_app, "reconcile_news_clean", unexpected_publish)
 

@@ -1,6 +1,6 @@
 import copy
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -26,8 +26,8 @@ def test_valid_news_raw_decodes_exact_bronze_fields_and_utc_timestamps() -> None
 
     assert tuple(decoded) == BRONZE_FIELD_NAMES
     assert decoded["ingestion_id"] == "obs-live-002"
-    assert decoded["collected_at"] == datetime(2026, 12, 5, 3, 0, tzinfo=UTC)
-    assert decoded["ingestion_timestamp"] == datetime(2026, 12, 5, 3, 0, 1, tzinfo=UTC)
+    assert decoded["collected_at"] == datetime(2026, 12, 5, 3, 0, tzinfo=timezone.utc)
+    assert decoded["ingestion_timestamp"] == datetime(2026, 12, 5, 3, 0, 1, tzinfo=timezone.utc)
 
 
 def test_news_raw_rejects_key_that_is_not_computed_article_identity() -> None:

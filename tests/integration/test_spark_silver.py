@@ -228,10 +228,10 @@ def test_bronze_to_silver_and_news_clean_smoke() -> None:
             capture_output=True,
             text=True,
         )
-        replay = _record(
+        earlier_duplicate = _record(
             base,
-            ingestion_id="obs-silver-replay",
-            collected_at="2026-12-05T06:00:00Z",
+            ingestion_id="obs-silver-earlier-duplicate",
+            collected_at="2026-12-05T02:00:00Z",
             ingestion_timestamp="2026-12-05T06:00:01Z",
         )
         third_revision = _record(
@@ -242,11 +242,14 @@ def test_bronze_to_silver_and_news_clean_smoke() -> None:
             collected_at="2026-12-05T07:00:00Z",
             ingestion_timestamp="2026-12-05T07:00:01Z",
         )
-        _publish(replay, third_revision)
+        _publish(earlier_duplicate, third_revision)
         resumed = _summary(SILVER_READBACK, 6)
         resumed_message = _consume(consumer, 1)[0]
         assert resumed_message["article_version"] == 3
-        assert len([row for row in resumed["rows"] if row["source"] == "synthetic"]) == 3
+        resumed_article_rows = [row for row in resumed["rows"] if row["source"] == "synthetic"]
+        assert len(resumed_article_rows) == 3
+        assert resumed_article_rows[0]["collected_at"] == "2026-12-05 03:00:00"
+        _assert_no_message(consumer)
 
         subprocess.run(
             [*COMPOSE, "stop", "silver-processing"],

@@ -57,9 +57,7 @@ class SilverStreamingConfig:
             raise ValueError("source_wait_timeout_seconds must not be negative")
 
 
-def process_silver_batch(
-    batch: DataFrame, batch_id: int, *, config: SilverStreamingConfig
-) -> None:
+def process_silver_batch(batch: DataFrame, batch_id: int, *, config: SilverStreamingConfig) -> None:
     """Commit Silver first, then reconcile Kafka publication acknowledgements."""
 
     affected = commit_silver_batch(batch, batch_id, config.silver_path)

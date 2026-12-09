@@ -13,8 +13,8 @@ from typing import Any
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import DateType, StringType, StructField, StructType
-
 from se363_contracts.semantics import article_id_for
+
 from se363_data_platform.streaming.bronze_contract import (
     BRONZE_FIELD_NAMES,
     bronze_schema,
@@ -62,11 +62,7 @@ class HistoricalBatchConfig:
             raise ValueError("max_records must be positive")
         if self.execution_mode not in EXECUTION_MODES:
             raise ValueError(f"execution_mode must be one of {EXECUTION_MODES}")
-        if (
-            self.published_from
-            and self.published_to
-            and self.published_from > self.published_to
-        ):
+        if self.published_from and self.published_to and self.published_from > self.published_to:
             raise ValueError("published_from must not be after published_to")
         paths = [
             Path(self.bronze_path),
@@ -121,12 +117,9 @@ def read_bounded_historical_records(
             .collect()
         )
         if missing:
-            evidence = ", ".join(
-                f"{row.ingestion_id}={row.published_at_raw!r}" for row in missing
-            )
+            evidence = ", ".join(f"{row.ingestion_id}={row.published_at_raw!r}" for row in missing)
             raise HistoricalFilterError(
-                "published_at_raw is missing or invalid for date-bounded record(s): "
-                + evidence
+                "published_at_raw is missing or invalid for date-bounded record(s): " + evidence
             )
         if config.published_from:
             selected = selected.filter(
@@ -153,9 +146,7 @@ def run(config: HistoricalBatchConfig) -> dict[str, Any]:
         spark.stop()
 
     if config.fail_after_bronze_commit:
-        raise RuntimeError(
-            "injected failure after Bronze commit and before Silver processing"
-        )
+        raise RuntimeError("injected failure after Bronze commit and before Silver processing")
 
     if config.execution_mode == "bronze-silver":
         run_silver(
@@ -190,9 +181,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser.add_argument("--silver-path", required=True)
     parser.add_argument("--checkpoint-path", required=True)
     parser.add_argument("--publication-state-path", required=True)
-    parser.add_argument(
-        "--execution-mode", choices=EXECUTION_MODES, default="bronze-silver"
-    )
+    parser.add_argument("--execution-mode", choices=EXECUTION_MODES, default="bronze-silver")
     parser.add_argument("--brokers", default="unused:9092")
     parser.add_argument("--fail-after-bronze-commit", action="store_true")
     options = parser.parse_args(arguments)
@@ -218,12 +207,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 def _decoded_schema() -> StructType:
     error_tolerant_fields = [
-        StructField(field.name, field.dataType, True)
-        for field in bronze_schema().fields
+        StructField(field.name, field.dataType, True) for field in bronze_schema().fields
     ]
-    return StructType(
-        [*error_tolerant_fields, StructField(ERROR_COLUMN, StringType(), True)]
-    )
+    return StructType([*error_tolerant_fields, StructField(ERROR_COLUMN, StringType(), True)])
 
 
 def _decode_historical_line(value: str | None) -> dict[str, Any]:

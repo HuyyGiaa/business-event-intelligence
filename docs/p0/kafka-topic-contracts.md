@@ -5,7 +5,12 @@ Status: implemented P0 draft, 06/12/2026. The only approved topics are `news.raw
 ## Common rules
 
 - Transport is at-least-once. Producers and consumers must be retry-safe.
-- Every message carries `schema_version = "1.0.0"`; incompatible changes require a new schema version and a planned compatibility window.
+- The executable JSON Schema identified by `$id` is the authoritative contract version. A
+  `schema_version = "1.0.0"` field is present in `news.raw` because its value is the complete
+  Bronze observation. `news.clean` has no payload `schema_version`: its value is the exact
+  14-field `silver.articles` record. `event.updates` carries its schema version in the committed
+  envelope. Incompatible changes still require a versioned contract and a planned compatibility
+  window.
 - Timestamps are RFC 3339 UTC. Payload schemas reject unknown fields.
 - Historical replay and live delivery use the same message schemas. A producer mode is not encoded as a different payload shape.
 - These topics are contracts, not authorization to collect or store source full text.
@@ -16,7 +21,8 @@ Status: implemented P0 draft, 06/12/2026. The only approved topics are `news.raw
 - Key: stable `article_id`, computed by `se363_contracts.semantics.article_id_for`
   from normalized `source` and canonical URL. All observations and revisions of one
   logical article therefore share a partition key.
-- Value: `schema_version` plus one complete `bronze.news_articles` observation.
+- Value: one complete `bronze.news_articles` observation, including its required
+  `schema_version` field.
 - Identity: the key identifies the logical article. A new source observation gets a new
   `ingestion_id`; retries of that same observation reuse it. `ingestion_id` and
   `source_item_id` are never used as the Kafka key.
@@ -30,7 +36,8 @@ Status: implemented P0 draft, 06/12/2026. The only approved topics are `news.raw
 
 - Purpose: Silver to NLP Worker handoff.
 - Key: `article_id` so revisions for one logical article share a partition.
-- Value: `schema_version` plus one complete `silver.articles` revision.
+- Value: one complete 14-field `silver.articles` revision. There is no additional envelope and no
+  `schema_version` field in the value.
 - Logical identity: `(article_id, article_version)`.
 - Eligibility: publish only `processing_status = VALID` or `VALID_REVISED`.
 - Idempotency: consumers upsert or de-duplicate on `(article_id, article_version)`; a replay must not produce a second analysis for the same model/target grain.

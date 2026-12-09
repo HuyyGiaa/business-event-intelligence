@@ -93,6 +93,18 @@ class SchemaContractTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             validate("contracts/kafka/news.clean.schema.json", payload)
 
+    def test_kafka_payload_schema_version_inventory_matches_executable_contracts(self) -> None:
+        raw = load_json("tests/fixtures/news_raw_message.json")
+        clean = load_json("tests/fixtures/news_clean_message.json")
+
+        self.assertEqual("1.0.0", raw["value"]["schema_version"])
+        self.assertNotIn("schema_version", clean["value"])
+        self.assertEqual(14, len(clean["value"]))
+
+        clean["value"]["schema_version"] = "1.0.0"
+        with self.assertRaises(ValidationError):
+            validate("contracts/kafka/news.clean.schema.json", clean)
+
     def test_article_analysis_rejects_aspect(self) -> None:
         payload = load_json("tests/fixtures/article_analysis_predicted.json")
         payload["aspect"] = "finance"

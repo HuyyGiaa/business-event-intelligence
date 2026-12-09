@@ -6,7 +6,6 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
-
 from se363_collectors.kafka import ConfluentKafkaTransport, NewsRawProducer
 
 pytestmark = pytest.mark.skipif(
@@ -123,16 +122,13 @@ def _wait_for_live_silver(expected: int) -> dict:
     raise AssertionError(last_error)
 
 
-def _publish_live() -> None:
+def _publish_live(*fixtures: str) -> None:
     producer = NewsRawProducer(
         transport=ConfluentKafkaTransport(brokers="localhost:19092"),
         retry_backoff_seconds=0.1,
     )
     try:
-        for fixture in (
-            "historical_batch_initial.jsonl",
-            "historical_batch_incremental.jsonl",
-        ):
+        for fixture in fixtures:
             for line in (FIXTURES / fixture).read_text(encoding="utf-8").splitlines():
                 producer.publish(json.loads(line))
     finally:
@@ -147,19 +143,27 @@ def test_real_historical_backfill_and_live_parity() -> None:
         assert replay.returncode == 0, _output(replay)
         incremental = _historical("historical_batch_incremental.jsonl")
         assert incremental.returncode == 0, _output(incremental)
+        earlier_duplicate = _historical("historical_batch_earlier_duplicate.jsonl")
+        assert earlier_duplicate.returncode == 0, _output(earlier_duplicate)
+        marker = _historical("historical_batch_marker.jsonl")
+        assert marker.returncode == 0, _output(marker)
 
         bronze = _readback("delta_readback.py", "/data/bronze/historical")
         historical = _readback("silver_readback.py", "/data/silver/historical")
-        assert bronze["record_count"] == bronze["distinct_ingestion_ids"] == 5
-        assert historical["record_count"] == historical["logical_revision_count"] == 4
+        assert bronze["record_count"] == bronze["distinct_ingestion_ids"] == 7
+        assert historical["record_count"] == historical["logical_revision_count"] == 5
+        article_a_v1 = next(
+            row
+            for row in historical["rows"]
+            if row["canonical_url"] == "https://example.invalid/history/a"
+            and row["article_version"] == 1
+        )
+        assert article_a_v1["collected_at"] == "2026-12-01 02:00:00"
 
         invalid = _historical("historical_batch_invalid.jsonl")
         assert invalid.returncode != 0
         assert "invalid historical input" in _output(invalid)
-        assert (
-            _readback("delta_readback.py", "/data/bronze/historical")["record_count"]
-            == 5
-        )
+        assert _readback("delta_readback.py", "/data/bronze/historical")["record_count"] == 7
 
         crashed = _historical(
             "historical_batch_initial.jsonl",
@@ -170,22 +174,13 @@ def test_real_historical_backfill_and_live_parity() -> None:
         assert "injected failure after Bronze commit" in _output(crashed)
         retried = _historical("historical_batch_initial.jsonl", prefix="crash-retry")
         assert retried.returncode == 0, _output(retried)
-        assert (
-            _readback("delta_readback.py", "/data/bronze/crash-retry")["record_count"]
-            == 3
-        )
-        assert (
-            _readback("silver_readback.py", "/data/silver/crash-retry")["record_count"]
-            == 3
-        )
+        assert _readback("delta_readback.py", "/data/bronze/crash-retry")["record_count"] == 3
+        assert _readback("silver_readback.py", "/data/silver/crash-retry")["record_count"] == 3
 
         late = _historical("historical_batch_late.jsonl")
         assert late.returncode != 0
         assert "late Silver revision" in _output(late)
-        assert (
-            _readback("silver_readback.py", "/data/silver/historical")["record_count"]
-            == 4
-        )
+        assert _readback("silver_readback.py", "/data/silver/historical")["record_count"] == 5
 
         _run(
             [
@@ -199,8 +194,24 @@ def test_real_historical_backfill_and_live_parity() -> None:
                 "silver-processing",
             ]
         )
-        _publish_live()
-        live = _wait_for_live_silver(4)
+        _publish_live(
+            "historical_batch_initial.jsonl",
+            "historical_batch_incremental.jsonl",
+        )
+        live_before_duplicate = _wait_for_live_silver(4)
+        live_article_a_v1 = next(
+            row
+            for row in live_before_duplicate["rows"]
+            if row["canonical_url"] == "https://example.invalid/history/a"
+            and row["article_version"] == 1
+        )
+        assert live_article_a_v1["collected_at"] == "2026-12-01 02:00:00"
+
+        _publish_live(
+            "historical_batch_earlier_duplicate.jsonl",
+            "historical_batch_marker.jsonl",
+        )
+        live = _wait_for_live_silver(5)
 
         assert live["schema"] == historical["schema"]
         assert live["rows"] == historical["rows"]

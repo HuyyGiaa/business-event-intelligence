@@ -59,6 +59,34 @@ def test_duplicate_observations_create_one_canonical_version(
     ]
 
 
+def test_earlier_same_hash_observation_does_not_mutate_persisted_revision(
+    spark: SparkSession, tmp_path: Path
+) -> None:
+    first = _observation(collected_at="2026-12-05T05:00:00Z")
+    earlier_duplicate = _observation(
+        ingestion_id="obs-earlier-duplicate",
+        collected_at="2026-12-05T04:00:00Z",
+        ingestion_timestamp="2026-12-05T06:00:00Z",
+    )
+    table_path = str(tmp_path / "silver")
+
+    commit_silver_batch(_batch(spark, first), batch_id=0, table_path=table_path)
+    affected = commit_silver_batch(
+        _batch(spark, earlier_duplicate), batch_id=1, table_path=table_path
+    )
+
+    rows = spark.read.format("delta").load(table_path).collect()
+    assert len(rows) == 1
+    assert rows[0].article_version == 1
+    assert rows[0].collected_at == datetime(2026, 12, 5, 5, 0)
+    assert [(row.article_id, row.article_version) for row in affected.collect()] == [
+        (
+            "e9298a57df72cbc71eb2866801a4e37bfdc0de7507e4d64625175b3243fcb851",
+            1,
+        )
+    ]
+
+
 def test_revision_is_versioned_and_old_replay_does_not_create_v3(
     spark: SparkSession, tmp_path: Path
 ) -> None:
@@ -164,3 +192,29 @@ def test_ineligible_article_is_auditable_but_not_marked_valid(
     assert row.language == "und"
     assert row.processing_status == "INVALID"
     assert tuple(row.asDict()) == SILVER_FIELD_NAMES
+
+
+def test_unaccented_vietnamese_replay_is_valid_without_extra_version(
+    spark: SparkSession, tmp_path: Path
+) -> None:
+    first = _observation(
+        raw_title="FPT cong bo ket qua kinh doanh",
+        raw_content="Cong ty FPT cong bo loi nhuan tang 20 phan tram trong quy nay.",
+    )
+    replay = _observation(
+        ingestion_id="obs-unaccented-replay",
+        raw_title="FPT cong bo ket qua kinh doanh",
+        raw_content="Cong ty FPT cong bo loi nhuan tang 20 phan tram trong quy nay.",
+        collected_at="2026-12-05T04:00:00Z",
+        ingestion_timestamp="2026-12-05T04:00:01Z",
+    )
+    table_path = str(tmp_path / "silver")
+
+    commit_silver_batch(_batch(spark, first), batch_id=0, table_path=table_path)
+    commit_silver_batch(_batch(spark, replay), batch_id=1, table_path=table_path)
+
+    rows = spark.read.format("delta").load(table_path).collect()
+    assert len(rows) == 1
+    assert rows[0].article_version == 1
+    assert rows[0].language == "vi"
+    assert rows[0].processing_status == "VALID"

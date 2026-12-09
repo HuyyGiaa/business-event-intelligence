@@ -7,7 +7,6 @@ from datetime import date
 from pathlib import Path
 
 import pytest
-
 from se363_data_platform.streaming.bronze_delta import InvalidBronzeBatch
 from se363_data_platform.streaming.historical_app import (
     HistoricalBatchConfig,
@@ -51,9 +50,7 @@ def test_historical_config_requires_bounded_input_and_distinct_paths(
         HistoricalBatchConfig(**{**values, "silver_path": values["bronze_path"]})
 
 
-def test_reads_valid_jsonl_with_source_date_and_deterministic_limit(
-    spark, tmp_path: Path
-) -> None:
+def test_reads_valid_jsonl_with_source_date_and_deterministic_limit(spark, tmp_path: Path) -> None:
     path = tmp_path / "historical.jsonl"
     _write_jsonl(
         path,

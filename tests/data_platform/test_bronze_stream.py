@@ -1,6 +1,6 @@
 import copy
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from pyspark.sql import Row, SparkSession
@@ -44,7 +44,7 @@ def _kafka_row(message: dict[str, object], offset: int) -> Row:
         topic="news.raw",
         partition=0,
         offset=offset,
-        timestamp=datetime(2026, 12, 6, tzinfo=UTC),
+        timestamp=datetime(2026, 12, 6, tzinfo=timezone.utc),
     )
 
 

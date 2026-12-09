@@ -1,6 +1,6 @@
 import copy
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -58,8 +58,8 @@ def test_merge_preserves_distinct_observations_of_same_article(
     revision["ingestion_id"] = "obs-live-003"
     revision["raw_content"] = "Nội dung synthetic revision."
     revision["content_hash"] = "d" * 64
-    revision["collected_at"] = datetime(2026, 12, 5, 4, 0, tzinfo=UTC)
-    revision["ingestion_timestamp"] = datetime(2026, 12, 5, 4, 0, 1, tzinfo=UTC)
+    revision["collected_at"] = datetime(2026, 12, 5, 4, 0, tzinfo=timezone.utc)
+    revision["ingestion_timestamp"] = datetime(2026, 12, 5, 4, 0, 1, tzinfo=timezone.utc)
     path = str(tmp_path / "bronze")
 
     merge_bronze_batch(_batch(spark, [first]), batch_id=0, table_path=path)

@@ -1,30 +1,80 @@
 # SE363 Business Event Intelligence
 
-Contract-first P0 foundation for the SE363 data platform. This repository currently contains schemas, synthetic fixtures, executable reference semantics, and P0 documentation only. It does not contain collectors or production pipelines.
+Contract-first implementation of a Real-Time Business Event Intelligence data platform. The
+repository currently implements collection and the Bronze/Silver lifecycle through P3 using
+synthetic or rights-approved inputs; it is not a production-ready end-to-end system.
 
-## Architecture boundary
+## Architecture
 
-News Sources -> Collectors -> Redpanda -> Spark -> Bronze -> Silver -> NLP -> Event Matching/Fusion -> `event.updates` -> PostgreSQL + Gold Delta.
+```text
+Historical:
+JSONL -> Spark Batch -> Bronze Delta -> Silver Delta
 
-Historical processing remains Airflow-orchestrated bounded Spark batch. Medallion has Bronze, Silver, and Gold only; collected source data is not a fourth Raw layer.
+Live:
+Collector -> Redpanda news.raw
+          -> Spark Streaming
+          -> Bronze Delta
+          -> Silver Delta
+          -> Redpanda news.clean
+```
+
+Historical P3-C processing deliberately does not publish `news.clean`. Historical and live paths
+share the same contracts, identity rules, Bronze writer, and Silver processor.
+
+## Implemented phases
+
+- P0 — executable JSON Schemas, identity/versioning semantics, and synthetic fixtures.
+- P1.2A — rights-gated collector runtime and source adapters.
+- P2 — local Redpanda `news.raw` ingestion with retry and acknowledgement state.
+- P3-A — Spark Structured Streaming to Bronze Delta.
+- P3-B — canonical Silver revisions and acknowledgement-aware `news.clean` publication.
+- P3-C — bounded historical batch processing and exact 14-field batch/streaming parity.
+
+Not yet implemented: P1.2B authorized publisher full-text corpus, P4 annotation dataset, NLP
+training/inference, Event Matching/Fusion, Gold and PostgreSQL serving, agents, or production
+deployment.
 
 ## Repository structure
 
-- `contracts/medallion/`: seven logical table contracts.
-- `contracts/kafka/`: the three approved topic contracts.
-- `contracts/nlp/`: Event Type, target-aware Impact, and internal embedding handoff.
-- `contracts/annotation.schema.json`: annotation sample V1.
-- `src/se363_contracts/semantics.py`: pure reference semantics, not pipeline code.
-- `tests/fixtures/`: synthetic historical/live/revision/replay examples.
-- `docs/p0/`: P0 contracts, source gate, integration boundary, and acceptance evidence.
+- `contracts/` — P0 medallion, Kafka, NLP, and annotation JSON Schemas.
+- `src/se363_contracts/` — shared identity, URL, hashing, and replay semantics.
+- `src/se363_collectors/` — historical/live collector runtime.
+- `src/se363_data_platform/` — Bronze, Silver, streaming, and historical processing.
+- `infra/docker/` — independent collector/Spark uv projects and local Docker Compose services.
+- `tests/` — contract, collector, Spark/Delta, and real integration tests.
+- `docs/` — phase contracts, runbooks, rights evidence, and acceptance notes.
 
-## Validate
+## Local setup and tests
 
-Python 3.11+ and `jsonschema` 4.x are required for tests.
+Python 3.11 is used for P0 and collectors. The Spark image pins Python 3.10, Spark/PySpark 3.5.10,
+and Delta Lake 3.3.2. Install `uv` and Docker with Compose, then run from the repository root:
 
 ```bash
+# P0 contracts and reference semantics
 PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+# Collector unit tests
+uv run --project infra/docker/collectors --locked \
+  pytest -q tests/collectors
+
+# Spark/Delta unit tests
+uv run --project infra/docker/spark-processing --locked \
+  pytest -q tests/data_platform
 ```
 
-No news article full text is included. Candidate-source rights remain blocked until explicit collection, storage, and ML-use permission is verified.
-# business-event-intelligence
+The opt-in real integrations and their isolated-state commands are documented in the runbooks:
+
+- [P2 Redpanda live ingestion](docs/p2/redpanda-live-ingestion.md)
+- [P3-A Bronze streaming](docs/p3/p3-a-bronze-streaming.md)
+- [P3-B Silver processing](docs/p3/p3-b-silver-processing.md)
+- [P3-C historical batch parity](docs/p3/p3-c-historical-batch-parity.md)
+
+Contract definitions and phase context are in [P0 data contracts](docs/p0/data-contracts-v1.md),
+[Kafka topic contracts](docs/p0/kafka-topic-contracts.md), and the
+[P1.2A collector runbook](docs/p1/p1-2a-historical-collector.md).
+
+## Source rights
+
+Synthetic integration is complete. Rights to collect, store, annotate, and train on publisher
+full text have not been established, so P1.2B remains blocked. Do not collect or use publisher
+content beyond the permissions recorded in the source-rights documentation.

@@ -1,6 +1,6 @@
 import copy
 import json
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -32,8 +32,8 @@ def test_normalization_reuses_p0_identity_hash_and_vietnam_timestamp_policy() ->
         "canonical_url": "https://example.invalid/business/source-001",
         "title": "Doanh nghiệp A ký hợp đồng thử nghiệm",
         "clean_content": "Dữ liệu tổng hợp đã được cập nhật với một chi tiết mới.",
-        "published_at": datetime(2026, 12, 5, 1, 0, tzinfo=UTC),
-        "collected_at": datetime(2026, 12, 5, 3, 0, tzinfo=UTC),
+        "published_at": datetime(2026, 12, 5, 1, 0, tzinfo=timezone.utc),
+        "collected_at": datetime(2026, 12, 5, 3, 0, tzinfo=timezone.utc),
         "language": "vi",
         "author": None,
         "content_hash": "4037375bcb71e1db78ef999ba17c854aba6c154866eead56b890b670ad7f5e8b",
@@ -53,7 +53,7 @@ def test_missing_invalid_or_timezone_free_publication_time_stays_null(
 
     assert normalized["published_at"] is None
     assert normalized["published_date"] is None
-    assert normalized["collected_at"] == datetime(2026, 12, 5, 3, 0, tzinfo=UTC)
+    assert normalized["collected_at"] == datetime(2026, 12, 5, 3, 0, tzinfo=timezone.utc)
 
 
 def test_html_payload_is_cleaned_without_script_or_style_content() -> None:
@@ -78,6 +78,57 @@ def test_non_vietnamese_content_is_explicitly_ineligible() -> None:
     normalized = normalize_bronze_observation(observation)
 
     assert normalized["language"] == "und"
+
+
+@pytest.mark.parametrize(
+    ("title", "content", "expected"),
+    [
+        (
+            "FPT cong bo ket qua kinh doanh",
+            "Cong ty FPT cong bo loi nhuan tang 20 phan tram trong quy nay.",
+            "vi",
+        ),
+        (
+            "Nguyễn Văn An joins the board",
+            "Nguyễn Văn An said the company will launch a new product next week.",
+            "und",
+        ),
+        (
+            "FPT ra mat AI Cloud",
+            "Cong ty FPT ra mat san pham AI Cloud moi va doanh thu tang manh trong quy nay.",
+            "vi",
+        ),
+        ("Tang truong", "Loi nhuan tang.", "und"),
+        ("FPT 2026", "FPT 2026 20 3000 50%.", "und"),
+    ],
+)
+def test_language_detection_uses_conservative_lexical_evidence(
+    title: str, content: str, expected: str
+) -> None:
+    observation = _observation()
+    observation["raw_title"] = title
+    observation["raw_content"] = content
+
+    normalized = normalize_bronze_observation(observation)
+
+    assert normalized["language"] == expected
+
+
+def test_language_detection_does_not_change_identity_or_content_hash_on_replay() -> None:
+    first = _observation()
+    first["raw_title"] = "FPT cong bo ket qua kinh doanh"
+    first["raw_content"] = "Cong ty FPT cong bo loi nhuan tang 20 phan tram trong quy nay."
+    replay = copy.deepcopy(first)
+    replay["ingestion_id"] = "obs-unaccented-replay"
+    replay["collected_at"] = "2026-12-05T04:00:00Z"
+    replay["ingestion_timestamp"] = "2026-12-05T04:00:01Z"
+
+    normalized_first = normalize_bronze_observation(first)
+    normalized_replay = normalize_bronze_observation(replay)
+
+    assert normalized_first["language"] == normalized_replay["language"] == "vi"
+    assert normalized_first["article_id"] == normalized_replay["article_id"]
+    assert normalized_first["content_hash"] == normalized_replay["content_hash"]
 
 
 def test_missing_inline_content_fails_with_observation_evidence() -> None:

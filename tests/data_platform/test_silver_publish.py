@@ -1,4 +1,4 @@
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from pyspark.sql import SparkSession
@@ -20,8 +20,8 @@ def _silver_record(version: int, status: str) -> dict[str, object]:
         "canonical_url": "https://example.invalid/business/source-001",
         "title": "Doanh nghiệp A ký hợp đồng thử nghiệm",
         "clean_content": f"Nội dung phiên bản {version}.",
-        "published_at": datetime(2026, 12, 5, 1, 0, tzinfo=UTC),
-        "collected_at": datetime(2026, 12, 5, 3 + version, 0, tzinfo=UTC),
+        "published_at": datetime(2026, 12, 5, 1, 0, tzinfo=timezone.utc),
+        "collected_at": datetime(2026, 12, 5, 3 + version, 0, tzinfo=timezone.utc),
         "language": "vi" if status != "INVALID" else "und",
         "author": None,
         "content_hash": str(version) * 64,

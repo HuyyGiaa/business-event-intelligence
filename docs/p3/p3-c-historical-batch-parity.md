@@ -103,6 +103,9 @@ corpus on each run.
 - A different `ingestion_id` for the same article remains a distinct Bronze observation.
 - The same canonical content hash reuses the existing Silver revision; a new later hash receives
   the next deterministic version.
+- Duplicates available together when a revision is first created select the earliest
+  `(collected_at, ingestion_id)` observation. A same-hash duplicate arriving in a later batch does
+  not retroactively mutate the persisted revision, even when its observation timestamp is earlier.
 - A crash after Bronze commit and before Silver is safe to retry: Bronze is a no-op and the
   unadvanced Silver checkpoint processes the committed observation once.
 - Historical H1 followed by live H1 preserves both Bronze observations and one Silver revision.
@@ -120,9 +123,11 @@ into a fresh target or a future reconciliation design; P3-C deliberately does no
 
 Use the existing `delta_readback.py` and `silver_readback.py` commands from the P3-A/P3-B runbooks.
 The maintained E2E test creates isolated Compose volumes, exercises historical initial/replay/
-incremental/invalid/crash/late cases, then sends the same five valid observations through real
-Redpanda, P3-A and P3-B. It compares the Silver schema and all 14 contract fields without ordering
-or tolerance exceptions:
+incremental/earlier-duplicate/invalid/crash/late cases, then sends the same seven valid observations
+through real Redpanda, P3-A and P3-B. It compares the Silver schema and all 14 contract fields
+without ordering or tolerance exceptions. Exact parity applies to equivalent inputs with equivalent
+batch/arrival ordering. Different arrival ordering can select a different initial `collected_at`;
+neither path retroactively reorders an already persisted revision:
 
 ```bash
 SE363_RUN_P3C_INTEGRATION=1 PYTHONPATH=src \
@@ -130,21 +135,23 @@ uv run --project infra/docker/collectors --locked --group dev \
   pytest -q tests/integration/test_historical_parity.py
 ```
 
-Verified local evidence on 2026-12-06:
+Verified local remediation evidence on 2026-12-10:
 
 | Scenario | Bronze observations | Silver revisions | Result |
 | --- | ---: | ---: | --- |
 | Initial A/B/C | 3 | 3 | PASS |
 | Same batch replay | 3 | 3 | PASS, no publication |
 | Duplicate H1 + later A/H2 | 5 | 4 | PASS, A versions 1 and 2 |
+| Earlier H1 duplicate + marker in later batch | 7 | 5 | PASS, A v1 remains immutable |
 | Missing/invalid publication timestamp | included | included | Both Silver fields null |
 | Invalid required field | unchanged | unchanged | Rejected before commit with evidence |
 | Crash after Bronze + retry | 3 | 3 | PASS |
-| Ambiguous late new hash | 6 | 4 | Bronze retained; Silver rejected |
-| Historical versus live | 5 each | 4 each | Exact schema and 14-field rows equal |
+| Ambiguous late new hash | 8 | 5 | Bronze retained; Silver rejected |
+| Historical versus live | 7 each | 5 each | Exact schema and 14-field rows equal |
 
-The test passed against Spark 3.5.10, Delta 3.3.2 and Redpanda 26.3.1. Evidence is synthetic only;
-P1.2B rights remain unresolved, and this does not authorize collection of publisher full text.
+The test passed in 271.41 seconds against Spark 3.5.10, Delta 3.3.2 and Redpanda 26.3.1. Evidence
+is synthetic only; P1.2B rights remain unresolved, and this does not authorize collection of
+publisher full text.
 
 ## Known limitations
 

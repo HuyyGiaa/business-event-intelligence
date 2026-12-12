@@ -130,6 +130,8 @@ inspect the persistent logs.
 - Host swap: preserved; kubelet `failSwapOn: false`.
 - Pod swap: `memorySwap.swapBehavior: NoSwap`.
 - Pod CIDR: `10.244.0.0/16`.
+- Calico routing: BGP disabled with VXLAN encapsulation; this is the supported
+  operator combination for a local overlay without BGP peers.
 - Service CIDR: `10.96.0.0/12`.
 - API advertise address: `192.168.1.14:6443`; UFW remains unchanged. It is currently
   disabled, and any future firewall enablement requires a separately reviewed rule set.

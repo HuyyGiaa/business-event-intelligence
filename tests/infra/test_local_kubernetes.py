@@ -53,7 +53,8 @@ class CalicoConfigurationTests(unittest.TestCase):
     def test_calico_is_pinned_to_the_kubeadm_pod_cidr(self) -> None:
         values = read("calico/values.yaml")
         self.assertIn("cidr: 10.244.0.0/16", values)
-        self.assertIn("encapsulation: None", values)
+        self.assertIn("bgp: Disabled", values)
+        self.assertIn("encapsulation: VXLAN", values)
         self.assertIn("natOutgoing: Enabled", values)
 
 
@@ -234,6 +235,7 @@ class PhaseScriptsTests(unittest.TestCase):
             "admissionregistration.k8s.io/v1/MutatingAdmissionPolicy", script
         )
         self.assertIn("kubectl apply --server-side", script)
+        self.assertIn("until kubectl get tigerastatus calico", script)
         self.assertIn(
             '"$helm_bin" lint "$calico_crd_chart" --kube-version 1.37.4\n'
             '"$helm_bin" template calico-crds',

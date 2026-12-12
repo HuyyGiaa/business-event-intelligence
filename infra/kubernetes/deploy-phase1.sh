@@ -70,6 +70,14 @@ grep -q 'cidr: 10.244.0.0/16' "$render_dir/calico.yaml"
   -f "$repo_root/infra/kubernetes/calico/values.yaml"
 
 kubectl --namespace tigera-operator rollout status deployment/tigera-operator --timeout=5m
+calico_status_deadline=$((SECONDS + 120))
+until kubectl get tigerastatus calico >/dev/null 2>&1; do
+  if [ "$SECONDS" -ge "$calico_status_deadline" ]; then
+    echo "Timed out waiting for the Calico Tigerastatus resource." >&2
+    exit 1
+  fi
+  sleep 2
+done
 kubectl wait --for=condition=Available tigerastatus/calico --timeout=10m
 kubectl wait --for=condition=Ready nodes --all --timeout=10m
 kubectl --namespace kube-system rollout status deployment/coredns --timeout=10m

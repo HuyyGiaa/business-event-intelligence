@@ -1,0 +1,192 @@
+# Local Kubernetes and SeaweedFS
+
+## Status
+
+- Phase verdict: `PHASE_1_IN_PROGRESS`
+- Ubuntu gate: root-only checks pending local terminal execution
+- Kubernetes gate: not installed
+- SeaweedFS gate: not installed
+- Branch: `codex/phase1-kubernetes-seaweedfs`
+- Baseline commit: `35aa725ceac1d38ca89ab305fc5f0063bcfd9762`
+
+Do not report an acceptance verdict until the live commands and persistence test in
+this runbook pass.
+
+## Verified pre-install baseline
+
+Observed on 2026-12-13 Asia/Ho_Chi_Minh:
+
+- Ubuntu 26.04.1 LTS (`resolute`), kernel `7.0.0-48-generic`.
+- 30 GiB RAM, 18 GiB available; 8 GiB swap enabled and unused.
+- Root ext4 filesystem: 334 GiB total, 77 GiB available.
+- NetworkManager, systemd-resolved, AppArmor, host containerd, and Snap Docker active.
+- cgroup v2 mounted at `/sys/fs/cgroup`.
+- LAN/default route: `192.168.1.0/24`, host `192.168.1.14`.
+- Docker bridge networks occupy `172.17.0.0/16` and `172.18.0.0/16` through
+  `172.23.0.0/16`; no route overlaps `10.244.0.0/16` or `10.96.0.0/12`.
+- Snap Docker reports 36 containers, 18 running. Its data root is
+  `/var/snap/docker/common/var-lib-docker` and runtime socket is
+  `/run/snap.docker/containerd/containerd.sock`.
+- Ubuntu containerd is 2.2.2 at `/run/containerd/containerd.sock`. The Ubuntu
+  `docker.service` also references this host socket, but the existing 36-container
+  workload is served by the separate Snap runtime. The bootstrap snapshots Snap
+  container state and aborts if it changes when host containerd is restarted.
+- NVIDIA RTX 4060 is healthy with driver 595.112.07.
+- `uv 0.13.14` and Helm `3.22.2` are installed under `~/.local/bin`; the Helm
+  archive matched the publisher checksum.
+- SE363 is clean at the recorded baseline before this branch's commits. E-Wallet is
+  clean at `835ce2b3eebc5972ea66da0605025db19600b7da`.
+- Two JSONL files contain 64 lines total (32 records represented in each historical
+  source/result file). All five SE363 and all three E-Wallet volumes exist.
+- Both Bronze and Silver volume inspections found three `_delta_log` directories.
+- Baseline contract tests: 22 passed. With infrastructure tests: 36 passed.
+
+The Ubuntu archive package is containerd 2.2.2, not 2.3.x. It is retained because it
+provides CRI v1, is supported by Ubuntu 26.04, and avoids an external runtime package
+replacement. Kubernetes uses systemd cgroups through the reviewed containerd config.
+
+## Pinned versions and sources
+
+| Component | Version | Source |
+|---|---:|---|
+| Kubernetes | 1.37.4 | `https://pkgs.k8s.io/core:/stable:/v1.37/deb/` |
+| containerd | 2.2.2 | Ubuntu 26.04 `resolute-updates` |
+| Calico | 3.33.1 | Official Tigera operator chart release |
+| Helm | 3.22.2 | `https://get.helm.sh/` |
+| SeaweedFS | 4.57 | Official `chrislusf/seaweedfs:4.57` image |
+| SeaweedFS chart | 4.57.0 | Official SeaweedFS Helm repository |
+
+Calico 3.33 explicitly tests Kubernetes 1.37. The downloaded Calico chart digest is
+`cf1f816efc484fbe0a21a54718e92f0375dd8593ae97567a51730ac759f90828`;
+the SeaweedFS chart digest is
+`aefbe7191e2ec30cc2e5d2af45bcf18646dc96792e9ecd35c4c8d73e657fcbb1`.
+
+## Installation
+
+The Codex command sandbox has `no_new_privileges`, so the one privileged step must
+run in the owner's native terminal. From the repository root, run:
+
+```bash
+sudo ./infra/kubernetes/bootstrap/install-host.sh && \
+  ./infra/kubernetes/deploy-phase1.sh
+```
+
+The first script:
+
+1. Repeats root-level Ubuntu, UFW, AppArmor, CRI, GPU, swap, and Docker checks.
+2. Saves host configuration backups and logs under
+   `~/.local/state/se363-phase1/`.
+3. Adds only the official Kubernetes v1.37 repository, simulates the exact package
+   transaction, and aborts on any removal.
+4. Installs and holds kubelet/kubeadm/kubectl 1.37.4.
+5. Configures kernel prerequisites, NetworkManager Calico exclusions, and host
+   containerd systemd cgroups.
+6. Verifies Snap Docker did not change, then initializes kubeadm from the tracked
+   configuration and writes the owner kubeconfig.
+
+The second script, running unprivileged:
+
+1. Verifies chart checksums, lints and renders both charts before installation.
+2. Installs Calico and waits for the node and CoreDNS.
+3. Creates the retained local PV/PVC and an idempotent S3 authentication Secret.
+4. Installs SeaweedFS, runs the bounded network Job, then performs the complete S3
+   persistence acceptance test.
+
+Neither script reboots, disables swap, changes a disk partition, resets a cluster, or
+deletes Docker resources. If any gate fails, stop and inspect the persistent logs.
+
+## Kubernetes configuration
+
+- CRI socket: `/run/containerd/containerd.sock`.
+- cgroup driver: systemd.
+- Host swap: preserved; kubelet `failSwapOn: false`.
+- Pod swap: `memorySwap.swapBehavior: NoSwap`.
+- Pod CIDR: `10.244.0.0/16`.
+- Service CIDR: `10.96.0.0/12`.
+- API advertise address: `192.168.1.14:6443`; UFW remains enabled and unchanged
+  unless live acceptance identifies a specific rule that is required.
+- Single control-plane node is registered without a scheduling taint.
+- Reserved: 500m CPU/512 MiB each for Kubernetes and system services.
+
+The kubeadm file is pinned to the current DHCP address and hostname. If either changes,
+stop and update both kubeadm SAN/address fields or local-PV node affinity before use.
+
+## SeaweedFS configuration
+
+- Namespace: `se363-storage`.
+- Release/service: `seaweedfs` / `seaweedfs-all-in-one`.
+- S3 cluster endpoint: `http://seaweedfs-all-in-one.se363-storage.svc.cluster.local:8333`.
+- Host access: `kubectl -n se363-storage port-forward --address 127.0.0.1 service/seaweedfs-all-in-one 8333:8333`.
+- Bucket: `se363-lakehouse`.
+- PVC/PV: `se363-seaweedfs-data` / `se363-seaweedfs-pv`, ReadWriteOnce.
+- Host directory: `/var/lib/se363/seaweedfs`.
+- Reclaim policy: `Retain`.
+- Requests: 100m CPU, 256 MiB; limits: 1 CPU, 2 GiB.
+
+The 30 GiB PV capacity is Kubernetes scheduling metadata. It is not a filesystem quota,
+does not reserve 30 GiB, and does not prevent SeaweedFS from filling the root disk.
+
+The live Secret `se363-seaweedfs-s3` contains an admin identity for local bucket
+administration and a writer identity for future Pods. It is created once and reused.
+Credentials are never printed or committed. Future workloads should reference the
+Secret by key; they must not copy values into manifests.
+
+## Operations
+
+```bash
+kubectl get nodes -o wide
+kubectl get pods -A -o wide
+kubectl -n se363-storage get deployment,service,pvc
+kubectl get pv se363-seaweedfs-pv
+kubectl -n se363-storage logs deployment/seaweedfs-all-in-one
+kubectl -n se363-storage rollout restart deployment/seaweedfs-all-in-one
+du -sh /var/lib/se363/seaweedfs
+df -hT /
+```
+
+The rollout restart is safe when the PVC is bound. Do not uninstall the release, delete
+the PVC/PV, change the retained host path, or modify the Secret without a reviewed data
+and credential migration plan.
+
+## Data safety and recovery
+
+- A local PV survives container and Pod recreation, but not disk failure or loss of
+  this single node.
+- `Retain` prevents automatic PV deletion; it does not back up bytes.
+- Back up `/var/lib/se363/seaweedfs` only from a consistent/quiesced state and protect
+  the Kubernetes Secret separately. Never commit its decoded contents.
+- The host-upgrade recovery bundle remains at
+  `/home/huyy-giaa/Backups/se363-host-upgrade-2026-12-13`.
+- Never run destructive cluster reset, PV/PVC deletion, host-path cleanup, Docker
+  pruning, disk formatting, or partition changes without owner approval.
+
+## Acceptance evidence
+
+Pending live execution. The acceptance script records:
+
+- Node, Calico, CoreDNS, and all namespace Pod status.
+- Successful bounded DNS and Pod-to-Service Job.
+- Anonymous S3 PUT HTTP rejection status.
+- Authenticated bucket/object listing.
+- Original, pre-recreation, and post-recreation SHA-256 values.
+- Old and new SeaweedFS Pod UIDs and rollout status.
+- PV/PVC binding, resource requests/limits, root disk and data-directory usage.
+- Docker daemon, network, and volume inventories after CNI installation.
+
+Persistent logs are under `~/.local/state/se363-phase1/`. Credential values are not
+written to those logs.
+
+## Limitations
+
+- Single-node control plane, storage, and application runtime are not highly available.
+- The local PV is tied to one hostname and one root filesystem.
+- The API advertise address is tied to the current LAN address.
+- No metrics-server is installed; Kubernetes resource requests/limits and host process
+  metrics are used instead of `kubectl top`.
+- SeaweedFS is not yet accepted for Delta Lake transaction semantics. Phase 2 must run
+  separate S3A/Delta create, read, MERGE, replay, and restart tests before any migration.
+
+## Next gate
+
+After and only after `PHASE_1_KUBERNETES_SEAWEEDFS_ACCEPTED`, the next task is Phase 2
+Spark + Delta Lake integration with SeaweedFS. This runbook does not implement it.

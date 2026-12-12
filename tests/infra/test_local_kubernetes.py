@@ -73,7 +73,7 @@ class SeaweedFSConfigurationTests(unittest.TestCase):
             "persistentVolumeReclaimPolicy: Retain",
             "path: /var/lib/se363/seaweedfs",
             "storageClassName: se363-local-retain",
-            "huyy-giaa-System-Product-Name",
+            "huyy-giaa-system-product-name",
         ):
             with self.subTest(value=value):
                 self.assertIn(value, pv)
@@ -146,6 +146,68 @@ class AcceptanceWorkloadTests(unittest.TestCase):
         self.assertIn("activeDeadlineSeconds: 120", manifest)
         self.assertIn("nslookup", manifest)
         self.assertIn("wget", manifest)
+
+
+class PhaseScriptsTests(unittest.TestCase):
+    """Keep privileged bootstrap and live acceptance explicit and bounded."""
+
+    def test_host_installer_simulates_packages_and_never_resets_or_reboots(self) -> None:
+        script = read("bootstrap/install-host.sh")
+        for value in (
+            "set -Eeuo pipefail",
+            "apt-get --simulate install",
+            "kubelet=1.37.4-1.1",
+            "kubeadm=1.37.4-1.1",
+            "kubectl=1.37.4-1.1",
+            "apt-mark hold",
+            "kubeadm init --config",
+            "io.containerd.grpc.v1",
+            "snap.docker",
+        ):
+            with self.subTest(value=value):
+                self.assertIn(value, script)
+        for forbidden in ("kubeadm reset", "swapoff"):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, script)
+        self.assertNotRegex(
+            script,
+            r"(?m)^\s*(sudo\s+)?(reboot|shutdown\s+-r|systemctl\s+reboot)\b",
+        )
+
+    def test_phase_deployer_renders_pinned_charts_before_install(self) -> None:
+        script = read("deploy-phase1.sh")
+        for value in (
+            "v3.33.1",
+            "4.57.0",
+            "create-s3-secret.sh",
+            "kubectl apply",
+            "rollout status",
+        ):
+            with self.subTest(value=value):
+                self.assertIn(value, script)
+        self.assertRegex(script, r'"\$helm_bin" template')
+        self.assertRegex(script, r'"\$helm_bin" upgrade --install')
+        self.assertIn('[[ "$($helm_bin version --short)" != v3.22.2+* ]]', script)
+        self.assertIn("--show-only templates/all-in-one/all-in-one-deployment.yaml", script)
+        self.assertIn("--show-only templates/all-in-one/all-in-one-service.yml", script)
+        self.assertNotIn('>"$render_dir/seaweedfs.yaml"', script)
+
+    def test_acceptance_recreates_pod_and_compares_hashes(self) -> None:
+        script = read("acceptance/verify-phase1.sh")
+        for value in (
+            "--address 127.0.0.1",
+            "sha256sum",
+            "AWS_ACCESS_KEY_ID",
+            "anonymous",
+            "kubectl delete pod",
+            "rollout status",
+            "docker info",
+        ):
+            with self.subTest(value=value):
+                self.assertIn(value, script)
+        for forbidden in ("docker volume rm", "docker network rm", "kubeadm reset"):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, script)
 
 
 if __name__ == "__main__":

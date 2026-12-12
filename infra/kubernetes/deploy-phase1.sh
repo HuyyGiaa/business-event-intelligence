@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Install pinned Calico and persistent SeaweedFS, then run Phase 1 acceptance.
+set -Eeuo pipefail
+
+if [ "${EUID}" -eq 0 ]; then
+  echo "Run this script as the desktop user, not root." >&2
+  exit 1
+fi
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+owner_home="$(getent passwd "$(id -un)" | cut -d: -f6)"
+state_dir="$owner_home/.local/state/se363-phase1"
+render_dir="$state_dir/rendered"
+chart_dir="$state_dir/charts"
+mkdir -p "$render_dir" "$chart_dir"
+log_file="$state_dir/deploy-phase1.log"
+exec > >(tee -a "$log_file") 2>&1
+
+export KUBECONFIG="$owner_home/.kube/config"
+helm_bin="$owner_home/.local/bin/helm"
+if [ ! -x "$helm_bin" ]; then
+  echo "Pinned Helm 3.22.2 was not found at $helm_bin." >&2
+  exit 1
+fi
+if [[ "$($helm_bin version --short)" != v3.22.2+* ]]; then
+  echo "Helm version is not 3.22.2." >&2
+  exit 1
+fi
+
+kubectl cluster-info
+kubectl get nodes -o wide
+
+calico_chart="$chart_dir/tigera-operator-v3.33.1.tgz"
+seaweed_chart="$chart_dir/seaweedfs-4.57.0.tgz"
+curl -fsSLo "$calico_chart" https://github.com/projectcalico/calico/releases/download/v3.33.1/tigera-operator-v3.33.1.tgz
+curl -fsSLo "$seaweed_chart" https://seaweedfs.github.io/seaweedfs/helm/seaweedfs-4.57.0.tgz
+printf '%s  %s\n' cf1f816efc484fbe0a21a54718e92f0375dd8593ae97567a51730ac759f90828 "$calico_chart" | sha256sum -c -
+printf '%s  %s\n' aefbe7191e2ec30cc2e5d2af45bcf18646dc96792e9ecd35c4c8d73e657fcbb1 "$seaweed_chart" | sha256sum -c -
+
+"$helm_bin" lint "$calico_chart" -f "$repo_root/infra/kubernetes/calico/values.yaml"
+"$helm_bin" template tigera-operator "$calico_chart" \
+  --namespace tigera-operator --kube-version 1.37.4 \
+  -f "$repo_root/infra/kubernetes/calico/values.yaml" \
+  >"$render_dir/calico.yaml"
+grep -q 'cidr: 10.244.0.0/16' "$render_dir/calico.yaml"
+"$helm_bin" upgrade --install tigera-operator "$calico_chart" \
+  --namespace tigera-operator --create-namespace --wait --timeout 10m \
+  -f "$repo_root/infra/kubernetes/calico/values.yaml"
+
+kubectl --namespace tigera-operator rollout status deployment/tigera-operator --timeout=5m
+kubectl wait --for=condition=Available tigerastatus/calico --timeout=10m
+kubectl wait --for=condition=Ready nodes --all --timeout=10m
+kubectl --namespace kube-system rollout status deployment/coredns --timeout=10m
+kubectl get pods -A -o wide
+
+kubectl apply -f "$repo_root/infra/kubernetes/namespace.yaml"
+kubectl apply -f "$repo_root/infra/kubernetes/storage/local-pv.yaml"
+kubectl apply -f "$repo_root/infra/kubernetes/storage/local-pvc.yaml"
+"$repo_root/infra/kubernetes/storage/create-s3-secret.sh"
+
+"$helm_bin" lint "$seaweed_chart" -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml"
+seaweed_workload="$render_dir/seaweedfs-workload.yaml"
+"$helm_bin" template seaweedfs "$seaweed_chart" \
+  --namespace se363-storage --kube-version 1.37.4 \
+  --show-only templates/all-in-one/all-in-one-deployment.yaml \
+  --show-only templates/all-in-one/all-in-one-service.yml \
+  -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml" \
+  >"$seaweed_workload"
+grep -q 'claimName: se363-seaweedfs-data' "$seaweed_workload"
+grep -q 'mountPath: /data' "$seaweed_workload"
+if grep -Eq 'type: (NodePort|LoadBalancer)|nodePort:|hostPort:' "$seaweed_workload"; then
+  echo "Rendered SeaweedFS unexpectedly exposes a host/public port." >&2
+  exit 1
+fi
+"$helm_bin" upgrade --install seaweedfs "$seaweed_chart" \
+  --namespace se363-storage --wait --timeout 10m \
+  -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml"
+
+kubectl --namespace se363-storage rollout status deployment/seaweedfs-all-in-one --timeout=10m
+kubectl --namespace se363-storage get pods,service,pvc -o wide
+kubectl get pv se363-seaweedfs-pv
+
+kubectl --namespace se363-storage delete job network-smoke --ignore-not-found --wait=true
+kubectl apply -f "$repo_root/infra/kubernetes/acceptance/network-smoke.yaml"
+kubectl --namespace se363-storage rollout status deployment/network-smoke-server --timeout=5m
+kubectl --namespace se363-storage wait --for=condition=complete job/network-smoke --timeout=5m
+kubectl --namespace se363-storage logs job/network-smoke
+
+"$repo_root/infra/kubernetes/acceptance/verify-phase1.sh"

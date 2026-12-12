@@ -8,6 +8,7 @@ dependencies = [
     "feedparser>=6.0.14",
     "httpx>=0.29.0",
     "jsonschema>=4.26.0",
+    "minio>=7.2,<8",
     "python-dateutil>=4.0.0",
     "selectolax>=1.0.2",
 ]

@@ -2,15 +2,15 @@
 
 ## Status
 
-- Phase verdict: `PHASE_1_IN_PROGRESS`
-- Ubuntu gate: root-only checks pending local terminal execution
-- Kubernetes gate: not installed
-- SeaweedFS gate: not installed
+- Phase verdict: `PHASE_1_KUBERNETES_SEAWEEDFS_ACCEPTED`
+- Ubuntu gate: verified after the approved runtime replacement
+- Kubernetes gate: deployed and verified on 2026-12-13 Asia/Ho_Chi_Minh
+- SeaweedFS gate: deployed; authenticated persistence acceptance passed
 - Branch: `codex/phase1-kubernetes-seaweedfs`
 - Baseline commit: `35aa725ceac1d38ca89ab305fc5f0063bcfd9762`
 
-Do not report an acceptance verdict until the live commands and persistence test in
-this runbook pass.
+Live acceptance completed only after the commands and persistence test in this
+runbook passed.
 
 ## Verified pre-install baseline
 
@@ -197,7 +197,8 @@ and credential migration plan.
 
 ## Acceptance evidence
 
-Pending live execution. The acceptance script records and asserts:
+Live execution passed on 2026-12-13 Asia/Ho_Chi_Minh. The acceptance script recorded
+and asserted:
 
 - Node, Calico, CoreDNS, and all namespace Pod status.
 - Successful bounded DNS and Pod-to-Service Job.
@@ -220,6 +221,20 @@ Bronze/Silver Delta logs, and host networking.
 Persistent logs are under `~/.local/state/se363-phase1/`. Credential values are not
 written to those logs.
 
+Observed live results:
+
+- Node `huyy-giaa-system-product-name` Ready on Kubernetes 1.37.4 and
+  containerd 2.3.6.
+- Calico, IP pools, CoreDNS, and the bounded network smoke workload healthy.
+- SeaweedFS chart/image 4.57.0/4.57 deployed with the retained 30 GiB local PV/PVC
+  bound at `/var/lib/se363/seaweedfs`.
+- Anonymous PUT returned HTTP 403. Authenticated PUT/LIST/GET succeeded.
+- Original, pre-recreation, and post-recreation SHA-256 were all
+  `f3688ab99533fa24a32fca75c4080171518a53a41c7c5771cfbf2ef862f236f7`.
+- Docker container, volume, and network inventories matched their pre-install
+  snapshots; historical JSONL checksums and required SE363/E-Wallet volumes remained
+  present.
+
 ## Limitations
 
 - Single-node control plane, storage, and application runtime are not highly available.
@@ -232,5 +247,5 @@ written to those logs.
 
 ## Next gate
 
-After and only after `PHASE_1_KUBERNETES_SEAWEEDFS_ACCEPTED`, the next task is Phase 2
-Spark + Delta Lake integration with SeaweedFS. This runbook does not implement it.
+Phase 1 is accepted. The next task is Phase 2 Spark + Delta Lake integration with
+SeaweedFS. This runbook does not implement it.

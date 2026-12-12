@@ -2,15 +2,17 @@
 
 ## Status
 
-- Phase verdict: `PHASE_1_KUBERNETES_SEAWEEDFS_ACCEPTED`
+- Phase verdict: `PHASE_1_BLOCKED`
 - Ubuntu gate: verified after the approved runtime replacement
 - Kubernetes gate: deployed and verified on 2026-12-13 Asia/Ho_Chi_Minh
 - SeaweedFS gate: deployed; authenticated persistence acceptance passed
+- Final preservation gate: root-level post-deployment Bronze/Silver `_delta_log`
+  audit pending
 - Branch: `codex/phase1-kubernetes-seaweedfs`
 - Baseline commit: `35aa725ceac1d38ca89ab305fc5f0063bcfd9762`
 
-Live acceptance completed only after the commands and persistence test in this
-runbook passed.
+Kubernetes and storage live acceptance passed. Do not report the final Phase 1
+acceptance verdict until the pending root-level Delta-log preservation audit passes.
 
 ## Verified pre-install baseline
 
@@ -234,6 +236,8 @@ Observed live results:
 - Docker container, volume, and network inventories matched their pre-install
   snapshots; historical JSONL checksums and required SE363/E-Wallet volumes remained
   present.
+- Pending: record the post-deployment `_delta_log` directory counts inside the
+  root-owned Bronze and Silver Snap Docker volume paths.
 
 ## Limitations
 
@@ -247,5 +251,5 @@ Observed live results:
 
 ## Next gate
 
-Phase 1 is accepted. The next task is Phase 2 Spark + Delta Lake integration with
-SeaweedFS. This runbook does not implement it.
+After the final preservation gate passes, the next task is Phase 2 Spark + Delta Lake
+integration with SeaweedFS. This runbook does not implement it.

@@ -2,6 +2,16 @@
 
 Evidence date: 06/12/2026 (Asia/Ho_Chi_Minh). Scope: Historical Corpus and Live Ingestion feasibility only. No production crawler, full-text download, mass scraping or P1.2 work was performed.
 
+Phase 2 registry refresh: 13/12/2026 (Asia/Ho_Chi_Minh). The machine-readable registry at
+`src/se363_collectors/historical/source_registry.json` expands the shortlist to 13 candidates and
+keeps collection rights separate from technical access. The refresh performed no article-body
+crawl. It adds Vietstock (licensed data/rightsholder posture), VnEconomy and VietnamBiz (terms for
+corpus/ML use not verified), and VnBusiness (current terms explicitly prohibit robot/crawler
+collection and copying without approval). World Bank remains approved only for the bounded local
+educational/noncommercial full-text pipeline with attribution; its registry record deliberately
+does not claim annotation or ML-training permission. CafeF, VnExpress and Tuổi Trẻ remain
+metadata-only.
+
 P1.2B implementation addendum date: 10/12/2026. The World Bank educational-use pilot and VOA
 availability check described below were performed after the original audit.
 

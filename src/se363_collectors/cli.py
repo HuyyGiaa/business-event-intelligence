@@ -14,6 +14,15 @@ from pathlib import Path
 from se363_contracts.semantics import article_id_for
 
 from .archive import WorldBankArchiveDiscovery, WorldBankSearchClient
+from .historical.campaign import (
+    CampaignConfig,
+    campaign_task_from_index,
+    commit_jsonl_shard,
+    validate_task_count,
+)
+from .historical.manifest import ShardManifest
+from .historical.merge import merge_completed_shards
+from .historical.storage import S3ObjectStore
 from .http import ArticleFetcher, HttpFetcher
 from .kafka import ConfluentKafkaTransport, NewsRawProducer
 from .live import LiveNewsIngestion, PollingLoop, RetryingRssFetcher
@@ -29,6 +38,10 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     options = parser.parse_args(arguments)
 
+    if options.command == "historical-run-indexed":
+        return _historical_run_indexed(options)
+    if options.command == "historical-merge":
+        return _historical_merge(options)
     if options.command == "poll-live":
         return _poll_live(options)
     if options.command == "publish-fixtures":
@@ -188,7 +201,60 @@ def _build_parser() -> argparse.ArgumentParser:
     quality.add_argument("--input", type=Path, required=True)
     quality.add_argument("--silver-readback", type=Path)
     quality.add_argument("--output", type=Path)
+
+    indexed = subparsers.add_parser(
+        "historical-run-indexed",
+        help="commit one fixed indexed campaign task to SeaweedFS landing",
+    )
+    indexed.add_argument("--tasks-file", type=Path, required=True)
+    indexed.add_argument("--task-index", type=int, required=True)
+    indexed.add_argument("--endpoint", required=True)
+    indexed.add_argument("--bucket", default="se363-lakehouse")
+
+    merge = subparsers.add_parser(
+        "historical-merge", help="merge selected COMPLETE landing manifests"
+    )
+    merge.add_argument("--manifest-key", action="append", required=True)
+    merge.add_argument("--batch-id", required=True)
+    merge.add_argument("--endpoint", required=True)
+    merge.add_argument("--bucket", default="se363-lakehouse")
     return parser
+
+
+def _historical_run_indexed(options: argparse.Namespace) -> int:
+    tasks = json.loads(options.tasks_file.read_text(encoding="utf-8"))
+    if not isinstance(tasks, list):
+        raise TypeError("tasks file must contain an array")
+    validate_task_count(tasks)
+    task = campaign_task_from_index(tasks, options.task_index)
+    store = S3ObjectStore(endpoint_url=options.endpoint, bucket=options.bucket)
+    input_path = Path(str(task["input_path"]))
+    manifest = commit_jsonl_shard(
+        store,
+        CampaignConfig(
+            source=str(task["source"]),
+            run_id=str(task["run_id"]),
+            date_from=str(task["date_from"]),
+            date_to=str(task["date_to"]),
+            historical_cutoff=str(task["historical_cutoff"]),
+            collector_version=str(task["collector_version"]),
+        ),
+        input_path.read_bytes(),
+        part_number=int(task.get("part_number", 1)),
+    )
+    print(manifest.to_json())
+    return 0
+
+
+def _historical_merge(options: argparse.Namespace) -> int:
+    store = S3ObjectStore(endpoint_url=options.endpoint, bucket=options.bucket)
+    manifests = tuple(
+        ShardManifest.from_json(store.get_bytes(key).decode())
+        for key in options.manifest_key
+    )
+    result = merge_completed_shards(store, manifests, batch_id=options.batch_id)
+    print(result.to_json())
+    return 0
 
 
 def _add_common_arguments(parser: argparse.ArgumentParser) -> None:

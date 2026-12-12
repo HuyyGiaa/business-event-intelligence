@@ -45,8 +45,7 @@ printf '%s  %s\n' cf1f816efc484fbe0a21a54718e92f0375dd8593ae97567a51730ac759f908
 printf '%s  %s\n' 9c85b80934e8759b75ceec4831925b379ca72e3946b7c659c0458b6c4b1ba478 "$calico_crd_chart" | sha256sum -c -
 printf '%s  %s\n' aefbe7191e2ec30cc2e5d2af45bcf18646dc96792e9ecd35c4c8d73e657fcbb1 "$seaweed_chart" | sha256sum -c -
 
-"$helm_bin" lint "$calico_crd_chart" --kube-version 1.37.4 \
-  --api-versions admissionregistration.k8s.io/v1/MutatingAdmissionPolicy
+"$helm_bin" lint "$calico_crd_chart" --kube-version 1.37.4
 "$helm_bin" template calico-crds "$calico_crd_chart" \
   --kube-version 1.37.4 \
   --api-versions admissionregistration.k8s.io/v1/MutatingAdmissionPolicy \

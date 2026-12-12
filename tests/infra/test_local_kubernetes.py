@@ -234,6 +234,11 @@ class PhaseScriptsTests(unittest.TestCase):
             "admissionregistration.k8s.io/v1/MutatingAdmissionPolicy", script
         )
         self.assertIn("kubectl apply --server-side", script)
+        self.assertIn(
+            '"$helm_bin" lint "$calico_crd_chart" --kube-version 1.37.4\n'
+            '"$helm_bin" template calico-crds',
+            script,
+        )
         self.assertIn("templates/sftp/sftp-secret.yaml", script)
         self.assertIn("install -m 0644 /dev/null", script)
         self.assertIn('>"$render_dir/seaweedfs.yaml"', script)

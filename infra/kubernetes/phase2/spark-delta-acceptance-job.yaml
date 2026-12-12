@@ -1,0 +1,73 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: se363-delta-s3-acceptance
+  namespace: se363-storage
+  labels:
+    app.kubernetes.io/name: se363-delta-s3-acceptance
+    app.kubernetes.io/part-of: se363
+    se363.io/phase: historical-data-platform
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: se363-delta-s3-acceptance
+        app.kubernetes.io/part-of: se363
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: spark
+          image: se363-spark-processing:phase2
+          imagePullPolicy: Never
+          args:
+            - --master
+            - local[2]
+            - --packages
+            - io.delta:delta-spark_2.12:3.3.2,org.apache.hadoop:hadoop-aws:3.3.4
+            - --conf
+            - spark.jars.ivy=/opt/spark/ivy
+            - --conf
+            - spark.driver.memory=1536m
+            - --conf
+            - spark.hadoop.fs.s3a.access.key=$(AWS_ACCESS_KEY_ID)
+            - --conf
+            - spark.hadoop.fs.s3a.secret.key=$(AWS_SECRET_ACCESS_KEY)
+            - /opt/se363/src/se363_data_platform/streaming/s3_delta_acceptance.py
+            - --run-id
+            - $(RUN_ID)
+            - --endpoint
+            - http://seaweedfs-all-in-one.se363-storage:8333
+            - --table-path
+            - s3a://se363-lakehouse/acceptance/phase2/$(RUN_ID)/delta
+            - --evidence-path
+            - s3a://se363-lakehouse/acceptance/phase2/$(RUN_ID)/write-result.json
+            - --mode
+            - $(MODE)
+          env:
+            - name: RUN_ID
+              value: phase2-delta-001
+            - name: MODE
+              value: write
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_access_key
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_secret_key
+            - name: AWS_REGION
+              value: us-east-1
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 3Gi

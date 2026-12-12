@@ -28,8 +28,10 @@ foundation for later Spark/Delta work, without deploying later phases.
 
 - No Spark/Delta S3A integration, crawler deployment, Redpanda, PostgreSQL, NLP,
   Gold, Agents, or other later-phase services.
-- No Docker replacement, volume/image/network deletion, disk formatting, partition
-  changes, Kubernetes reset, host reboot, Git push, or merge.
+- No Snap Docker replacement, volume/image/network deletion, disk formatting,
+  partition changes, Kubernetes reset, host reboot, Git push, or merge. The owner
+  separately approved removing the unused Ubuntu `docker.io`, `containerd`, and
+  `runc` packages in the exact transaction that installs containerd.io 2.3.6.
 - No public NodePort/LoadBalancer, committed credentials, kubeconfig, or private keys.
 - No broad disabling of UFW, AppArmor, or NetworkManager.
 
@@ -37,7 +39,7 @@ foundation for later Spark/Delta work, without deploying later phases.
 
 - Ubuntu 26.04.1, kernel 7.0.0-48, roughly 30 GiB RAM and 77 GiB free disk.
 - The live Snap Docker runtime is `/run/snap.docker/containerd/containerd.sock`; the
-  Kubernetes runtime is the Ubuntu containerd at `/run/containerd/containerd.sock`.
+  Kubernetes runtime is containerd.io 2.3.6 at `/run/containerd/containerd.sock`.
 - LAN `192.168.1.0/24` and Docker `172.17.0.0/16` through `172.23.0.0/16` must not
   overlap the Kubernetes CIDRs.
 - Static local PV capacity is scheduling metadata, not a physical quota or reserved
@@ -48,13 +50,11 @@ foundation for later Spark/Delta work, without deploying later phases.
 
 ### Container runtime
 
-1. Replace Ubuntu containerd 2.2.2 with an external 2.3.x package. This more closely
-   matches the earlier preference but risks the host Docker service and loses Ubuntu's
-   supported package integration.
-2. Reuse Ubuntu containerd 2.2.2 and enable its CRI v1 plugin with
-   `SystemdCgroup = true`. Chosen because Kubernetes 1.37 requires CRI v1, which this
-   runtime provides, and no risky package replacement is necessary. Snap Docker remains
-   isolated on its own containerd 2.4.2 socket.
+1. Replace Ubuntu containerd 2.2.2 with Docker's signed, checksum-pinned
+   containerd.io 2.3.6 package. Initially deferred, then selected after Kubernetes
+   1.37 compatibility review and explicit owner approval of the exact removal set.
+2. Reuse Ubuntu containerd 2.2.2. Rejected after compatibility review. Snap Docker
+   remains isolated on its own containerd socket and is gated by before/after checks.
 
 ### Calico installation
 

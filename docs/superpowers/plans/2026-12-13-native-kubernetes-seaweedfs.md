@@ -4,15 +4,15 @@
 
 **Goal:** Build and accept a native single-node Kubernetes 1.37.4 cluster with persistent authenticated SeaweedFS 4.57 S3 storage on Ubuntu 26.04.1.
 
-**Architecture:** Reuse Ubuntu containerd 2.2.2 with CRI v1 and systemd cgroups, bootstrap kubeadm with host swap preserved and Pod swap disabled, and install Calico 3.33.1 from its pinned operator chart. Bind SeaweedFS All-in-One's complete `/data` directory to a retained static local PV and expose S3 only through a ClusterIP plus localhost port-forward.
+**Architecture:** Replace the unused Ubuntu container runtime packages through the owner-approved exact transaction with checksum-pinned containerd.io 2.3.6, configure CRI v1 and systemd cgroups, bootstrap kubeadm with host swap preserved and Pod swap disabled, and install Calico 3.33.1 from its pinned operator chart. Bind SeaweedFS All-in-One's complete `/data` directory to a retained static local PV and expose S3 only through a ClusterIP plus localhost port-forward.
 
-**Tech Stack:** Ubuntu 26.04.1, containerd 2.2.2, Kubernetes 1.37.4, Calico 3.33.1, Helm 3.22.2, SeaweedFS/chart 4.57/4.57.0, Bash, Kubernetes YAML, Python unittest
+**Tech Stack:** Ubuntu 26.04.1, containerd.io 2.3.6, Kubernetes 1.37.4, Calico 3.33.1, Helm 3.22.2, SeaweedFS/chart 4.57/4.57.0, Bash, Kubernetes YAML, Python unittest
 
 **Spec:** `docs/superpowers/specs/2026-12-13-native-kubernetes-seaweedfs-design.md`
 
 ## Global Constraints
 
-- Do not remove Docker or unrelated packages, or delete containers, images, networks, volumes, datasets, or Git history.
+- Do not remove Snap Docker or unrelated packages, or delete containers, images, networks, volumes, datasets, or Git history. Only the exact owner-approved removal of Ubuntu `docker.io`, `containerd`, and `runc` is allowed.
 - Do not format/repartition disks, reset Kubernetes, reboot, push, merge, or broadly disable UFW/AppArmor.
 - Do not commit credentials, kubeconfig, private keys, or generated local evidence containing secrets.
 - Preserve the 8 GiB host swap; kubelet must use `failSwapOn: false` and `memorySwap.swapBehavior: NoSwap`.

@@ -163,6 +163,23 @@ class PhaseScriptsTests(unittest.TestCase):
             "kubeadm init --config",
             "io.containerd.grpc.v1",
             "snap.docker",
+            "containerd.io=2.3.6-1~ubuntu.26.04~resolute",
+            "0d51e79668678f0e92a116ae4092226ed24b1479d58760f1c3ac9c2880f28b28",
+            "approved_removals=(containerd docker.io runc)",
+            "approved_installs=(containerd.io)",
+            "ctr namespaces list --quiet",
+            'ctr --namespace "$namespace" containers list --quiet',
+            'ctr --namespace "$namespace" tasks list --quiet',
+            "/snap/docker/current/bin/docker",
+            "snap-docker-volumes-before.txt",
+            "snap-docker-networks-before.txt",
+            "verify_required_data_volumes",
+            "se363-jsonl-before.sha256",
+            "ewallet-data-ai-platform_minio-data",
+            "se363-p12b-pilot_bronze-data",
+            "snap-docker-state-preflight-1.txt",
+            "sleep 30",
+            "less than five minutes uptime",
             "ipaddress.ip_network(\"10.244.0.0/16\")",
             "ipaddress.ip_network(\"10.96.0.0/12\")",
         ):
@@ -171,14 +188,14 @@ class PhaseScriptsTests(unittest.TestCase):
         for forbidden in ("kubeadm reset", "swapoff"):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, script)
-        self.assertIn("docker ps -a --no-trunc", script)
+        self.assertIn('"$snap_docker" ps -a --no-trunc', script)
         self.assertIn("systemctl show --property=MainPID --value snap.docker.dockerd.service", script)
         self.assertIn("pgrep -a -x containerd", script)
-        self.assertIn("systemctl is-active docker.service", script)
+        self.assertEqual(script.count("systemctl is-active docker.service"), 1)
         self.assertNotIn("{{.Status}}", script)
         self.assertIn('/var/snap/docker/common/var-lib-docker', script)
         self.assertIn('/run/snap.docker/containerd/containerd.sock', script)
-        self.assertIn("docker ps --filter status=running", script)
+        self.assertIn('"$snap_docker" ps --filter status=running', script)
         self.assertIn("/var/lib/etcd", script)
         self.assertIn("/etc/kubernetes/pki", script)
         self.assertIn(".State.StartedAt", script)
@@ -206,10 +223,13 @@ class PhaseScriptsTests(unittest.TestCase):
         self.assertRegex(script, r'"\$helm_bin" upgrade --install')
         self.assertIn('[[ "$($helm_bin version --short)" != v3.22.2+* ]]', script)
         self.assertIn("patched_seaweed_chart", script)
+        self.assertIn('/snap/docker/current/bin/docker', script)
         self.assertIn("templates/sftp/sftp-secret.yaml", script)
         self.assertIn("install -m 0644 /dev/null", script)
         self.assertIn('>"$render_dir/seaweedfs.yaml"', script)
         self.assertIn("snap-docker-running-baseline.txt", script)
+        self.assertIn("snap-docker-volumes-after-calico.txt", script)
+        self.assertIn("snap-docker-networks-after-calico.txt", script)
         self.assertIn(".State.StartedAt", script)
         self.assertLess(
             script.index('"$helm_bin" template seaweedfs'),
@@ -225,7 +245,8 @@ class PhaseScriptsTests(unittest.TestCase):
             "anonymous",
             "kubectl delete pod",
             "rollout status",
-            "docker info",
+            '"$docker_cli" info',
+            "/snap/docker/current/bin/docker",
             "awscli==1.46.3",
             "LIVE_K8S_STORAGE_ACCEPTANCE_PASSED",
             "tigerastatus/calico",

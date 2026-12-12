@@ -6,8 +6,13 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
 owner_home="$(getent passwd "$(id -un)" | cut -d: -f6)"
 state_dir="$owner_home/.local/state/se363-phase1"
 evidence_dir="$state_dir/evidence"
+docker_cli=/snap/docker/current/bin/docker
 mkdir -p "$evidence_dir"
 exec > >(tee -a "$evidence_dir/phase1-acceptance.log") 2>&1
+if [ ! -x "$docker_cli" ]; then
+  echo "Expected Snap Docker CLI at $docker_cli." >&2
+  exit 1
+fi
 
 export KUBECONFIG="$owner_home/.kube/config"
 namespace="se363-storage"
@@ -127,9 +132,9 @@ kubectl --namespace "$namespace" get deployment seaweedfs-all-in-one \
 free -h
 df -hT /
 kubectl --namespace "$namespace" exec deployment/seaweedfs-all-in-one -- du -sh /data
-docker info --format 'Containers={{.Containers}} Running={{.ContainersRunning}} Root={{.DockerRootDir}}'
-docker network ls
-docker volume ls
+"$docker_cli" info --format 'Containers={{.Containers}} Running={{.ContainersRunning}} Root={{.DockerRootDir}}'
+"$docker_cli" network ls
+"$docker_cli" volume ls
 getent hosts kubernetes.io
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
 

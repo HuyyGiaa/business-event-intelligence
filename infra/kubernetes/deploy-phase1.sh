@@ -10,6 +10,7 @@ fi
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 owner_home="$(getent passwd "$(id -un)" | cut -d: -f6)"
 state_dir="$owner_home/.local/state/se363-phase1"
+docker_cli=/snap/docker/current/bin/docker
 render_dir="$state_dir/rendered"
 chart_dir="$state_dir/charts"
 mkdir -p "$render_dir" "$chart_dir"
@@ -29,6 +30,10 @@ fi
 
 kubectl cluster-info
 kubectl get nodes -o wide
+if [ ! -x "$docker_cli" ]; then
+  echo "Expected Snap Docker CLI at $docker_cli." >&2
+  exit 1
+fi
 
 calico_chart="$chart_dir/tigera-operator-v3.33.1.tgz"
 seaweed_chart="$chart_dir/seaweedfs-4.57.0.tgz"
@@ -52,9 +57,24 @@ kubectl wait --for=condition=Available tigerastatus/calico --timeout=10m
 kubectl wait --for=condition=Ready nodes --all --timeout=10m
 kubectl --namespace kube-system rollout status deployment/coredns --timeout=10m
 kubectl get pods -A -o wide
+"$docker_cli" ps -a --no-trunc --format '{{.ID}} {{.Names}}' \
+  | sort >"$state_dir/snap-docker-inventory-after-calico.txt"
+"$docker_cli" volume ls --format '{{.Name}}' \
+  | sort >"$state_dir/snap-docker-volumes-after-calico.txt"
+"$docker_cli" network ls --no-trunc --format '{{.ID}} {{.Name}} {{.Driver}} {{.Scope}}' \
+  | sort >"$state_dir/snap-docker-networks-after-calico.txt"
+for subject in inventory volumes networks; do
+  if ! cmp -s "$state_dir/snap-docker-$subject-before.txt" \
+    "$state_dir/snap-docker-$subject-after-calico.txt"; then
+    echo "Snap Docker $subject changed during Calico setup; stopping." >&2
+    diff -u "$state_dir/snap-docker-$subject-before.txt" \
+      "$state_dir/snap-docker-$subject-after-calico.txt" || true
+    exit 1
+  fi
+done
 while IFS=' ' read -r container_id started_at restart_count; do
   [ -n "$container_id" ] || continue
-  current="$(docker inspect --format '{{.Id}} {{.State.StartedAt}} {{.RestartCount}}' "$container_id")"
+  current="$("$docker_cli" inspect --format '{{.Id}} {{.State.StartedAt}} {{.RestartCount}}' "$container_id")"
   if [ "$current" != "$container_id $started_at $restart_count" ]; then
     echo "A baseline Snap Docker container restarted or stopped during Calico setup: $container_id" >&2
     exit 1

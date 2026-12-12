@@ -26,13 +26,17 @@ Observed on 2026-12-13 Asia/Ho_Chi_Minh:
 - LAN/default route: `192.168.1.0/24`, host `192.168.1.14`.
 - Docker bridge networks occupy `172.17.0.0/16` and `172.18.0.0/16` through
   `172.23.0.0/16`; no route overlaps `10.244.0.0/16` or `10.96.0.0/12`.
-- Snap Docker reports 36 containers, 18 running. Its data root is
+- Snap Docker reports 36 containers; the observed running count fluctuates between
+  18 and 19 because one pre-existing container is in a restart loop. Its data root is
   `/var/snap/docker/common/var-lib-docker` and runtime socket is
   `/run/snap.docker/containerd/containerd.sock`.
-- Ubuntu containerd is 2.2.2 at `/run/containerd/containerd.sock`. The Ubuntu
-  `docker.service` also references this host socket, but the existing 36-container
-  workload is served by the separate Snap runtime. The bootstrap snapshots Snap
-  container state and aborts if it changes when host containerd is restarted.
+- Before installation, Ubuntu containerd is 2.2.2 at
+  `/run/containerd/containerd.sock`. The Ubuntu `docker.service` also references
+  this host socket, but the existing 36-container workload is served by the
+  separate Snap runtime. The approved bootstrap replacement removes the unused
+  Ubuntu `docker.io`, `containerd`, and `runc` packages and installs the pinned
+  Docker-repository `containerd.io` build. It snapshots Snap container, volume,
+  network, runtime, and stable-container state and aborts if any of them changes.
 - NVIDIA RTX 4060 is healthy with driver 595.112.07.
 - `uv 0.13.14` and Helm `3.22.2` are installed under `~/.local/bin`; the Helm
   archive matched the publisher checksum.
@@ -43,16 +47,18 @@ Observed on 2026-12-13 Asia/Ho_Chi_Minh:
 - Both Bronze and Silver volume inspections found three `_delta_log` directories.
 - Baseline contract tests: 22 passed. With infrastructure tests: 36 passed.
 
-The Ubuntu archive package is containerd 2.2.2, not 2.3.x. It is retained because it
-provides CRI v1, is supported by Ubuntu 26.04, and avoids an external runtime package
-replacement. Kubernetes uses systemd cgroups through the reviewed containerd config.
+The Ubuntu archive package is containerd 2.2.2, below the containerd 2.3 line
+recommended for Kubernetes 1.37. The owner approved the exact replacement with
+`containerd.io=2.3.6-1~ubuntu.26.04~resolute` from Docker's signed Ubuntu repository.
+The downloaded `.deb` must match SHA-256
+`0d51e79668678f0e92a116ae4092226ed24b1479d58760f1c3ac9c2880f28b28`.
 
 ## Pinned versions and sources
 
 | Component | Version | Source |
 |---|---:|---|
 | Kubernetes | 1.37.4 | `https://pkgs.k8s.io/core:/stable:/v1.37/deb/` |
-| containerd | 2.2.2 | Ubuntu 26.04 `resolute-updates` |
+| containerd | 2.3.6 | Docker's signed Ubuntu 26.04 `resolute` repository |
 | Calico | 3.33.1 | Official Tigera operator chart release |
 | Helm | 3.22.2 | `https://get.helm.sh/` |
 | SeaweedFS | 4.57 | Official `chrislusf/seaweedfs:4.57` image |
@@ -76,14 +82,22 @@ sudo ./infra/kubernetes/bootstrap/install-host.sh && \
 The first script:
 
 1. Repeats root-level Ubuntu, UFW, AppArmor, CRI, GPU, swap, and Docker checks.
+   Before any repository or package change, it rejects `restarting` containers,
+   requires two identical Docker state snapshots 30 seconds apart, and requires at
+   least five minutes uptime for every running container.
 2. Saves host configuration backups and logs under
    `~/.local/state/se363-phase1/`.
-3. Adds only the official Kubernetes v1.37 repository, simulates the exact package
-   transaction, and aborts on any removal.
-4. Installs and holds kubelet/kubeadm/kubectl 1.37.4.
-5. Configures kernel prerequisites, NetworkManager Calico exclusions, and host
+3. Adds Docker's and Kubernetes' signed repositories, downloads and checksums the
+   exact `containerd.io` package, and simulates the runtime transaction.
+4. Requires the removal set to equal exactly `containerd`, `docker.io`, and `runc`;
+   any missing or additional removal aborts before installation. It then installs
+   and holds `containerd.io` 2.3.6.
+5. Separately simulates the Kubernetes package transaction with zero removals, then
+   installs and holds kubelet/kubeadm/kubectl 1.37.4.
+6. Configures kernel prerequisites, NetworkManager Calico exclusions, and host
    containerd systemd cgroups.
-6. Verifies Snap Docker did not change, then initializes kubeadm from the tracked
+7. Verifies Snap Docker and required SE363/E-Wallet data did not change, then
+   initializes kubeadm from the tracked
    configuration and writes the owner kubeconfig.
 
 The second script, running unprivileged:
@@ -100,8 +114,11 @@ checksum, the deployment script extracts a local copy and neutralizes only that
 template. It then lints, fully renders, audits, and installs the same patched copy;
 no SFTP Secret, endpoint, or credentials are created.
 
-Neither script reboots, disables swap, changes a disk partition, resets a cluster, or
-deletes Docker resources. If any gate fails, stop and inspect the persistent logs.
+Neither script reboots, disables swap, changes a disk partition, resets a cluster,
+purges packages, or deletes Docker resources. Removing the Ubuntu `docker.io` package
+removes its host service/CLI but does not touch the separate Snap Docker service,
+runtime, data root, containers, networks, or volumes. If any gate fails, stop and
+inspect the persistent logs.
 
 ## Kubernetes configuration
 

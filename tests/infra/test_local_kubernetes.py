@@ -178,6 +178,7 @@ class PhaseScriptsTests(unittest.TestCase):
             "ewallet-data-ai-platform_minio-data",
             "se363-p12b-pilot_bronze-data",
             "snap-docker-state-preflight-1.txt",
+            '(.State.Health.Status // "none")',
             "sleep 30",
             "less than five minutes uptime",
             "ipaddress.ip_network(\"10.244.0.0/16\")",

@@ -121,9 +121,8 @@ snapshot_snap_container_state() {
   local destination="$1"
   "$snap_docker" ps -aq --no-trunc | sort | while IFS= read -r container_id; do
     [ -n "$container_id" ] || continue
-    "$snap_docker" inspect --format \
-      '{{.Id}} {{.State.Status}} {{.State.StartedAt}} {{.RestartCount}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' \
-      "$container_id"
+    "$snap_docker" inspect "$container_id" | jq -r \
+      '.[0] | [.Id, .State.Status, .State.StartedAt, .RestartCount, (.State.Health.Status // "none")] | @tsv'
   done >"$destination"
 }
 preflight_state_1="$state_dir/snap-docker-state-preflight-1.txt"

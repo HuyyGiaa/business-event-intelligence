@@ -52,27 +52,44 @@ kubectl wait --for=condition=Available tigerastatus/calico --timeout=10m
 kubectl wait --for=condition=Ready nodes --all --timeout=10m
 kubectl --namespace kube-system rollout status deployment/coredns --timeout=10m
 kubectl get pods -A -o wide
+while IFS=' ' read -r container_id started_at restart_count; do
+  [ -n "$container_id" ] || continue
+  current="$(docker inspect --format '{{.Id}} {{.State.StartedAt}} {{.RestartCount}}' "$container_id")"
+  if [ "$current" != "$container_id $started_at $restart_count" ]; then
+    echo "A baseline Snap Docker container restarted or stopped during Calico setup: $container_id" >&2
+    exit 1
+  fi
+done <"$state_dir/snap-docker-running-baseline.txt"
 
+"$helm_bin" lint "$seaweed_chart" -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml"
+patched_seaweed_chart="$(mktemp -d "$chart_dir/seaweedfs-4.57.0-patched.XXXXXX")"
+tar -xzf "$seaweed_chart" -C "$patched_seaweed_chart" --strip-components=1
+# Chart 4.57.0 renders this credential hook whenever All-in-One is enabled,
+# even with SFTP disabled. Neutralize only that unused template in the verified copy.
+install -m 0644 /dev/null "$patched_seaweed_chart/templates/sftp/sftp-secret.yaml"
+"$helm_bin" lint "$patched_seaweed_chart" \
+  -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml"
+seaweed_render="$render_dir/seaweedfs.yaml"
+"$helm_bin" template seaweedfs "$patched_seaweed_chart" \
+  --namespace se363-storage --kube-version 1.37.4 \
+  -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml" \
+  >"$render_dir/seaweedfs.yaml"
+grep -q 'claimName: se363-seaweedfs-data' "$seaweed_render"
+grep -q 'mountPath: /data' "$seaweed_render"
+if grep -q 'name: seaweedfs-sftp-secret' "$seaweed_render" \
+  || grep -Eq 'BEGIN PRIVATE KEY|admin_password:' "$seaweed_render"; then
+  echo "Rendered SeaweedFS contains an unexpected generated credential Secret." >&2
+  exit 1
+fi
+if grep -Eq 'type: (NodePort|LoadBalancer)|nodePort:|hostPort:' "$seaweed_render"; then
+  echo "Rendered SeaweedFS unexpectedly exposes a host/public port." >&2
+  exit 1
+fi
 kubectl apply -f "$repo_root/infra/kubernetes/namespace.yaml"
 kubectl apply -f "$repo_root/infra/kubernetes/storage/local-pv.yaml"
 kubectl apply -f "$repo_root/infra/kubernetes/storage/local-pvc.yaml"
 "$repo_root/infra/kubernetes/storage/create-s3-secret.sh"
-
-"$helm_bin" lint "$seaweed_chart" -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml"
-seaweed_workload="$render_dir/seaweedfs-workload.yaml"
-"$helm_bin" template seaweedfs "$seaweed_chart" \
-  --namespace se363-storage --kube-version 1.37.4 \
-  --show-only templates/all-in-one/all-in-one-deployment.yaml \
-  --show-only templates/all-in-one/all-in-one-service.yml \
-  -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml" \
-  >"$seaweed_workload"
-grep -q 'claimName: se363-seaweedfs-data' "$seaweed_workload"
-grep -q 'mountPath: /data' "$seaweed_workload"
-if grep -Eq 'type: (NodePort|LoadBalancer)|nodePort:|hostPort:' "$seaweed_workload"; then
-  echo "Rendered SeaweedFS unexpectedly exposes a host/public port." >&2
-  exit 1
-fi
-"$helm_bin" upgrade --install seaweedfs "$seaweed_chart" \
+"$helm_bin" upgrade --install seaweedfs "$patched_seaweed_chart" \
   --namespace se363-storage --wait --timeout 10m \
   -f "$repo_root/infra/kubernetes/storage/seaweedfs-values.yaml"
 

@@ -54,7 +54,7 @@ secret_value() {
 export AWS_ACCESS_KEY_ID="$(secret_value writer_access_key)"
 export AWS_SECRET_ACCESS_KEY="$(secret_value writer_secret_key)"
 export AWS_DEFAULT_REGION="us-east-1"
-aws_cli=("$owner_home/.local/bin/uvx" --from awscli aws --endpoint-url "$endpoint")
+aws_cli=("$owner_home/.local/bin/uvx" --from awscli==1.46.3 aws --endpoint-url "$endpoint")
 
 printf '%s\n' '{"source":"synthetic","event":"phase1-s3-persistence","schema_version":"1.0"}' \
   >"$smoke_dir/original.jsonl"
@@ -66,8 +66,8 @@ anonymous_status="$(curl -sS -o "$smoke_dir/anonymous-response" -w '%{http_code}
   -X PUT --data-binary "@$smoke_dir/original.jsonl" \
   "$endpoint/$bucket/landing/smoke-test/anonymous-write.jsonl")"
 printf 'anonymous_write_http_status=%s\n' "$anonymous_status"
-if [[ "$anonymous_status" =~ ^2 ]]; then
-  echo "SeaweedFS accepted an anonymous write." >&2
+if [ "$anonymous_status" != 403 ]; then
+  echo "Expected anonymous S3 write rejection HTTP 403; received $anonymous_status." >&2
   exit 1
 fi
 
@@ -101,6 +101,23 @@ after_sha="$(sha256sum "$smoke_dir/after-recreate.jsonl" | awk '{print $1}')"
 printf 'after_recreate_sha256=%s\n' "$after_sha"
 [ "$after_sha" = "$original_sha" ]
 
+kubectl wait --for=condition=Ready nodes --all --timeout=2m
+kubectl wait --for=condition=Available tigerastatus/calico --timeout=2m
+kubectl --namespace kube-system rollout status deployment/coredns --timeout=2m
+kubectl --namespace calico-system rollout status daemonset/calico-node --timeout=2m
+kubectl --namespace "$namespace" rollout status deployment/seaweedfs-all-in-one --timeout=2m
+bad_pods="$(kubectl get pods -A -o json | jq -r '
+  .items[]
+  | select(.status.phase != "Running" and .status.phase != "Succeeded")
+  | "\(.metadata.namespace)/\(.metadata.name)=\(.status.phase)"
+')"
+if [ -n "$bad_pods" ]; then
+  printf 'Unhealthy Kubernetes Pod phases:\n%s\n' "$bad_pods" >&2
+  exit 1
+fi
+[ "$(kubectl get pv se363-seaweedfs-pv -o jsonpath='{.status.phase}')" = Bound ]
+[ "$(kubectl --namespace "$namespace" get pvc se363-seaweedfs-data -o jsonpath='{.status.phase}')" = Bound ]
+
 kubectl get nodes -o wide
 kubectl get pods -A -o wide
 kubectl --namespace "$namespace" get service,pvc
@@ -109,7 +126,7 @@ kubectl --namespace "$namespace" get deployment seaweedfs-all-in-one \
   -o jsonpath='requests={.spec.template.spec.containers[0].resources.requests} limits={.spec.template.spec.containers[0].resources.limits}{"\n"}'
 free -h
 df -hT /
-du -sh /var/lib/se363/seaweedfs 2>/dev/null || true
+kubectl --namespace "$namespace" exec deployment/seaweedfs-all-in-one -- du -sh /data
 docker info --format 'Containers={{.Containers}} Running={{.ContainersRunning}} Root={{.DockerRootDir}}'
 docker network ls
 docker volume ls
@@ -118,4 +135,4 @@ nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
 
 printf '%s\n' 'K8S_SINGLE_NODE_READY'
 printf '%s\n' 'SEAWEEDFS_OBJECT_STORAGE_READY'
-printf '%s\n' 'PHASE_1_KUBERNETES_SEAWEEDFS_ACCEPTED'
+printf '%s\n' 'LIVE_K8S_STORAGE_ACCEPTANCE_PASSED'

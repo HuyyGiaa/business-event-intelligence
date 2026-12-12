@@ -20,6 +20,8 @@ Observed on 2026-12-13 Asia/Ho_Chi_Minh:
 - 30 GiB RAM, 18 GiB available; 8 GiB swap enabled and unused.
 - Root ext4 filesystem: 334 GiB total, 77 GiB available.
 - NetworkManager, systemd-resolved, AppArmor, host containerd, and Snap Docker active.
+- UFW is configured with `ENABLED=no`; the bootstrap inspects it but does not enable,
+  disable, or add firewall rules.
 - cgroup v2 mounted at `/sys/fs/cgroup`.
 - LAN/default route: `192.168.1.0/24`, host `192.168.1.14`.
 - Docker bridge networks occupy `172.17.0.0/16` and `172.18.0.0/16` through
@@ -92,6 +94,12 @@ The second script, running unprivileged:
 4. Installs SeaweedFS, runs the bounded network Job, then performs the complete S3
    persistence acceptance test.
 
+SeaweedFS chart 4.57.0 emits an unused SFTP credential hook whenever All-in-One is
+enabled, even while SFTP is disabled. After verifying the official chart archive
+checksum, the deployment script extracts a local copy and neutralizes only that
+template. It then lints, fully renders, audits, and installs the same patched copy;
+no SFTP Secret, endpoint, or credentials are created.
+
 Neither script reboots, disables swap, changes a disk partition, resets a cluster, or
 deletes Docker resources. If any gate fails, stop and inspect the persistent logs.
 
@@ -103,8 +111,13 @@ deletes Docker resources. If any gate fails, stop and inspect the persistent log
 - Pod swap: `memorySwap.swapBehavior: NoSwap`.
 - Pod CIDR: `10.244.0.0/16`.
 - Service CIDR: `10.96.0.0/12`.
-- API advertise address: `192.168.1.14:6443`; UFW remains enabled and unchanged
-  unless live acceptance identifies a specific rule that is required.
+- API advertise address: `192.168.1.14:6443`; UFW remains unchanged. It is currently
+  disabled, and any future firewall enablement requires a separately reviewed rule set.
+- Consequently, TCP 6443 will be reachable from the local `192.168.1.0/24` LAN and is
+  protected by Kubernetes TLS client authentication/RBAC, not by a host firewall. This
+  LAN reachability is required by the pinned native kubeadm node address; it is not a
+  NodePort/LoadBalancer or intentional public-Internet exposure. The owner must confirm
+  that no router/NAT rule forwards public traffic to port 6443 before execution.
 - Single control-plane node is registered without a scheduling taint.
 - Reserved: 500m CPU/512 MiB each for Kubernetes and system services.
 
@@ -162,7 +175,7 @@ and credential migration plan.
 
 ## Acceptance evidence
 
-Pending live execution. The acceptance script records:
+Pending live execution. The acceptance script records and asserts:
 
 - Node, Calico, CoreDNS, and all namespace Pod status.
 - Successful bounded DNS and Pod-to-Service Job.
@@ -172,6 +185,15 @@ Pending live execution. The acceptance script records:
 - Old and new SeaweedFS Pod UIDs and rollout status.
 - PV/PVC binding, resource requests/limits, root disk and data-directory usage.
 - Docker daemon, network, and volume inventories after CNI installation.
+
+The S3 client is pinned to `awscli==1.46.3` through `uvx`. Anonymous rejection must
+return HTTP 403; a generic non-2xx or server error is not accepted as proof of auth.
+
+The script may emit `K8S_SINGLE_NODE_READY`, `SEAWEEDFS_OBJECT_STORAGE_READY`, and
+`LIVE_K8S_STORAGE_ACCEPTANCE_PASSED`. It deliberately does **not** emit the final
+Phase 1 verdict. `PHASE_1_KUBERNETES_SEAWEEDFS_ACCEPTED` is reserved for the separate
+post-deployment preservation audit of Docker/E-Wallet Git state, JSONL evidence,
+Bronze/Silver Delta logs, and host networking.
 
 Persistent logs are under `~/.local/state/se363-phase1/`. Credential values are not
 written to those logs.

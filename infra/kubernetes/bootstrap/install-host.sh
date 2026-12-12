@@ -17,14 +17,7 @@ owner_home="$(getent passwd "$owner" | cut -d: -f6)"
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
 state_dir="$owner_home/.local/state/se363-phase1"
 backup_dir="$state_dir/host-backup-$(date +%Y%m%dT%H%M%S)"
-install -d -m 0750 -o "$owner" -g "$owner" "$state_dir" "$backup_dir"
 log_file="$state_dir/host-install.log"
-touch "$log_file"
-chown "$owner:$owner" "$log_file"
-exec > >(tee -a "$log_file") 2>&1
-
-echo "== SE363 native Kubernetes host bootstrap =="
-date --iso-8601=seconds
 
 . /etc/os-release
 if [ "${VERSION_CODENAME:-}" != resolute ]; then
@@ -43,14 +36,64 @@ if [ "$node_ip" != "192.168.1.14" ]; then
   exit 1
 fi
 
-if ip -4 route show table all | awk '$1 ~ /^10\.(244|96)\./ {found=1} END {exit !found}'; then
-  echo "A route already overlaps the planned Pod or Service CIDR." >&2
-  exit 1
-fi
+python3 - <<'PY'
+import ipaddress
+import json
+import subprocess
+
+planned = (
+    ipaddress.ip_network("10.244.0.0/16"),
+    ipaddress.ip_network("10.96.0.0/12"),
+)
+routes = json.loads(
+    subprocess.check_output(["ip", "-j", "-4", "route", "show", "table", "all"])
+)
+conflicts = []
+for route in routes:
+    destination = route.get("dst")
+    if not destination or destination == "default":
+        continue
+    network = ipaddress.ip_network(destination, strict=False)
+    if any(network.overlaps(candidate) for candidate in planned):
+        conflicts.append(destination)
+if conflicts:
+    raise SystemExit(
+        "Routes overlap the planned Pod or Service CIDR: " + ", ".join(conflicts)
+    )
+PY
+
+cluster_markers=(
+  /etc/kubernetes/admin.conf
+  /var/lib/kubelet/config.yaml
+  /etc/kubernetes/kubelet.conf
+  /etc/kubernetes/controller-manager.conf
+  /etc/kubernetes/scheduler.conf
+)
+for marker in "${cluster_markers[@]}"; do
+  if [ -e "$marker" ]; then
+    echo "Existing Kubernetes state found at $marker; refusing host mutation." >&2
+    exit 1
+  fi
+done
+for directory in /etc/kubernetes/manifests /etc/kubernetes/pki /var/lib/etcd; do
+  if [ -d "$directory" ] && find "$directory" -mindepth 1 -print -quit | grep -q .; then
+    echo "Existing Kubernetes state found under $directory; refusing host mutation." >&2
+    exit 1
+  fi
+done
+
+install -d -m 0750 -o "$owner" -g "$owner" "$state_dir" "$backup_dir"
+touch "$log_file"
+chown "$owner:$owner" "$log_file"
+exec > >(tee -a "$log_file") 2>&1
+
+echo "== SE363 native Kubernetes host bootstrap =="
+date --iso-8601=seconds
 
 dpkg --audit
 apt-get check
 systemctl is-active NetworkManager systemd-resolved apparmor containerd snap.docker.dockerd.service
+systemctl is-active docker.service
 ufw status verbose
 aa-status
 swapon --show
@@ -59,7 +102,24 @@ df -hT /
 free -h
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
 
-docker ps --format '{{.ID}} {{.Names}} {{.Status}}' | sort >"$state_dir/snap-docker-before.txt"
+docker_root="$(docker info --format '{{.DockerRootDir}}')"
+docker_runtime="$(docker info --format '{{.Containerd.Address}}')"
+if [ "$docker_root" != /var/snap/docker/common/var-lib-docker ] \
+  || [ "$docker_runtime" != /run/snap.docker/containerd/containerd.sock ]; then
+  echo "Docker CLI is not targeting the expected Snap Docker runtime; refusing." >&2
+  exit 1
+fi
+docker ps -a --no-trunc --format '{{.ID}} {{.Names}}' \
+  | sort >"$state_dir/snap-docker-inventory-before.txt"
+docker ps --filter status=running --no-trunc --format '{{.ID}}' \
+  | sort | while IFS= read -r container_id; do
+      docker inspect --format '{{.Id}} {{.State.StartedAt}} {{.RestartCount}}' "$container_id"
+    done >"$state_dir/snap-docker-running-baseline.txt"
+{
+  printf 'dockerd_main_pid='
+  systemctl show --property=MainPID --value snap.docker.dockerd.service
+  pgrep -a -x containerd | awk '/\/run\/snap\.docker\/containerd\/containerd\.toml/'
+} >"$state_dir/snap-docker-runtime-before.txt"
 docker info --format 'Root={{.DockerRootDir}} Containerd={{.Containerd.Address}} Containers={{.Containers}} Running={{.ContainersRunning}}'
 ps -eo pid,user,cmd | grep -E '[c]ontainerd|[d]ockerd'
 ss -lxnp | grep -E 'containerd|docker' || true
@@ -124,13 +184,40 @@ systemctl is-active containerd
 ctr plugins ls | awk '$1 == "io.containerd.grpc.v1" && $2 == "cri" && $4 == "ok" {found=1} END {exit !found}'
 containerd --config /etc/containerd/config.toml config dump | grep 'SystemdCgroup = true'
 
-docker ps --format '{{.ID}} {{.Names}} {{.Status}}' | sort >"$state_dir/snap-docker-after-containerd.txt"
-if ! cmp -s "$state_dir/snap-docker-before.txt" "$state_dir/snap-docker-after-containerd.txt"; then
-  echo "Snap Docker container state changed after host containerd restart; stopping." >&2
-  diff -u "$state_dir/snap-docker-before.txt" "$state_dir/snap-docker-after-containerd.txt" || true
+docker ps -a --no-trunc --format '{{.ID}} {{.Names}}' \
+  | sort >"$state_dir/snap-docker-inventory-after-containerd.txt"
+{
+  printf 'dockerd_main_pid='
+  systemctl show --property=MainPID --value snap.docker.dockerd.service
+  pgrep -a -x containerd | awk '/\/run\/snap\.docker\/containerd\/containerd\.toml/'
+} >"$state_dir/snap-docker-runtime-after-containerd.txt"
+if ! cmp -s "$state_dir/snap-docker-inventory-before.txt" \
+  "$state_dir/snap-docker-inventory-after-containerd.txt"; then
+  echo "Snap Docker container inventory changed after host containerd restart; stopping." >&2
+  diff -u "$state_dir/snap-docker-inventory-before.txt" \
+    "$state_dir/snap-docker-inventory-after-containerd.txt" || true
   exit 1
 fi
+if ! cmp -s "$state_dir/snap-docker-runtime-before.txt" \
+  "$state_dir/snap-docker-runtime-after-containerd.txt"; then
+  echo "Snap Docker daemon/runtime identity changed after host containerd restart; stopping." >&2
+  diff -u "$state_dir/snap-docker-runtime-before.txt" \
+    "$state_dir/snap-docker-runtime-after-containerd.txt" || true
+  exit 1
+fi
+verify_snap_running_baseline() {
+  while IFS=' ' read -r container_id started_at restart_count; do
+    [ -n "$container_id" ] || continue
+    current="$(docker inspect --format '{{.Id}} {{.State.StartedAt}} {{.RestartCount}}' "$container_id")"
+    if [ "$current" != "$container_id $started_at $restart_count" ]; then
+      echo "A baseline Snap Docker container restarted or stopped: $container_id" >&2
+      return 1
+    fi
+  done <"$state_dir/snap-docker-running-baseline.txt"
+}
+verify_snap_running_baseline
 systemctl is-active snap.docker.dockerd.service
+systemctl is-active docker.service
 
 install -d -m 0750 /var/lib/se363/seaweedfs
 chown root:root /var/lib/se363/seaweedfs
@@ -142,6 +229,7 @@ if [ -e /etc/kubernetes/admin.conf ]; then
   exit 1
 fi
 kubeadm init --config "$repo_root/infra/kubernetes/bootstrap/kubeadm-config.yaml"
+verify_snap_running_baseline
 
 owner_kube_dir="$owner_home/.kube"
 install -d -m 0700 -o "$owner" -g "$owner" "$owner_kube_dir"

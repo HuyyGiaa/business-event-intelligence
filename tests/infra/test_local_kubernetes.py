@@ -163,12 +163,29 @@ class PhaseScriptsTests(unittest.TestCase):
             "kubeadm init --config",
             "io.containerd.grpc.v1",
             "snap.docker",
+            "ipaddress.ip_network(\"10.244.0.0/16\")",
+            "ipaddress.ip_network(\"10.96.0.0/12\")",
         ):
             with self.subTest(value=value):
                 self.assertIn(value, script)
         for forbidden in ("kubeadm reset", "swapoff"):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, script)
+        self.assertIn("docker ps -a --no-trunc", script)
+        self.assertIn("systemctl show --property=MainPID --value snap.docker.dockerd.service", script)
+        self.assertIn("pgrep -a -x containerd", script)
+        self.assertIn("systemctl is-active docker.service", script)
+        self.assertNotIn("{{.Status}}", script)
+        self.assertIn('/var/snap/docker/common/var-lib-docker', script)
+        self.assertIn('/run/snap.docker/containerd/containerd.sock', script)
+        self.assertIn("docker ps --filter status=running", script)
+        self.assertIn("/var/lib/etcd", script)
+        self.assertIn("/etc/kubernetes/pki", script)
+        self.assertIn(".State.StartedAt", script)
+        self.assertIn(".RestartCount", script)
+        self.assertLess(
+            script.index("/etc/kubernetes/admin.conf"), script.index("apt-get update")
+        )
         self.assertNotRegex(
             script,
             r"(?m)^\s*(sudo\s+)?(reboot|shutdown\s+-r|systemctl\s+reboot)\b",
@@ -188,9 +205,16 @@ class PhaseScriptsTests(unittest.TestCase):
         self.assertRegex(script, r'"\$helm_bin" template')
         self.assertRegex(script, r'"\$helm_bin" upgrade --install')
         self.assertIn('[[ "$($helm_bin version --short)" != v3.22.2+* ]]', script)
-        self.assertIn("--show-only templates/all-in-one/all-in-one-deployment.yaml", script)
-        self.assertIn("--show-only templates/all-in-one/all-in-one-service.yml", script)
-        self.assertNotIn('>"$render_dir/seaweedfs.yaml"', script)
+        self.assertIn("patched_seaweed_chart", script)
+        self.assertIn("templates/sftp/sftp-secret.yaml", script)
+        self.assertIn("install -m 0644 /dev/null", script)
+        self.assertIn('>"$render_dir/seaweedfs.yaml"', script)
+        self.assertIn("snap-docker-running-baseline.txt", script)
+        self.assertIn(".State.StartedAt", script)
+        self.assertLess(
+            script.index('"$helm_bin" template seaweedfs'),
+            script.index("create-s3-secret.sh"),
+        )
 
     def test_acceptance_recreates_pod_and_compares_hashes(self) -> None:
         script = read("acceptance/verify-phase1.sh")
@@ -202,12 +226,19 @@ class PhaseScriptsTests(unittest.TestCase):
             "kubectl delete pod",
             "rollout status",
             "docker info",
+            "awscli==1.46.3",
+            "LIVE_K8S_STORAGE_ACCEPTANCE_PASSED",
+            "tigerastatus/calico",
+            "se363-seaweedfs-pv",
         ):
             with self.subTest(value=value):
                 self.assertIn(value, script)
         for forbidden in ("docker volume rm", "docker network rm", "kubeadm reset"):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, script)
+        self.assertIn('[ "$anonymous_status" != 403 ]', script)
+        self.assertNotIn("PHASE_1_KUBERNETES_SEAWEEDFS_ACCEPTED", script)
+        self.assertNotIn("du -sh /var/lib/se363/seaweedfs 2>/dev/null || true", script)
 
 
 if __name__ == "__main__":

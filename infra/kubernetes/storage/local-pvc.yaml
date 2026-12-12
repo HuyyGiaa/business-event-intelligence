@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: se363-seaweedfs-data
+  namespace: se363-storage
+  labels:
+    app.kubernetes.io/name: seaweedfs
+    app.kubernetes.io/part-of: se363
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: se363-local-retain
+  volumeName: se363-seaweedfs-pv
+  resources:
+    requests:
+      storage: 30Gi

@@ -1,0 +1,23 @@
+installation:
+  enabled: true
+  kubeletVolumePluginPath: None
+  kubernetesProvider: ""
+  controlPlaneReplicas: 1
+  calicoNetwork:
+    bgp: Disabled
+    linuxDataplane: Iptables
+    ipPools:
+      - cidr: 10.244.0.0/16
+        blockSize: 26
+        encapsulation: None
+        natOutgoing: Enabled
+        nodeSelector: "all()"
+
+# Keep the local single-node footprint minimal.
+apiServer:
+  enabled: false
+goldmane:
+  enabled: false
+whisker:
+  enabled: false
+manageCRDs: true

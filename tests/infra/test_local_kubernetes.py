@@ -1,0 +1,152 @@
+"""Acceptance tests for the local Kubernetes and SeaweedFS configuration."""
+
+from pathlib import Path
+import re
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+K8S = ROOT / "infra" / "kubernetes"
+
+
+def read(relative_path: str) -> str:
+    """Return a tracked infrastructure file as UTF-8 text."""
+
+    return (K8S / relative_path).read_text(encoding="utf-8")
+
+
+class BootstrapConfigurationTests(unittest.TestCase):
+    """Pin the host runtime and kubeadm safety decisions."""
+
+    def test_containerd_uses_systemd_cgroups_and_cri_v1_defaults(self) -> None:
+        config = read("bootstrap/containerd-config.toml")
+        self.assertIn("version = 3", config)
+        self.assertIn("disabled_plugins = []", config)
+        self.assertIn("SystemdCgroup = true", config)
+        self.assertIn("registry.k8s.io/pause:3.10.1", config)
+
+    def test_kubeadm_pins_versions_networks_runtime_and_swap_policy(self) -> None:
+        config = read("bootstrap/kubeadm-config.yaml")
+        expected = (
+            "kubernetesVersion: v1.37.4",
+            "criSocket: unix:///run/containerd/containerd.sock",
+            "podSubnet: 10.244.0.0/16",
+            "serviceSubnet: 10.96.0.0/12",
+            "cgroupDriver: systemd",
+            "failSwapOn: false",
+            "swapBehavior: NoSwap",
+        )
+        for value in expected:
+            with self.subTest(value=value):
+                self.assertIn(value, config)
+
+    def test_networkmanager_leaves_calico_interfaces_unmanaged(self) -> None:
+        config = read("bootstrap/NetworkManager-calico.conf")
+        for interface in ("cali*", "tunl*", "vxlan.calico"):
+            with self.subTest(interface=interface):
+                self.assertIn(f"interface-name:{interface}", config)
+
+
+class CalicoConfigurationTests(unittest.TestCase):
+    """Pin Calico's non-overlapping single-node network."""
+
+    def test_calico_is_pinned_to_the_kubeadm_pod_cidr(self) -> None:
+        values = read("calico/values.yaml")
+        self.assertIn("cidr: 10.244.0.0/16", values)
+        self.assertIn("encapsulation: None", values)
+        self.assertIn("natOutgoing: Enabled", values)
+
+
+class SeaweedFSConfigurationTests(unittest.TestCase):
+    """Prove the All-in-One workload uses retained authenticated storage."""
+
+    def test_namespace_isolated_for_se363_storage(self) -> None:
+        manifest = read("namespace.yaml")
+        self.assertIn("name: se363-storage", manifest)
+        self.assertIn("app.kubernetes.io/part-of: se363", manifest)
+
+    def test_local_volume_is_retained_and_node_bound(self) -> None:
+        pv = read("storage/local-pv.yaml")
+        pvc = read("storage/local-pvc.yaml")
+        for value in (
+            "storage: 30Gi",
+            "persistentVolumeReclaimPolicy: Retain",
+            "path: /var/lib/se363/seaweedfs",
+            "storageClassName: se363-local-retain",
+            "huyy-giaa-System-Product-Name",
+        ):
+            with self.subTest(value=value):
+                self.assertIn(value, pv)
+        self.assertIn("name: se363-seaweedfs-data", pvc)
+        self.assertIn("volumeName: se363-seaweedfs-pv", pvc)
+        self.assertIn("storageClassName: se363-local-retain", pvc)
+
+    def test_all_in_one_mounts_existing_claim_with_private_s3(self) -> None:
+        values = read("storage/seaweedfs-values.yaml")
+        expected = (
+            "enabled: true",
+            'imageOverride: chrislusf/seaweedfs:4.57',
+            "type: existingClaim",
+            "claimName: se363-seaweedfs-data",
+            "enableAuth: true",
+            "existingConfigSecret: se363-seaweedfs-s3",
+            "type: ClusterIP",
+            "name: se363-lakehouse",
+        )
+        for value in expected:
+            with self.subTest(value=value):
+                self.assertIn(value, values)
+        self.assertNotIn("NodePort", values)
+        self.assertNotIn("LoadBalancer", values)
+        self.assertNotIn("emptyDir", values)
+
+    def test_resources_are_bounded_for_the_shared_workstation(self) -> None:
+        values = read("storage/seaweedfs-values.yaml")
+        for value in ("cpu: 100m", "cpu: 1000m", "memory: 256Mi", "memory: 2Gi"):
+            with self.subTest(value=value):
+                self.assertIn(value, values)
+
+    def test_secret_script_is_idempotent_and_does_not_print_credentials(self) -> None:
+        script = read("storage/create-s3-secret.sh")
+        self.assertIn("set -Eeuo pipefail", script)
+        self.assertRegex(script, r'kubectl --namespace .* get secret')
+        self.assertIn("openssl rand", script)
+        self.assertIn("--dry-run=client", script)
+        credential_writes = [
+            line for line in script.splitlines() if line.startswith("printf")
+        ]
+        self.assertEqual(len(credential_writes), 4)
+        for line in credential_writes:
+            with self.subTest(line=line):
+                self.assertIn('>"$secret_dir/', line)
+
+    def test_tracked_configuration_contains_no_literal_credentials(self) -> None:
+        texts = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in K8S.rglob("*")
+            if path.is_file()
+        )
+        credential_patterns = (
+            r"(?i)accessKey:\s*[A-Za-z0-9]{12,}",
+            r"(?i)secretKey:\s*[A-Za-z0-9]{20,}",
+            r"AKIA[0-9A-Z]{16}",
+        )
+        for pattern in credential_patterns:
+            with self.subTest(pattern=pattern):
+                self.assertIsNone(re.search(pattern, texts))
+
+
+class AcceptanceWorkloadTests(unittest.TestCase):
+    """Keep the synthetic cluster-network test small and bounded."""
+
+    def test_network_smoke_is_a_bounded_job(self) -> None:
+        manifest = read("acceptance/network-smoke.yaml")
+        self.assertIn("kind: Job", manifest)
+        self.assertIn("backoffLimit: 1", manifest)
+        self.assertIn("activeDeadlineSeconds: 120", manifest)
+        self.assertIn("nslookup", manifest)
+        self.assertIn("wget", manifest)
+
+
+if __name__ == "__main__":
+    unittest.main()

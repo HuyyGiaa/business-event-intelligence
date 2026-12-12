@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: se363-seaweedfs-pv
+  labels:
+    app.kubernetes.io/name: seaweedfs
+    app.kubernetes.io/part-of: se363
+spec:
+  capacity:
+    storage: 30Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: se363-local-retain
+  local:
+    path: /var/lib/se363/seaweedfs
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - huyy-giaa-System-Product-Name

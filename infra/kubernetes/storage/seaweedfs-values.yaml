@@ -1,0 +1,52 @@
+namespaceOverride: se363-storage
+
+image:
+  tag: "4.57"
+
+# The All-in-One template uses the master image helper.
+master:
+  enabled: false
+  imageOverride: chrislusf/seaweedfs:4.57
+volume:
+  enabled: false
+filer:
+  enabled: false
+s3:
+  enabled: false
+
+allInOne:
+  enabled: true
+  replicas: 1
+  updateStrategy:
+    type: Recreate
+  data:
+    type: existingClaim
+    claimName: se363-seaweedfs-data
+  service:
+    type: ClusterIP
+    internalTrafficPolicy: Cluster
+  s3:
+    enabled: true
+    port: 8333
+    enableAuth: true
+    existingConfigSecret: se363-seaweedfs-s3
+    createBuckets:
+      - name: se363-lakehouse
+        anonymousRead: false
+    createBucketsHook:
+      resources:
+        requests:
+          cpu: 25m
+          memory: 32Mi
+        limits:
+          cpu: 250m
+          memory: 128Mi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 2Gi
+  podLabels:
+    app.kubernetes.io/part-of: se363

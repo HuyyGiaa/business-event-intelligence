@@ -225,6 +225,15 @@ class PhaseScriptsTests(unittest.TestCase):
         self.assertIn('[[ "$($helm_bin version --short)" != v3.22.2+* ]]', script)
         self.assertIn("patched_seaweed_chart", script)
         self.assertIn('/snap/docker/current/bin/docker', script)
+        self.assertIn("projectcalico.org.v3-v3.33.1.tgz", script)
+        self.assertIn(
+            "9c85b80934e8759b75ceec4831925b379ca72e3946b7c659c0458b6c4b1ba478",
+            script,
+        )
+        self.assertIn(
+            "admissionregistration.k8s.io/v1/MutatingAdmissionPolicy", script
+        )
+        self.assertIn("kubectl apply --server-side", script)
         self.assertIn("templates/sftp/sftp-secret.yaml", script)
         self.assertIn("install -m 0644 /dev/null", script)
         self.assertIn('>"$render_dir/seaweedfs.yaml"', script)
@@ -232,6 +241,10 @@ class PhaseScriptsTests(unittest.TestCase):
         self.assertIn("snap-docker-volumes-after-calico.txt", script)
         self.assertIn("snap-docker-networks-after-calico.txt", script)
         self.assertIn(".State.StartedAt", script)
+        self.assertLess(
+            script.index("kubectl apply --server-side"),
+            script.index('"$helm_bin" upgrade --install tigera-operator'),
+        )
         self.assertLess(
             script.index('"$helm_bin" template seaweedfs'),
             script.index("create-s3-secret.sh"),

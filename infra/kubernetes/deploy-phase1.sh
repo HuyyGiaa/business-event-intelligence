@@ -36,11 +36,29 @@ if [ ! -x "$docker_cli" ]; then
 fi
 
 calico_chart="$chart_dir/tigera-operator-v3.33.1.tgz"
+calico_crd_chart="$chart_dir/projectcalico.org.v3-v3.33.1.tgz"
 seaweed_chart="$chart_dir/seaweedfs-4.57.0.tgz"
 curl -fsSLo "$calico_chart" https://github.com/projectcalico/calico/releases/download/v3.33.1/tigera-operator-v3.33.1.tgz
+curl -fsSLo "$calico_crd_chart" https://github.com/projectcalico/calico/releases/download/v3.33.1/projectcalico.org.v3-v3.33.1.tgz
 curl -fsSLo "$seaweed_chart" https://seaweedfs.github.io/seaweedfs/helm/seaweedfs-4.57.0.tgz
 printf '%s  %s\n' cf1f816efc484fbe0a21a54718e92f0375dd8593ae97567a51730ac759f90828 "$calico_chart" | sha256sum -c -
+printf '%s  %s\n' 9c85b80934e8759b75ceec4831925b379ca72e3946b7c659c0458b6c4b1ba478 "$calico_crd_chart" | sha256sum -c -
 printf '%s  %s\n' aefbe7191e2ec30cc2e5d2af45bcf18646dc96792e9ecd35c4c8d73e657fcbb1 "$seaweed_chart" | sha256sum -c -
+
+"$helm_bin" lint "$calico_crd_chart" --kube-version 1.37.4 \
+  --api-versions admissionregistration.k8s.io/v1/MutatingAdmissionPolicy
+"$helm_bin" template calico-crds "$calico_crd_chart" \
+  --kube-version 1.37.4 \
+  --api-versions admissionregistration.k8s.io/v1/MutatingAdmissionPolicy \
+  >"$render_dir/calico-crds.yaml"
+grep -q 'name: installations.operator.tigera.io' "$render_dir/calico-crds.yaml"
+if grep -q 'admissionregistration.k8s.io/v1beta1' "$render_dir/calico-crds.yaml"; then
+  echo "Rendered Calico CRDs use an API version not served by Kubernetes 1.37." >&2
+  exit 1
+fi
+kubectl apply --server-side -f "$render_dir/calico-crds.yaml"
+kubectl wait --for=condition=Established crd/installations.operator.tigera.io --timeout=2m
+kubectl wait --for=condition=Established crd/tigerastatuses.operator.tigera.io --timeout=2m
 
 "$helm_bin" lint "$calico_chart" -f "$repo_root/infra/kubernetes/calico/values.yaml"
 "$helm_bin" template tigera-operator "$calico_chart" \

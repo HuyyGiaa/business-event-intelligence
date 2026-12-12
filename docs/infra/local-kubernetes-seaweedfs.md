@@ -66,6 +66,8 @@ The downloaded `.deb` must match SHA-256
 
 Calico 3.33 explicitly tests Kubernetes 1.37. The downloaded Calico chart digest is
 `cf1f816efc484fbe0a21a54718e92f0375dd8593ae97567a51730ac759f90828`;
+the required `projectcalico.org.v3` CRD chart digest is
+`9c85b80934e8759b75ceec4831925b379ca72e3946b7c659c0458b6c4b1ba478`;
 the SeaweedFS chart digest is
 `aefbe7191e2ec30cc2e5d2af45bcf18646dc96792e9ecd35c4c8d73e657fcbb1`.
 
@@ -103,7 +105,8 @@ The first script:
 The second script, running unprivileged:
 
 1. Verifies chart checksums, lints and renders both charts before installation.
-2. Installs Calico and waits for the node and CoreDNS.
+2. Applies Calico's separately packaged 3.33.1 CRDs server-side, installs the
+   operator, and waits for the node and CoreDNS.
 3. Creates the retained local PV/PVC and an idempotent S3 authentication Secret.
 4. Installs SeaweedFS, runs the bounded network Job, then performs the complete S3
    persistence acceptance test.

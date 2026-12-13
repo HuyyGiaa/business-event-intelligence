@@ -165,3 +165,4 @@ def test_report_scopes_cumulative_tables_to_selected_batch_ingestion_ids() -> No
     assert report["historical_coverage"]["article_count_by_year"] == {"2026": 1}
     assert report["lakehouse"]["bronze_observations"] == 1
     assert report["lakehouse"]["silver_logical_articles"] == 1
+    assert report["lakehouse"]["silver_revisions"] == 1

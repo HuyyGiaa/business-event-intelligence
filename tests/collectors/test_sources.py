@@ -32,6 +32,20 @@ FIXTURES = Path(__file__).parent / "fixtures"
             "Ngân hàng C công bố lãnh đạo mới.\nNội dung thứ hai.",
             "Tác giả Tuổi Trẻ",
         ),
+        (
+            "baodautu",
+            "baodautu_article.html",
+            "Báo Đầu tư: Doanh nghiệp D mở nhà máy",
+            "Doanh nghiệp D khởi công nhà máy mới.\nDự án tạo thêm việc làm.",
+            "Tác giả Báo Đầu tư",
+        ),
+        (
+            "thoibaonganhang",
+            "thoibaonganhang_article.html",
+            "Thời báo Ngân hàng: Tín dụng tăng trưởng",
+            "Tín dụng cho doanh nghiệp tiếp tục tăng.\nNgân hàng giữ an toàn vốn.",
+            "Tác giả Thời báo Ngân hàng",
+        ),
     ],
 )
 def test_source_adapter_extracts_synthetic_article(
@@ -64,9 +78,21 @@ def test_source_registry_exposes_only_approved_categories() -> None:
     }
     assert set(get_source_adapter("vnexpress").categories) == {"kinh-doanh"}
     assert set(get_source_adapter("tuoitre").categories) == {"kinh-doanh"}
+    assert set(get_source_adapter("baodautu").categories) == {
+        "dau-tu-tai-chinh",
+        "kinh-doanh",
+        "ngan-hang-bao-hiem",
+    }
+    assert set(get_source_adapter("thoibaonganhang").categories) == {
+        "doanh-nghiep-doanh-nhan",
+        "kinh-te",
+        "ngan-hang",
+    }
 
 
-@pytest.mark.parametrize("source", ["cafef", "vnexpress", "tuoitre"])
+@pytest.mark.parametrize(
+    "source", ["cafef", "vnexpress", "tuoitre", "baodautu", "thoibaonganhang"]
+)
 def test_target_publishers_deny_network_full_text_without_permission(
     source: str,
 ) -> None:

@@ -2,14 +2,25 @@
 
 from se363_collectors.extraction import SourceAdapter
 
+from .baodautu import ADAPTER as BAODAUTU
 from .cafef import ADAPTER as CAFEF
+from .thoibaonganhang import ADAPTER as THOIBAONGANHANG
 from .tuoitre import ADAPTER as TUOITRE
 from .vnexpress import ADAPTER as VNEXPRESS
 from .voa import ADAPTER as VOA
 from .worldbank import ADAPTER as WORLDBANK
 
 _ADAPTERS = {
-    adapter.source: adapter for adapter in (CAFEF, VNEXPRESS, TUOITRE, VOA, WORLDBANK)
+    adapter.source: adapter
+    for adapter in (
+        CAFEF,
+        VNEXPRESS,
+        TUOITRE,
+        BAODAUTU,
+        THOIBAONGANHANG,
+        VOA,
+        WORLDBANK,
+    )
 }
 
 

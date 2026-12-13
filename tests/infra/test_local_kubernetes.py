@@ -1,9 +1,8 @@
 """Acceptance tests for the local Kubernetes and SeaweedFS configuration."""
 
-from pathlib import Path
 import re
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 K8S = ROOT / "infra" / "kubernetes"
@@ -147,6 +146,20 @@ class AcceptanceWorkloadTests(unittest.TestCase):
         self.assertIn("activeDeadlineSeconds: 120", manifest)
         self.assertIn("nslookup", manifest)
         self.assertIn("wget", manifest)
+
+    def test_five_source_discovery_is_one_bounded_indexed_campaign(self) -> None:
+        manifest = read("phase2/five-source-discovery-job.yaml")
+        self.assertIn("completionMode: Indexed", manifest)
+        self.assertIn("completions: 5", manifest)
+        self.assertIn("parallelism: 5", manifest)
+        self.assertEqual(manifest.count('"source":'), 5)
+        self.assertIn("historical-discover-indexed", manifest)
+        self.assertIn("2026-12-13T00:00:00+07:00", manifest)
+        self.assertIn("imagePullPolicy: Never", manifest)
+        self.assertIn("cpu: 300m", manifest)
+        self.assertIn("memory: 256Mi", manifest)
+        self.assertNotIn("hostPath", manifest)
+        self.assertNotIn("emptyDir", manifest)
 
 
 class PhaseScriptsTests(unittest.TestCase):

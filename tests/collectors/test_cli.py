@@ -245,3 +245,80 @@ def test_quality_report_cli_writes_local_report(tmp_path: Path) -> None:
     )
 
     assert json.loads(report_path.read_text(encoding="utf-8"))["article_count"] == 1
+
+
+def test_historical_discover_indexed_fetches_declared_categories_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: object
+) -> None:
+    """Catch an indexed task drifting outside its fixed source/category mapping."""
+
+    tasks = [
+        {
+            "source": "baodautu",
+            "run_id": "baodautu-pilot-001",
+            "date_from": "2026-12-01",
+            "date_to": "2026-12-12",
+            "historical_cutoff": "2026-12-13T00:00:00+07:00",
+            "collector_version": "0.3.0",
+            "max_articles": 50,
+            "categories": ["kinh-doanh", "dau-tu-tai-chinh"],
+        }
+    ]
+    tasks_path = tmp_path / "tasks.json"
+    tasks_path.write_text(json.dumps(tasks), encoding="utf-8")
+
+    class Store:
+        def __init__(self) -> None:
+            self.objects: dict[str, bytes] = {}
+
+        def get_bytes(self, key: str) -> bytes:
+            return self.objects[key]
+
+        def put_bytes(self, key: str, value: bytes, *, if_absent: bool = True) -> None:
+            self.objects[key] = value
+
+        def exists(self, key: str) -> bool:
+            return key in self.objects
+
+        def list_prefix(self, prefix: str) -> tuple[str, ...]:
+            return tuple(key for key in self.objects if key.startswith(prefix))
+
+    store = Store()
+    requested: list[str] = []
+
+    class Fetcher:
+        def __init__(self, **_: object) -> None:
+            pass
+
+        def fetch_rss(self, url: str) -> bytes:
+            requested.append(url)
+            return (FIXTURES / "sample.rss").read_bytes()
+
+    monkeypatch.setattr(cli, "S3ObjectStore", lambda **_: store)
+    monkeypatch.setattr(cli, "HttpFetcher", Fetcher)
+
+    arguments = [
+        "historical-discover-indexed",
+        "--tasks-file",
+        str(tasks_path),
+        "--task-index",
+        "0",
+        "--endpoint",
+        "http://seaweedfs.invalid:8333",
+        "--minimum-interval",
+        "0",
+    ]
+    assert main(arguments) == 0
+    assert main(arguments) == 0
+
+    manifests = [
+        json.loads(line)
+        for line in capsys.readouterr().out.splitlines()  # type: ignore[attr-defined]
+    ]
+    manifest = manifests[0]
+    assert manifest["source"] == "baodautu"
+    assert manifests[1] == manifest
+    assert requested == [
+        "https://baodautu.vn/kinh-doanh.rss",
+        "https://baodautu.vn/dau-tu-tai-chinh.rss",
+    ]

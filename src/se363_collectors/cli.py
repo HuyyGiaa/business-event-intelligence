@@ -7,6 +7,7 @@ import json
 import signal
 import sys
 import threading
+import time
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
@@ -19,6 +20,11 @@ from .historical.campaign import (
     campaign_task_from_index,
     commit_jsonl_shard,
     validate_task_count,
+)
+from .historical.discovery import (
+    MetadataCampaignConfig,
+    commit_rss_metadata,
+    load_completed_metadata,
 )
 from .historical.manifest import ShardManifest
 from .historical.merge import merge_completed_shards
@@ -40,6 +46,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
     if options.command == "historical-run-indexed":
         return _historical_run_indexed(options)
+    if options.command == "historical-discover-indexed":
+        return _historical_discover_indexed(options)
     if options.command == "historical-merge":
         return _historical_merge(options)
     if options.command == "poll-live":
@@ -211,6 +219,17 @@ def _build_parser() -> argparse.ArgumentParser:
     indexed.add_argument("--endpoint", required=True)
     indexed.add_argument("--bucket", default="se363-lakehouse")
 
+    discovery = subparsers.add_parser(
+        "historical-discover-indexed",
+        help="run one bounded metadata-only RSS discovery task",
+    )
+    discovery.add_argument("--tasks-file", type=Path, required=True)
+    discovery.add_argument("--task-index", type=int, required=True)
+    discovery.add_argument("--endpoint", required=True)
+    discovery.add_argument("--bucket", default="se363-lakehouse")
+    discovery.add_argument("--user-agent", default="SE363-Coursework/0.3")
+    discovery.add_argument("--minimum-interval", type=float, default=1.0)
+
     merge = subparsers.add_parser(
         "historical-merge", help="merge selected COMPLETE landing manifests"
     )
@@ -241,6 +260,51 @@ def _historical_run_indexed(options: argparse.Namespace) -> int:
         ),
         input_path.read_bytes(),
         part_number=int(task.get("part_number", 1)),
+    )
+    print(manifest.to_json())
+    return 0
+
+
+def _historical_discover_indexed(options: argparse.Namespace) -> int:
+    tasks = json.loads(options.tasks_file.read_text(encoding="utf-8"))
+    if not isinstance(tasks, list):
+        raise TypeError("tasks file must contain an array")
+    validate_task_count(tasks)
+    task = campaign_task_from_index(tasks, options.task_index)
+    categories = task.get("categories")
+    if (
+        not isinstance(categories, list)
+        or not categories
+        or not all(isinstance(item, str) and item for item in categories)
+    ):
+        raise ValueError("metadata task categories must be a non-empty string array")
+    if options.minimum_interval < 0:
+        raise ValueError("minimum interval must not be negative")
+    config = MetadataCampaignConfig(
+        source=str(task["source"]),
+        run_id=str(task["run_id"]),
+        date_from=str(task["date_from"]),
+        date_to=str(task["date_to"]),
+        historical_cutoff=str(task["historical_cutoff"]),
+        collector_version=str(task["collector_version"]),
+        max_articles=int(task.get("max_articles", 50)),
+    )
+    store = S3ObjectStore(endpoint_url=options.endpoint, bucket=options.bucket)
+    completed = load_completed_metadata(store, config)
+    if completed is not None:
+        print(completed.to_json())
+        return 0
+    adapter = get_source_adapter(config.source)
+    fetcher = HttpFetcher(user_agent=options.user_agent)
+    feeds: dict[str, bytes] = {}
+    for position, category in enumerate(categories):
+        if position:
+            time.sleep(options.minimum_interval)
+        feeds[category] = fetcher.fetch_rss(adapter.rss_url(category))
+    manifest = commit_rss_metadata(
+        store,
+        config,
+        feeds,
     )
     print(manifest.to_json())
     return 0

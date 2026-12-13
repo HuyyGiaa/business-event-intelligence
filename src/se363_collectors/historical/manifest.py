@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Self
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -73,6 +73,16 @@ class ShardManifest:
         _aware_datetime(self.historical_cutoff, "historical_cutoff")
         if len({item.key for item in self.objects}) != len(self.objects):
             raise ValueError("shard manifest contains duplicate object keys")
+        try:
+            start = date.fromisoformat(self.date_from)
+        except ValueError as error:
+            raise ValueError("date_from must be ISO 8601") from error
+        try:
+            end = date.fromisoformat(self.date_to)
+        except ValueError as error:
+            raise ValueError("date_to must be ISO 8601") from error
+        if start > end:
+            raise ValueError("date_from must not be after date_to")
         for name in (
             "run_id",
             "source",

@@ -38,3 +38,33 @@ def test_shard_manifest_rejects_noncomplete_status() -> None:
     )
     with pytest.raises(ValueError, match="COMPLETE"):
         ShardManifest.from_json(payload)
+
+
+def test_shard_manifest_rejects_invalid_or_reversed_date_bounds() -> None:
+    reference = ObjectRef.from_bytes(
+        "landing/worldbank/run-001/part-00001.jsonl", b"{}\n", 1
+    )
+    with pytest.raises(ValueError, match="date_from"):
+        ShardManifest(
+            run_id="run-001",
+            source="worldbank",
+            historical_cutoff="2026-12-13T00:00:00+07:00",
+            date_from="not-a-date",
+            date_to="2026-12-12",
+            objects=(reference,),
+            collector_version="0.2.0",
+            schema_version="1.0.0",
+            rights_reference="registry:worldbank",
+        )
+    with pytest.raises(ValueError, match="after date_to"):
+        ShardManifest(
+            run_id="run-001",
+            source="worldbank",
+            historical_cutoff="2026-12-13T00:00:00+07:00",
+            date_from="2026-12-12",
+            date_to="2024-01-01",
+            objects=(reference,),
+            collector_version="0.2.0",
+            schema_version="1.0.0",
+            rights_reference="registry:worldbank",
+        )

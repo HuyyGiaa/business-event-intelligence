@@ -66,8 +66,17 @@ def commit_jsonl_shard(
     if not lines:
         raise ValueError("JSONL shard must not be empty")
     cutoff = datetime.fromisoformat(config.historical_cutoff)
+    start = date.fromisoformat(config.date_from)
+    end = date.fromisoformat(config.date_to)
     for line_number, line in enumerate(lines, start=1):
-        _validate_landing_line(line, config.source, cutoff, line_number)
+        _validate_landing_line(
+            line,
+            source_record,
+            cutoff,
+            start,
+            end,
+            line_number,
+        )
 
     prefix = f"landing/{config.source}/{config.run_id}"
     part_name = f"part-{part_number:05d}.jsonl"
@@ -141,6 +150,17 @@ def validate_task_count(tasks: Sequence[Mapping[str, Any]]) -> int:
         raise ValueError("campaign requires at least one task")
     if len(tasks) > 5:
         raise ValueError("campaign task maximum is 5")
+    identities = [
+        (
+            str(task.get("source", "")),
+            str(task.get("run_id", "")),
+            str(task.get("date_from", "")),
+            str(task.get("date_to", "")),
+        )
+        for task in tasks
+    ]
+    if len(identities) != len(set(identities)):
+        raise ValueError("campaign contains a duplicate source/run/date range")
     return len(tasks)
 
 
@@ -174,7 +194,12 @@ def _write_completion_checkpoint(
 
 
 def _validate_landing_line(
-    line: bytes, source: str, cutoff: datetime, line_number: int
+    line: bytes,
+    source_record: Any,
+    cutoff: datetime,
+    start: date,
+    end: date,
+    line_number: int,
 ) -> None:
     try:
         record = json.loads(line)
@@ -183,13 +208,20 @@ def _validate_landing_line(
         validate_bronze(record)
     except (TypeError, ValueError, json.JSONDecodeError, ValidationError) as error:
         raise ValueError(f"invalid Bronze record at line {line_number}") from error
-    if record["source"] != source:
+    if record["source"] != source_record.source:
         raise ValueError(f"record source differs from task source at line {line_number}")
+    if not source_record.permits_fulltext_record(
+        str(record["source"]), str(record["original_url"])
+    ):
+        raise ValueError(f"record provenance is outside approved full-text scope at line {line_number}")
     published = _parse_publication_timestamp(str(record["published_at_raw"]))
     if published is None or published.utcoffset() is None:
         raise ValueError(f"published_at is missing or ambiguous at line {line_number}")
     if published >= cutoff:
         raise ValueError(f"published_at must be before historical_cutoff at line {line_number}")
+    publication_date = published.astimezone(cutoff.tzinfo).date()
+    if not start <= publication_date <= end:
+        raise ValueError(f"published_at is outside task date range at line {line_number}")
 
 
 def _parse_publication_timestamp(value: str) -> datetime | None:

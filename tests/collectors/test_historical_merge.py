@@ -39,7 +39,13 @@ class MemoryObjectStore:
 
 def _record(ingestion_id: str, **changes: object) -> dict[str, object]:
     value = json.loads(Path("tests/fixtures/bronze_historical.json").read_text())
-    value["ingestion_id"] = ingestion_id
+    value.update(
+        {
+            "ingestion_id": ingestion_id,
+            "source": "worldbank",
+            "original_url": "https://www.worldbank.org/en/news/press-release/example",
+        }
+    )
     value.update(changes)
     return value
 
@@ -130,3 +136,28 @@ def test_merge_is_byte_idempotent_and_reports_invalid_cutoff_and_duplicate_rows(
         "published_at is not before historical_cutoff",
         "Bronze contract validation failed",
     }
+
+
+def test_merge_fails_closed_on_manifest_source_or_rights_scope_mismatch() -> None:
+    store = MemoryObjectStore()
+    key = "landing/worldbank/run-001/part-00001.jsonl"
+    wrong_source = _payload(_record("obs-001", source="cafef"))
+    store.objects[key] = wrong_source
+
+    with pytest.raises(IntegrityError, match="source or provenance"):
+        merge_completed_shards(
+            store,
+            (_manifest("worldbank", "run-001", key, wrong_source, 1),),
+            batch_id="batch-source-mismatch",
+        )
+
+    valid = _payload(_record("obs-002"))
+    store.objects[key] = valid
+    manifest = _manifest("worldbank", "run-001", key, valid, 1)
+    invalid_rights = ShardManifest(
+        **{**manifest.__dict__, "rights_reference": "registry:cafef"}
+    )
+    with pytest.raises(IntegrityError, match="rights reference"):
+        merge_completed_shards(
+            store, (invalid_rights,), batch_id="batch-rights-mismatch"
+        )

@@ -45,6 +45,8 @@ aws_cli=("$HOME/.local/bin/uvx" --from awscli==1.46.3 aws --endpoint-url "$endpo
   >"$evidence_dir/merged-objects.json"
 "${aws_cli[@]}" s3 cp "s3://$bucket/merged/phase2-batch-001/manifest.json" \
   "$evidence_dir/batch-manifest.json" --only-show-errors
+"${aws_cli[@]}" s3 cp "s3://$bucket/merged/phase2-batch-001/articles.jsonl" \
+  "$evidence_dir/batch-articles.jsonl" --only-show-errors
 
 jq -e '.input_records == 32 and .valid_records == 32 and .rejected_records == 0' \
   "$evidence_dir/batch-manifest.json" >/dev/null
@@ -77,6 +79,7 @@ PYTHONPATH="$repo_root/src" python3 -m se363_collectors.historical.report \
   --bronze-readback "$evidence_dir/bronze-readback.json" \
   --silver-readback "$evidence_dir/silver-readback.json" \
   --batch-manifest "$evidence_dir/batch-manifest.json" \
+  --batch-jsonl "$evidence_dir/batch-articles.jsonl" \
   --bronze-version "$bronze_version" --silver-version "$silver_version" \
   --output "$evidence_dir/campaign-report.json"
 "${aws_cli[@]}" s3 cp "$evidence_dir/campaign-report.json" \

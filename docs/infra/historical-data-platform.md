@@ -54,6 +54,12 @@ the pilot. CafeF, VnExpress and Tuổi Trẻ stay metadata-only. Vietstock and V
 VnEconomy and VietnamBiz need permission verification. No blocked source body is fetched by the
 Phase 2 Jobs.
 
+The accepted pilot Job imports the previously verified World Bank artifact rather than repeating
+the external crawl. The existing P1 `collect-remote` command remains the bounded HTTP crawler, but
+it is not represented here as a resumable Kubernetes multi-source crawl: no second source passed
+the full-text rights and availability gate. This is why the verdict is source-coverage-limited;
+the imported artifact is not presented as evidence of a new web fetch.
+
 ## Campaign configuration and safety
 
 The fixed cutoff is `2026-12-13T00:00:00+07:00`. A record at or after the cutoff, without a usable
@@ -69,6 +75,12 @@ campaign Job concurrently.
 Every task writes state only to `checkpoints/{source}/{run_id}/state.json`. The shard is validated,
 uploaded and read back byte-for-byte before its COMPLETE manifest is published. Rerunning the
 same task is a no-op; different bytes at an existing immutable key fail.
+
+The launcher refuses to start while another labeled Phase 2 Job has active Pods, validates the
+collector Job parallelism is between one and five, and the fixed Job name gives Kubernetes an
+atomic create conflict for simultaneous invocations. Task definitions also reject duplicate
+source/run/date-range identities. Immutable S3 objects use conditional `If-None-Match: *` PUTs;
+the deployed SeaweedFS endpoint was verified to reject a conflicting second value.
 
 ## Build and execution
 
@@ -154,8 +166,9 @@ real-source availability, not by the platform:
 
 `PHASE_2_TECHNICALLY_ACCEPTED_SOURCE_COVERAGE_LIMITED`
 
-- Delta safety harness: CREATE, APPEND, MERGE, replay and a fresh Spark readback passed. Its
-  transaction log remained consecutive and the snapshot stayed at three rows with SHA-256
+- Delta safety harness: CREATE, APPEND, MERGE, replay and a fresh Spark readback passed. Its second
+  acceptance run remained at version 2 before and after replay, the transaction log remained
+  consecutive, and the snapshot stayed at three rows with SHA-256
   `b0f46684ae92e41bbcae8dd0d824c2d5bfd270ee6f04a1637bb6fd701e5f5fe1`.
 - World Bank landing: 32 records, 197,225 bytes, SHA-256
   `4cbc66e664921d5e495d17d8c79945e56c576a05c8cd053271a67c85c8998eb1`.
@@ -172,6 +185,9 @@ real-source availability, not by the platform:
 - Failure isolation: an invalid collector task index failed before any object-store write. The
   completed World Bank Job and replay stayed successful, and landing keys, ETags and sizes were
   unchanged.
+- Credential handling: Spark receives S3 credentials only as Secret-backed environment variables
+  and uses the AWS SDK environment provider; access and secret keys are not serialized into
+  `spark-submit` arguments.
 - Coverage: 12 articles from 2024, 11 from 2025 and 9 from 2026; all 32 are Vietnamese. No title,
   content or publication timestamp was missing. The current campaign reused the verified
   32-record World Bank artifact, so it does not claim a new multi-source web crawl.

@@ -33,10 +33,6 @@ spec:
             - --conf
             - spark.sql.shuffle.partitions=4
             - --conf
-            - spark.hadoop.fs.s3a.access.key=$(AWS_ACCESS_KEY_ID)
-            - --conf
-            - spark.hadoop.fs.s3a.secret.key=$(AWS_SECRET_ACCESS_KEY)
-            - --conf
             - spark.hadoop.fs.s3a.endpoint=http://seaweedfs-all-in-one.se363-storage:8333
             - --conf
             - spark.hadoop.fs.s3a.path.style.access=true
@@ -45,7 +41,7 @@ spec:
             - --conf
             - spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem
             - --conf
-            - spark.hadoop.fs.s3a.aws.credentials.provider=org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider
+            - spark.hadoop.fs.s3a.aws.credentials.provider=com.amazonaws.auth.EnvironmentVariableCredentialsProvider
             - --conf
             - spark.delta.logStore.class=org.apache.spark.sql.delta.storage.S3SingleDriverLogStore
             - /opt/se363/src/se363_data_platform/streaming/historical_app.py

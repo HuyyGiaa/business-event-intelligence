@@ -26,15 +26,13 @@ spec:
             - --conf
             - spark.driver.memory=1g
             - --conf
-            - spark.hadoop.fs.s3a.access.key=$(AWS_ACCESS_KEY_ID)
-            - --conf
-            - spark.hadoop.fs.s3a.secret.key=$(AWS_SECRET_ACCESS_KEY)
-            - --conf
             - spark.hadoop.fs.s3a.endpoint=http://seaweedfs-all-in-one.se363-storage:8333
             - --conf
             - spark.hadoop.fs.s3a.path.style.access=true
             - --conf
             - spark.hadoop.fs.s3a.connection.ssl.enabled=false
+            - --conf
+            - spark.hadoop.fs.s3a.aws.credentials.provider=com.amazonaws.auth.EnvironmentVariableCredentialsProvider
             - --conf
             - spark.delta.logStore.class=org.apache.spark.sql.delta.storage.S3SingleDriverLogStore
             - /opt/se363/src/se363_data_platform/streaming/delta_readback.py
@@ -89,15 +87,13 @@ spec:
             - --conf
             - spark.driver.memory=1g
             - --conf
-            - spark.hadoop.fs.s3a.access.key=$(AWS_ACCESS_KEY_ID)
-            - --conf
-            - spark.hadoop.fs.s3a.secret.key=$(AWS_SECRET_ACCESS_KEY)
-            - --conf
             - spark.hadoop.fs.s3a.endpoint=http://seaweedfs-all-in-one.se363-storage:8333
             - --conf
             - spark.hadoop.fs.s3a.path.style.access=true
             - --conf
             - spark.hadoop.fs.s3a.connection.ssl.enabled=false
+            - --conf
+            - spark.hadoop.fs.s3a.aws.credentials.provider=com.amazonaws.auth.EnvironmentVariableCredentialsProvider
             - --conf
             - spark.delta.logStore.class=org.apache.spark.sql.delta.storage.S3SingleDriverLogStore
             - /opt/se363/src/se363_data_platform/streaming/silver_readback.py

@@ -103,6 +103,27 @@ def test_cutoff_or_unapproved_source_fails_before_any_object_write() -> None:
     assert store.objects == {}
 
 
+def test_campaign_rejects_out_of_range_or_out_of_scope_fulltext() -> None:
+    store = MemoryObjectStore()
+
+    with pytest.raises(ValueError, match="date range"):
+        commit_jsonl_shard(
+            store,
+            _config(),
+            _worldbank_jsonl(published_at_raw="2023-12-31T23:59:59+07:00"),
+            part_number=1,
+        )
+    with pytest.raises(ValueError, match="provenance"):
+        commit_jsonl_shard(
+            store,
+            _config(),
+            _worldbank_jsonl(original_url="https://example.test/news/press-release/copied"),
+            part_number=1,
+        )
+
+    assert store.objects == {}
+
+
 def test_checkpoint_keys_are_source_and_run_scoped() -> None:
     """Catch one adapter overwriting another adapter's recovery cursor."""
 
@@ -124,3 +145,5 @@ def test_indexed_campaign_has_fixed_mapping_and_global_five_task_cap() -> None:
         validate_task_count(tuple({"source": "synthetic", "run_id": str(i)} for i in range(6)))
     with pytest.raises(IndexError, match="task index"):
         campaign_task_from_index(tasks, 2)
+    with pytest.raises(ValueError, match="duplicate source/run/date range"):
+        validate_task_count((tasks[0], dict(tasks[0])))

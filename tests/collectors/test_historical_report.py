@@ -112,3 +112,44 @@ def test_report_preserves_missing_timestamp_and_content_counts() -> None:
         "missing_or_ambiguous_publication_timestamp": 1,
         "missing_title": 1,
     }
+
+
+def test_report_scopes_cumulative_tables_to_selected_batch_ingestion_ids() -> None:
+    report = build_campaign_report(
+        [
+            {
+                "ingestion_id": "old",
+                "source": "worldbank",
+                "original_url": "https://example.test/old",
+                "published_at_raw": "2023-01-01T00:00:00Z",
+                "raw_title": "Old",
+                "raw_content": "old",
+            },
+            {
+                "ingestion_id": "new",
+                "source": "worldbank",
+                "original_url": "https://example.test/new",
+                "published_at_raw": "2026-01-01T00:00:00Z",
+                "raw_title": "New",
+                "raw_content": "new",
+            },
+        ],
+        [
+            {"article_id": "old-article", "article_version": 1, "language": "vi"},
+            {"article_id": "new-article", "article_version": 1, "language": "vi"},
+        ],
+        {
+            "input_records": 1,
+            "valid_records": 1,
+            "rejected_records": 0,
+            "duplicate_records": 0,
+        },
+        delta_versions={"bronze": 3, "silver": 2},
+        batch_ingestion_ids={"new"},
+        batch_article_ids={"new-article"},
+    )
+
+    assert report["collection"]["successfully_extracted_articles"] == 1
+    assert report["historical_coverage"]["article_count_by_year"] == {"2026": 1}
+    assert report["lakehouse"]["bronze_observations"] == 1
+    assert report["lakehouse"]["silver_logical_articles"] == 1

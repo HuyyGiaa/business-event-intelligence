@@ -49,11 +49,30 @@ class S3ObjectStore:
             response.release_conn()
 
     def put_bytes(self, key: str, value: bytes, *, if_absent: bool = True) -> None:
-        if if_absent and self.exists(key):
-            if self.get_bytes(key) != value:
-                raise FileExistsError(f"immutable S3 object already differs: {key}")
+        if not if_absent:
+            self._client.put_object(self.bucket, key, io.BytesIO(value), len(value))
             return
-        self._client.put_object(self.bucket, key, io.BytesIO(value), len(value))
+        from minio.error import S3Error
+
+        try:
+            response = self._client._execute(
+                "PUT",
+                self.bucket,
+                key,
+                value,
+                headers={
+                    "Content-Length": str(len(value)),
+                    "Content-Type": "application/octet-stream",
+                    "If-None-Match": "*",
+                },
+            )
+            response.close()
+            response.release_conn()
+        except S3Error as error:
+            if error.code not in {"PreconditionFailed", "ConditionalRequestConflict"}:
+                raise
+            if self.get_bytes(key) != value:
+                raise FileExistsError(f"immutable S3 object already differs: {key}") from error
 
     def exists(self, key: str) -> bool:
         from minio.error import S3Error

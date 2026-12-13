@@ -89,7 +89,7 @@ def run(config: DeltaAcceptanceConfig, *, mode: str) -> dict[str, Any]:
 
         before_version = _latest_version(spark, config.table_path)
         if mode == "replay":
-            _merge_final_rows(spark, config.table_path)
+            _merge_final_rows_if_needed(spark, config.table_path)
         rows = [row.asDict(recursive=True) for row in spark.read.format("delta").load(
             config.table_path
         ).select("id", "value").collect()]
@@ -113,6 +113,8 @@ def run(config: DeltaAcceptanceConfig, *, mode: str) -> dict[str, Any]:
                 raise RuntimeError("snapshot differs from the committed write evidence")
             if not set(expected["delta_json_logs"]).issubset(log_files):
                 raise RuntimeError("a previously committed Delta JSON log is missing")
+            if mode == "replay" and result["delta_version"] != before_version:
+                raise RuntimeError("replay created an unexpected Delta transaction")
         return result
     finally:
         spark.stop()
@@ -131,6 +133,16 @@ def _merge_final_rows(spark: SparkSession, table_path: str) -> None:
         .whenNotMatchedInsertAll()
         .execute()
     )
+
+
+def _merge_final_rows_if_needed(spark: SparkSession, table_path: str) -> None:
+    current = {
+        (int(row.id), str(row.value))
+        for row in spark.read.format("delta").load(table_path).select("id", "value").collect()
+    }
+    if current == {(1, "alpha"), (2, "beta-updated"), (3, "gamma")}:
+        return
+    _merge_final_rows(spark, table_path)
 
 
 def _latest_version(spark: SparkSession, table_path: str) -> int:
@@ -185,7 +197,7 @@ def _spark_session(endpoint: str) -> SparkSession:
         .config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem")
         .config(
             "spark.hadoop.fs.s3a.aws.credentials.provider",
-            "org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider",
+            "com.amazonaws.auth.EnvironmentVariableCredentialsProvider",
         )
         .config(
             "spark.delta.logStore.class",

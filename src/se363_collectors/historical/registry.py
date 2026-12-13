@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from enum import StrEnum
 from importlib.resources import files
 from typing import Any, Self
+from urllib.parse import urlparse
 
 
 class SourceDisposition(StrEnum):
@@ -72,6 +73,20 @@ class SourceRecord:
         return self.approved_for_fulltext and {"annotate", "ml"}.issubset(
             self.permitted_actions
         )
+
+    def permits_fulltext_record(self, source: str, original_url: str) -> bool:
+        """Enforce the executable part of this source's recorded full-text scope."""
+
+        if not self.approved_for_fulltext or source != self.source:
+            return False
+        parsed = urlparse(original_url)
+        hostname = (parsed.hostname or "").lower()
+        base_domain = self.base_domain.lower()
+        if hostname != base_domain and not hostname.endswith(f".{base_domain}"):
+            return False
+        if self.source == "worldbank":
+            return "/news/press-release/" in parsed.path.lower()
+        return self.fulltext_filter is None
 
     @classmethod
     def from_mapping(cls, value: dict[str, Any]) -> Self:

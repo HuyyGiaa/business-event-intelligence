@@ -53,6 +53,24 @@ EOF
   fi
 }
 
+require_campaign_capacity() {
+  local active parallelism
+  active="$(kubectl --namespace "$namespace" get jobs \
+    -l se363.io/phase=historical-data-platform -o json \
+    | jq '[.items[] | (.status.active // 0)] | add // 0')"
+  [[ "$active" -eq 0 ]] || {
+    printf 'Another Phase 2 campaign has %s active task(s); refusing overlap\n' "$active" >&2
+    exit 43
+  }
+  parallelism="$(kubectl create --dry-run=client \
+    -f "$repo_root/infra/kubernetes/phase2/collector-job.yaml" -o json \
+    | jq -rs '[.[] | select(.kind == "Job") | .spec.parallelism][0]')"
+  [[ "$parallelism" -ge 1 && "$parallelism" -le 5 ]] || {
+    printf 'Collector Job parallelism must be between 1 and 5, got %s\n' "$parallelism" >&2
+    exit 44
+  }
+}
+
 wait_job() {
   local job="$1"
   kubectl --namespace "$namespace" wait --for=condition=complete "job/$job" --timeout=20m
@@ -90,6 +108,7 @@ deploy_phase2() {
   create_delta_job se363-delta-replay replay
   create_delta_job se363-delta-readback readback
 
+  require_campaign_capacity
   kubectl apply -f "$repo_root/infra/kubernetes/phase2/campaign-rbac.yaml"
   kubectl apply -f "$repo_root/infra/kubernetes/phase2/collector-job.yaml"
   wait_job se363-historical-collectors

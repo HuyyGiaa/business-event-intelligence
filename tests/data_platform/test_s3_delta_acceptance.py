@@ -4,10 +4,33 @@ from __future__ import annotations
 
 import pytest
 
+from se363_data_platform.streaming import s3_delta_acceptance
 from se363_data_platform.streaming.s3_delta_acceptance import (
     DeltaAcceptanceConfig,
     snapshot_summary,
 )
+
+
+class _Rows:
+    def format(self, _value: str) -> _Rows:
+        return self
+
+    def load(self, _path: str) -> _Rows:
+        return self
+
+    def select(self, *_columns: str) -> _Rows:
+        return self
+
+    def collect(self) -> list[object]:
+        return [
+            type("Row", (), {"id": 1, "value": "alpha"})(),
+            type("Row", (), {"id": 2, "value": "beta-updated"})(),
+            type("Row", (), {"id": 3, "value": "gamma"})(),
+        ]
+
+
+class _Spark:
+    read = _Rows()
 
 
 def test_config_rejects_paths_outside_acceptance_prefix() -> None:
@@ -60,3 +83,12 @@ def test_snapshot_summary_is_order_independent_and_detects_payload_changes() -> 
         [{"id": "a", "value": "changed", "version": 1}],
         key_fields=("id", "version"),
     ) != expected
+
+
+def test_replay_skips_merge_when_expected_snapshot_is_already_committed(monkeypatch) -> None:
+    def unexpected_merge(*_args: object) -> None:
+        raise AssertionError("idempotent replay must not create an empty Delta commit")
+
+    monkeypatch.setattr(s3_delta_acceptance, "_merge_final_rows", unexpected_merge)
+
+    s3_delta_acceptance._merge_final_rows_if_needed(_Spark(), "s3a://bucket/table")

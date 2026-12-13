@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -15,6 +15,7 @@ from jsonschema import ValidationError
 from se363_collectors.bronze import validate_bronze
 
 from .manifest import BatchManifest, ObjectRef, ShardManifest
+from .registry import load_source_registry
 from .storage import ObjectStore
 
 
@@ -50,9 +51,20 @@ def merge_completed_shards(
     rejected: list[dict[str, Any]] = []
     duplicate_records = 0
     input_records = 0
+    registry = {item.source: item for item in load_source_registry()}
 
     for manifest in sorted(manifests, key=lambda item: (item.source, item.run_id)):
+        source_record = registry.get(manifest.source)
+        if source_record is None or not source_record.approved_for_fulltext:
+            raise IntegrityError(f"source is not approved for full text: {manifest.source}")
+        if manifest.rights_reference != f"registry:{manifest.source}":
+            raise IntegrityError(f"invalid rights reference for {manifest.source}")
+        expected_prefix = f"landing/{manifest.source}/{manifest.run_id}/"
+        start = date.fromisoformat(manifest.date_from)
+        end = date.fromisoformat(manifest.date_to)
         for reference in sorted(manifest.objects, key=lambda item: item.key):
+            if not reference.key.startswith(expected_prefix):
+                raise IntegrityError(f"object key is outside manifest source/run: {reference.key}")
             payload = store.get_bytes(reference.key)
             _verify_object(reference, payload)
             lines = payload.splitlines()
@@ -63,7 +75,9 @@ def merge_completed_shards(
                 )
             input_records += len(lines)
             for line_number, line in enumerate(lines, start=1):
-                record, reason = _validated_record(line, cutoff)
+                record, reason = _validated_record(
+                    line, cutoff, start, end, source_record
+                )
                 if reason:
                     rejected.append(
                         {
@@ -137,7 +151,13 @@ def _verify_object(reference: ObjectRef, payload: bytes) -> None:
         raise IntegrityError(f"checksum mismatch for {reference.key}")
 
 
-def _validated_record(line: bytes, cutoff: datetime) -> tuple[dict[str, Any] | None, str | None]:
+def _validated_record(
+    line: bytes,
+    cutoff: datetime,
+    start: date,
+    end: date,
+    source_record: Any,
+) -> tuple[dict[str, Any] | None, str | None]:
     try:
         value = json.loads(line)
         if not isinstance(value, dict):
@@ -145,6 +165,10 @@ def _validated_record(line: bytes, cutoff: datetime) -> tuple[dict[str, Any] | N
         validate_bronze(value)
     except (TypeError, ValueError, json.JSONDecodeError, ValidationError):
         return None, "Bronze contract validation failed"
+    if not source_record.permits_fulltext_record(
+        str(value["source"]), str(value["original_url"])
+    ):
+        raise IntegrityError("record source or provenance is outside manifest rights scope")
     try:
         published = _publication_timestamp(str(value["published_at_raw"]))
     except (TypeError, ValueError):
@@ -153,6 +177,8 @@ def _validated_record(line: bytes, cutoff: datetime) -> tuple[dict[str, Any] | N
         return None, "published_at is missing or ambiguous"
     if published >= cutoff:
         return None, "published_at is not before historical_cutoff"
+    if not start <= published.astimezone(cutoff.tzinfo).date() <= end:
+        return None, "published_at is outside manifest date range"
     return value, None
 
 

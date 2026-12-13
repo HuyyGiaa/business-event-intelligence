@@ -12,6 +12,8 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
+from se363_contracts.semantics import article_id_for
+
 
 def build_campaign_report(
     bronze_rows: Sequence[Mapping[str, Any]],
@@ -19,9 +21,19 @@ def build_campaign_report(
     batch_manifest: Mapping[str, Any],
     *,
     delta_versions: Mapping[str, int],
+    batch_ingestion_ids: set[str] | None = None,
+    batch_article_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     """Build exact observation/revision counts without inferring NLP categories."""
 
+    if batch_ingestion_ids is not None:
+        bronze_rows = [
+            row for row in bronze_rows if str(row.get("ingestion_id")) in batch_ingestion_ids
+        ]
+    if batch_article_ids is not None:
+        silver_rows = [
+            row for row in silver_rows if str(row.get("article_id")) in batch_article_ids
+        ]
     sources = Counter(str(row.get("source") or "unknown") for row in bronze_rows)
     years: Counter[str] = Counter()
     publications: list[datetime] = []
@@ -108,6 +120,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser.add_argument("--bronze-readback", type=Path, required=True)
     parser.add_argument("--silver-readback", type=Path, required=True)
     parser.add_argument("--batch-manifest", type=Path, required=True)
+    parser.add_argument("--batch-jsonl", type=Path, required=True)
     parser.add_argument("--bronze-version", type=int, required=True)
     parser.add_argument("--silver-version", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -115,6 +128,16 @@ def main(arguments: Sequence[str] | None = None) -> int:
     bronze = json.loads(options.bronze_readback.read_text(encoding="utf-8"))
     silver = json.loads(options.silver_readback.read_text(encoding="utf-8"))
     manifest = json.loads(options.batch_manifest.read_text(encoding="utf-8"))
+    batch_records = [
+        json.loads(line)
+        for line in options.batch_jsonl.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    batch_ingestion_ids = {str(row["ingestion_id"]) for row in batch_records}
+    batch_article_ids = {
+        article_id_for(str(row["source"]), str(row["original_url"]))
+        for row in batch_records
+    }
     report = build_campaign_report(
         bronze["rows"],
         silver["rows"],
@@ -123,6 +146,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
             "bronze": options.bronze_version,
             "silver": options.silver_version,
         },
+        batch_ingestion_ids=batch_ingestion_ids,
+        batch_article_ids=batch_article_ids,
     )
     rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     options.output.parent.mkdir(parents=True, exist_ok=True)

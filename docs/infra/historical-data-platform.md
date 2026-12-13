@@ -46,19 +46,31 @@ The machine-readable registry is
 technical feasibility, robots/access posture, rights scope, allowed actions, attribution, rate
 bounds and disposition for 13 candidates.
 
-World Bank Vietnamese press releases are the only currently available bounded real-data pilot:
-32 previously collected records may be used locally for the educational/noncommercial pipeline
-with World Bank attribution. The registry does not claim annotation or ML-training permission.
-VOA-owned text has a public-domain basis but its configured feed/archive was unavailable during
-the pilot. CafeF, VnExpress and Tuổi Trẻ stay metadata-only. Vietstock and VnBusiness are blocked;
-VnEconomy and VietnamBiz need permission verification. No blocked source body is fetched by the
-Phase 2 Jobs.
+World Bank Vietnamese press releases remain the original 32-record pilot (educational,
+noncommercial, World Bank attribution). On 2026-12-14 the owner approved bounded,
+non-commercial full-text collection from CafeF, VnExpress, Tuổi Trẻ, Báo Đầu tư and Thời báo
+Ngân hàng for the coursework corpus. Their registry entries record that decision, the robots.txt
+evidence and attribution, and state explicitly that no publisher licence for redistribution or
+model training was verified (`approved_for_ml` is false for every source). VOA stays
+unavailable; Vietstock and VnBusiness stay blocked; VnEconomy and VietnamBiz still need
+verification.
 
-The accepted pilot Job imports the previously verified World Bank artifact rather than repeating
-the external crawl. The existing P1 `collect-remote` command remains the bounded HTTP crawler, but
-it is not represented here as a resumable Kubernetes multi-source crawl: no second source passed
-the full-text rights and availability gate. This is why the verdict is source-coverage-limited;
-the imported artifact is not presented as evidence of a new web fetch.
+## Full-text crawler (five publishers)
+
+`historical-crawl-indexed` runs one bounded task per source: category listing pages (newest
+first, `start_page` + `max_listing_pages`) -> article page -> source `FullTextProfile`
+selectors -> exact 14-field P0 record -> `commit_jsonl_shard`. All five publishers serve the
+article body in static HTML, so the crawler uses HTTP + selectolax; Playwright is not
+installed. `PoliteSession` reuses one HTTP client, checks robots.txt, waits at least one second
+between requests per source, retries only timeouts/5xx (bounded) and stops the task on
+401/403/429. Each article outcome is counted under its own reason, and crawl evidence is
+written to `reports/fulltext/<source>/<run_id>.json`. Selectors, listing paths and per-source
+limitations are documented in `docs/phase2/five-source-crawler-audit.md`.
+
+Checkpoint `checkpoints/<source>/<run_id>/state.json` is rewritten after every listing page
+and every 10 articles (queue, seen URLs, accepted records, counters), so a killed pod resumes
+without refetching accepted articles. A COMPLETE run replays without network access. URLs
+already landed by another run of the same source are skipped before any request.
 
 ## Campaign configuration and safety
 
@@ -154,9 +166,8 @@ approved pilot; Kubernetes bounded execution/recovery; landing checksums and det
 Bronze/Silver schemas/counts/replay with no `news.clean`; and preserved old data/Docker continuity.
 
 The local cluster and all-in-one SeaweedFS are not HA. The Delta safety claim is limited to the
-pinned runtime, SeaweedFS 4.57 and the enforced single-driver policy demonstrated by this run. Real
-full-text source coverage is limited to World Bank; synthetic tests cover multi-source isolation,
-but they are not reported as real articles. Phase 3 NLP/Event Intelligence is out of scope.
+pinned runtime, SeaweedFS 4.57 and the enforced single-driver policy demonstrated by this run. Since 2026-12-14 the corpus also holds 1,170 crawled full-text articles from five
+Vietnamese publishers (see `docs/phase2/five-source-crawler-audit.md`). Phase 3 NLP/Event Intelligence is out of scope.
 
 ## Live acceptance evidence — 2026-12-13
 
@@ -199,3 +210,14 @@ real-source availability, not by the platform:
 Ignored machine evidence is under `data/phase2/evidence/`, including job logs, readbacks, S3
 inventories, normalized Docker continuity snapshots and `campaign-report.json`. The report is also
 stored at `s3://se363-lakehouse/reports/phase2/campaign-report.json`.
+
+## Five-source full-text corpus — 2026-12-14
+
+Verdict: `PHASE_2_HISTORICAL_CORPUS_ACCEPTED` (pending owner review). 1,170 new unique
+Vietnamese business articles (CafeF 230, VnExpress 200, Tuổi Trẻ 230, Báo Đầu tư 230,
+Thời báo Ngân hàng 280) were crawled, landed, merged as `phase2-batch-002` and ingested:
+Bronze and Silver each hold 1,202 rows (32 World Bank + 1,170), Delta version 2, replay
+idempotent. Per-source discovery/rejection counts, quality checks and limitations (host
+executor because node images were garbage-collected) are in
+`docs/phase2/five-source-crawler-audit.md`; machine evidence is in
+`data/phase2/evidence/fulltext-*` and `ft-*`.

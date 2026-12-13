@@ -6,7 +6,6 @@ import json
 from datetime import UTC, datetime
 
 import pytest
-
 from se363_collectors.fulltext import ArticleRejected, RejectReason
 from se363_collectors.historical.fulltext_campaign import FullTextTaskConfig, run_fulltext_task
 from se363_collectors.http import SourceBlocked
@@ -29,7 +28,8 @@ PAGES = {
     "tuoitre": f"""<html><head><meta property="article:published_time"
         content="2026-11-02T08:30:00+07:00"></head><body>
         <h1 class="detail-title article-title">Tiêu đề Tuổi Trẻ</h1>
-        <div class="detail-content afcbc-body"><p><a href="/a-10026110200000000.htm">Liên quan</a></p>
+        <div class="detail-content afcbc-body">
+        <p><a href="/a-10026110200000000.htm">Liên quan</a></p>
         <p>{BODY}</p></div></body></html>""",
     "baodautu": f"""<html><body><div class="title-detail"> Tiêu đề Báo Đầu tư </div>
         <span class="post-time"> - 02/11/2026 08:30</span>
@@ -165,7 +165,8 @@ def test_crawl_resumes_after_pod_kill_and_replays_without_network() -> None:
     config = _config("tuoitre-test-001")
 
     with pytest.raises(KeyboardInterrupt):
-        run_fulltext_task(store, config, profile, FakeSession(articles, crash_after=12), clock=_clock)
+        crashing = FakeSession(articles, crash_after=12)
+        run_fulltext_task(store, config, profile, crashing, clock=_clock)
     state = json.loads(store.objects["checkpoints/tuoitre/tuoitre-test-001/state.json"])
     assert state["status"] == "IN_PROGRESS" and len(state["records"]) == 10
 

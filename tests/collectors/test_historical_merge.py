@@ -43,7 +43,7 @@ def _record(ingestion_id: str, **changes: object) -> dict[str, object]:
         {
             "ingestion_id": ingestion_id,
             "source": "worldbank",
-            "original_url": "https://www.worldbank.org/en/news/press-release/example",
+            "original_url": "https://www.worldbank.org/vi/news/press-release/example",
         }
     )
     value.update(changes)

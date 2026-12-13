@@ -41,7 +41,7 @@ def _worldbank_jsonl(**changes: object) -> bytes:
     record.update(
         {
             "source": "worldbank",
-            "original_url": "https://www.worldbank.org/en/news/press-release/example",
+            "original_url": "https://www.worldbank.org/vi/news/press-release/example",
             **changes,
         }
     )
@@ -118,6 +118,15 @@ def test_campaign_rejects_out_of_range_or_out_of_scope_fulltext() -> None:
             store,
             _config(),
             _worldbank_jsonl(original_url="https://example.test/news/press-release/copied"),
+            part_number=1,
+        )
+    with pytest.raises(ValueError, match="provenance"):
+        commit_jsonl_shard(
+            store,
+            _config(),
+            _worldbank_jsonl(
+                original_url="https://www.worldbank.org/en/news/press-release/english"
+            ),
             part_number=1,
         )
 

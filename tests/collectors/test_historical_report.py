@@ -124,6 +124,7 @@ def test_report_scopes_cumulative_tables_to_selected_batch_ingestion_ids() -> No
                 "published_at_raw": "2023-01-01T00:00:00Z",
                 "raw_title": "Old",
                 "raw_content": "old",
+                "content_hash": "old-hash",
             },
             {
                 "ingestion_id": "new",
@@ -132,11 +133,22 @@ def test_report_scopes_cumulative_tables_to_selected_batch_ingestion_ids() -> No
                 "published_at_raw": "2026-01-01T00:00:00Z",
                 "raw_title": "New",
                 "raw_content": "new",
+                "content_hash": "new-hash",
             },
         ],
         [
-            {"article_id": "old-article", "article_version": 1, "language": "vi"},
-            {"article_id": "new-article", "article_version": 1, "language": "vi"},
+            {
+                "article_id": "shared-article",
+                "article_version": 1,
+                "content_hash": "old-hash",
+                "language": "vi",
+            },
+            {
+                "article_id": "shared-article",
+                "article_version": 2,
+                "content_hash": "new-hash",
+                "language": "vi",
+            },
         ],
         {
             "input_records": 1,
@@ -146,7 +158,7 @@ def test_report_scopes_cumulative_tables_to_selected_batch_ingestion_ids() -> No
         },
         delta_versions={"bronze": 3, "silver": 2},
         batch_ingestion_ids={"new"},
-        batch_article_ids={"new-article"},
+        batch_article_revisions={("shared-article", "new-hash")},
     )
 
     assert report["collection"]["successfully_extracted_articles"] == 1

@@ -85,7 +85,7 @@ class SourceRecord:
         if hostname != base_domain and not hostname.endswith(f".{base_domain}"):
             return False
         if self.source == "worldbank":
-            return "/news/press-release/" in parsed.path.lower()
+            return "/vi/news/press-release/" in parsed.path.lower()
         return self.fulltext_filter is None
 
     @classmethod

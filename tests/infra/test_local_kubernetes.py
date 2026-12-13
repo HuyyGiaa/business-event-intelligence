@@ -162,6 +162,20 @@ class AcceptanceWorkloadTests(unittest.TestCase):
         self.assertNotIn("emptyDir", manifest)
 
 
+    def test_fulltext_crawl_is_bounded_indexed_and_read_only_mounted(self) -> None:
+        manifest = read("phase2/fulltext-crawl-job.yaml")
+        self.assertIn("completionMode: Indexed", manifest)
+        self.assertIn("parallelism: 5", manifest)
+        self.assertIn("historical-crawl-indexed", manifest)
+        self.assertIn("activeDeadlineSeconds: 3600", manifest)
+        self.assertIn("2026-12-13T00:00:00+07:00", manifest)
+        self.assertEqual(manifest.count('"max_articles":'), 5)
+        self.assertEqual(manifest.count("readOnly: true"), 3)
+        self.assertNotIn("emptyDir", manifest)
+        script = read("phase2/run-fulltext-batch.sh")
+        self.assertIn("refusing overlap", script)
+        self.assertNotIn("kubectl delete", script)
+
 class PhaseScriptsTests(unittest.TestCase):
     """Keep privileged bootstrap and live acceptance explicit and bounded."""
 

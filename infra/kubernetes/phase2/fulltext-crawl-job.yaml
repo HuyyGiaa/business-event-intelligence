@@ -1,0 +1,105 @@
+# Bounded five-source full-text crawl (Phase 2 corpus). One Indexed task per source,
+# parallelism 5 (campaign maximum). run-fulltext-batch.sh swaps the task list and
+# the Job name per batch; every task has fixed page/article/date bounds and resumes
+# from checkpoints/<source>/<run_id>/state.json after a pod restart.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: se363-fulltext-crawl-tasks
+  namespace: se363-storage
+data:
+  tasks.json: |
+    [
+      {"source": "cafef", "run_id": "cafef-ft-pilot-001", "date_from": "2024-01-01", "date_to": "2026-12-12", "historical_cutoff": "2026-12-13T00:00:00+07:00", "collector_version": "0.4.0", "max_articles": 30, "max_listing_pages": 8, "start_page": 1},
+      {"source": "vnexpress", "run_id": "vnexpress-ft-pilot-001", "date_from": "2024-01-01", "date_to": "2026-12-12", "historical_cutoff": "2026-12-13T00:00:00+07:00", "collector_version": "0.4.0", "max_articles": 30, "max_listing_pages": 8, "start_page": 1},
+      {"source": "tuoitre", "run_id": "tuoitre-ft-pilot-001", "date_from": "2024-01-01", "date_to": "2026-12-12", "historical_cutoff": "2026-12-13T00:00:00+07:00", "collector_version": "0.4.0", "max_articles": 30, "max_listing_pages": 8, "start_page": 1},
+      {"source": "baodautu", "run_id": "baodautu-ft-pilot-001", "date_from": "2024-01-01", "date_to": "2026-12-12", "historical_cutoff": "2026-12-13T00:00:00+07:00", "collector_version": "0.4.0", "max_articles": 30, "max_listing_pages": 8, "start_page": 1},
+      {"source": "thoibaonganhang", "run_id": "thoibaonganhang-ft-pilot-001", "date_from": "2024-01-01", "date_to": "2026-12-12", "historical_cutoff": "2026-12-13T00:00:00+07:00", "collector_version": "0.4.0", "max_articles": 30, "max_listing_pages": 8, "start_page": 1}
+    ]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: se363-fulltext-crawl
+  namespace: se363-storage
+  labels:
+    app.kubernetes.io/name: se363-fulltext-crawl
+    app.kubernetes.io/part-of: se363
+    se363.io/phase: historical-data-platform
+spec:
+  completionMode: Indexed
+  completions: 5
+  parallelism: 5
+  backoffLimitPerIndex: 2
+  maxFailedIndexes: 5
+  activeDeadlineSeconds: 3600
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: se363-fulltext-crawl
+        app.kubernetes.io/part-of: se363
+        se363.io/phase: historical-data-platform
+    spec:
+      serviceAccountName: se363-historical-collector
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: collector
+          # Runtime dependencies are unchanged from phase2-five-source; the reviewed
+          # source tree is mounted read-only because importing a rebuilt image into
+          # node containerd requires an owner sudo step.
+          image: se363-collectors:phase2-five-source
+          imagePullPolicy: Never
+          args:
+            - historical-crawl-indexed
+            - --tasks-file
+            - /config/tasks.json
+            - --task-index
+            - $(JOB_COMPLETION_INDEX)
+            - --endpoint
+            - http://seaweedfs-all-in-one.se363-storage:8333
+            - --minimum-interval
+            - "1"
+          env:
+            - name: PYTHONPATH
+              value: /workspace/src
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_access_key
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_secret_key
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: tasks
+              mountPath: /config
+              readOnly: true
+            - name: source-tree
+              mountPath: /workspace/src
+              readOnly: true
+            - name: contracts
+              mountPath: /workspace/contracts
+              readOnly: true
+      volumes:
+        - name: tasks
+          configMap:
+            name: se363-fulltext-crawl-tasks
+        - name: source-tree
+          hostPath:
+            path: /home/huyy-giaa/Develop/business-event-intelligence/src
+            type: Directory
+        - name: contracts
+          hostPath:
+            path: /home/huyy-giaa/Develop/business-event-intelligence/contracts
+            type: Directory

@@ -235,3 +235,128 @@ def _approved_host(url: str, allowed_hosts: tuple[str, ...]) -> str:
             f"article host is not approved for full-text use: {host}"
         )
     return host
+
+
+class SourceBlocked(AccessBlocked):
+    """Raised on 401/403/429 so a crawl task stops instead of retrying past a block."""
+
+
+class PageNotFound(FetchError):
+    """Raised when a public page no longer exists (404/410)."""
+
+
+class PoliteSession:
+    """One reused HTTP client per source task with robots, pacing and bounded retries.
+
+    The session never rotates identity, never retries a 401/403/429 response and
+    never follows a redirect outside the profile's allowed hosts.
+    """
+
+    def __init__(
+        self,
+        *,
+        user_agent: str,
+        allowed_hosts: Sequence[str],
+        minimum_interval_seconds: float = 1.0,
+        max_attempts: int = 3,
+        retry_backoff_seconds: float = 5.0,
+        timeout_seconds: float = 20.0,
+        maximum_response_bytes: int = 3_000_000,
+        transport: httpx.BaseTransport | None = None,
+        sleeper: Callable[[float], None] = time.sleep,
+        monotonic: Callable[[], float] = time.monotonic,
+    ) -> None:
+        if minimum_interval_seconds < 0.5:
+            raise ValueError("minimum_interval_seconds must be at least 0.5")
+        if not 1 <= max_attempts <= 5:
+            raise ValueError("max_attempts must be between 1 and 5")
+        self.user_agent = user_agent
+        self.requests = 0
+        self._allowed = {host.casefold() for host in allowed_hosts}
+        self._interval = minimum_interval_seconds
+        self._max_attempts = max_attempts
+        self._backoff = retry_backoff_seconds
+        self._maximum_bytes = maximum_response_bytes
+        self._sleeper = sleeper
+        self._monotonic = monotonic
+        self._last: float | None = None
+        self._robots: dict[str, RobotFileParser] = {}
+        self._client = httpx.Client(
+            headers={"user-agent": user_agent},
+            timeout=timeout_seconds,
+            follow_redirects=True,
+            transport=transport,
+        )
+
+    def close(self) -> None:
+        self._client.close()
+
+    def __enter__(self) -> PoliteSession:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
+
+    def get_html(self, url: str) -> tuple[str, str]:
+        """Fetch one allowed, robots-permitted HTML page; return (text, final URL)."""
+
+        host = (urlsplit(url).hostname or "").casefold()
+        if host not in self._allowed:
+            raise FullTextPermissionError(f"host is outside the source profile: {host}")
+        self._require_robots(url, host)
+        for attempt in range(1, self._max_attempts + 1):
+            try:
+                response = self._paced_get(url)
+            except httpx.HTTPError as error:
+                if attempt == self._max_attempts:
+                    raise FetchError(f"request failed for {url}: {error}") from error
+                self._sleeper(self._backoff * attempt)
+                continue
+            status = response.status_code
+            if status in {401, 403, 429}:
+                retry_after = response.headers.get("retry-after")
+                raise SourceBlocked(
+                    f"{status} for {url}" + (f" retry-after={retry_after}" if retry_after else "")
+                )
+            if status in {404, 410}:
+                raise PageNotFound(f"{status} for {url}")
+            if status >= 500 and attempt < self._max_attempts:
+                self._sleeper(self._backoff * attempt)
+                continue
+            if status != 200:
+                raise FetchError(f"{status} for {url}")
+            final_host = (response.url.host or "").casefold()
+            if final_host not in self._allowed:
+                raise FullTextPermissionError(f"redirect left the source hosts: {response.url}")
+            content_type = response.headers.get("content-type", "").lower()
+            if "html" not in content_type:
+                raise FetchError(f"unexpected content type {content_type!r} for {url}")
+            if len(response.content) > self._maximum_bytes:
+                raise FetchError(f"response exceeds {self._maximum_bytes} bytes for {url}")
+            return response.text, str(response.url)
+        raise FetchError(f"retry budget exhausted for {url}")
+
+    def _paced_get(self, url: str) -> httpx.Response:
+        if self._last is not None:
+            remaining = self._interval - (self._monotonic() - self._last)
+            if remaining > 0:
+                self._sleeper(remaining)
+        self._last = self._monotonic()
+        self.requests += 1
+        return self._client.get(url)
+
+    def _require_robots(self, url: str, host: str) -> None:
+        policy = self._robots.get(host)
+        if policy is None:
+            robots_url = f"{urlsplit(url).scheme}://{host}/robots.txt"
+            response = self._paced_get(robots_url)
+            policy = RobotFileParser()
+            if response.status_code == 404:
+                policy.parse(["User-agent: *", "Allow: /"])
+            elif response.status_code != 200:
+                raise SourceBlocked(f"robots.txt returned {response.status_code} for {host}")
+            else:
+                policy.parse(response.text.splitlines())
+            self._robots[host] = policy
+        if not policy.can_fetch(self.user_agent, url):
+            raise RobotsDenied(f"robots policy denies {url}")

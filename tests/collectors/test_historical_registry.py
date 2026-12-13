@@ -34,7 +34,13 @@ def test_registry_audits_ten_candidates_and_keeps_priority_publishers_closed() -
     }.issubset(by_source)
     assert by_source["worldbank"].approved_for_fulltext is True
     assert by_source["worldbank"].approved_for_ml is False
-    for source in ("cafef", "vnexpress", "tuoitre", "vietstock", "vnbusiness"):
+    # Owner decision 2026-12-14: the five Phase 2 publishers may enter the bounded
+    # coursework corpus, but no publisher licence covers annotation or training.
+    for source in ("cafef", "vnexpress", "tuoitre", "baodautu", "thoibaonganhang"):
+        assert by_source[source].approved_for_fulltext is True
+        assert by_source[source].approved_for_ml is False
+        assert "NOT verified" in by_source[source].rights_scope
+    for source in ("vietstock", "vnbusiness", "vneconomy", "vietnambiz"):
         assert by_source[source].approved_for_fulltext is False
 
 

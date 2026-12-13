@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import signal
 import sys
 import threading
@@ -26,17 +27,18 @@ from .historical.discovery import (
     commit_rss_metadata,
     load_completed_metadata,
 )
+from .historical.fulltext_campaign import FullTextTaskConfig, run_fulltext_task
 from .historical.manifest import ShardManifest
 from .historical.merge import merge_completed_shards
 from .historical.storage import S3ObjectStore
-from .http import ArticleFetcher, HttpFetcher
+from .http import ArticleFetcher, HttpFetcher, PoliteSession
 from .kafka import ConfluentKafkaTransport, NewsRawProducer
 from .live import LiveNewsIngestion, PollingLoop, RetryingRssFetcher
 from .models import DiscoveredArticle
 from .output import JsonlSink
 from .quality import build_quality_report
 from .runner import CollectionBounds, HistoricalCollector
-from .sources import get_source_adapter, source_names
+from .sources import get_fulltext_profile, get_source_adapter, source_names
 from .state import JsonStateStore
 
 
@@ -48,6 +50,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
         return _historical_run_indexed(options)
     if options.command == "historical-discover-indexed":
         return _historical_discover_indexed(options)
+    if options.command == "historical-crawl-indexed":
+        return _historical_crawl_indexed(options)
     if options.command == "historical-merge":
         return _historical_merge(options)
     if options.command == "poll-live":
@@ -230,6 +234,17 @@ def _build_parser() -> argparse.ArgumentParser:
     discovery.add_argument("--user-agent", default="SE363-Coursework/0.3")
     discovery.add_argument("--minimum-interval", type=float, default=1.0)
 
+    crawl = subparsers.add_parser(
+        "historical-crawl-indexed",
+        help="run one bounded, resumable full-text crawl task into /landing",
+    )
+    crawl.add_argument("--tasks-file", type=Path, required=True)
+    crawl.add_argument("--task-index", type=int, required=True)
+    crawl.add_argument("--endpoint", required=True)
+    crawl.add_argument("--bucket", default="se363-lakehouse")
+    crawl.add_argument("--user-agent", default="SE363-Coursework/0.4 (non-commercial)")
+    crawl.add_argument("--minimum-interval", type=float, default=1.0)
+
     merge = subparsers.add_parser(
         "historical-merge", help="merge selected COMPLETE landing manifests"
     )
@@ -308,6 +323,37 @@ def _historical_discover_indexed(options: argparse.Namespace) -> int:
     )
     print(manifest.to_json())
     return 0
+
+
+def _historical_crawl_indexed(options: argparse.Namespace) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    tasks = json.loads(options.tasks_file.read_text(encoding="utf-8"))
+    if not isinstance(tasks, list):
+        raise TypeError("tasks file must contain an array")
+    task = campaign_task_from_index(tasks, options.task_index)
+    config = FullTextTaskConfig(
+        source=str(task["source"]),
+        run_id=str(task["run_id"]),
+        date_from=str(task["date_from"]),
+        date_to=str(task["date_to"]),
+        historical_cutoff=str(task["historical_cutoff"]),
+        collector_version=str(task["collector_version"]),
+        max_articles=int(task.get("max_articles", 200)),
+        max_listing_pages=int(task.get("max_listing_pages", 40)),
+        start_page=int(task.get("start_page", 1)),
+    )
+    profile = get_fulltext_profile(config.source)
+    store = S3ObjectStore(endpoint_url=options.endpoint, bucket=options.bucket)
+    with PoliteSession(
+        user_agent=options.user_agent,
+        allowed_hosts=profile.allowed_hosts,
+        minimum_interval_seconds=options.minimum_interval,
+    ) as session:
+        manifest, report = run_fulltext_task(store, config, profile, session)
+    print(report.to_json())
+    if manifest is not None:
+        print(manifest.to_json())
+    return 0 if report.status in {"COMPLETE", "EMPTY"} else 3
 
 
 def _historical_merge(options: argparse.Namespace) -> int:

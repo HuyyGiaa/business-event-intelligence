@@ -93,11 +93,11 @@ def test_cutoff_or_unapproved_source_fails_before_any_object_write() -> None:
     late = _worldbank_jsonl(published_at_raw="2026-12-13T00:00:00+07:00")
     with pytest.raises(ValueError, match="historical_cutoff"):
         commit_jsonl_shard(store, _config(), late, part_number=1)
-    with pytest.raises(PermissionError, match="cafef"):
+    with pytest.raises(PermissionError, match="vietstock"):
         commit_jsonl_shard(
             store,
-            _config(source="cafef", run_id="cafef-001"),
-            _worldbank_jsonl(source="cafef"),
+            _config(source="vietstock", run_id="vietstock-001"),
+            _worldbank_jsonl(source="vietstock"),
             part_number=1,
         )
     assert store.objects == {}

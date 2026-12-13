@@ -126,4 +126,3 @@
 - [ ] S3 anonymous write failed; authenticated object hash matched before and after Pod recreation.
 - [ ] Existing Docker volumes/networks, Git HEADs, JSONL and Delta logs are intact.
 - [ ] Full tests and configuration checks pass; no secrets are tracked.
-

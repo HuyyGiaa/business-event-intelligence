@@ -1,0 +1,125 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: se363-bronze-readback
+  namespace: se363-storage
+  labels:
+    app.kubernetes.io/part-of: se363
+    se363.io/phase: historical-data-platform
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: spark
+          image: se363-spark-processing:phase2
+          imagePullPolicy: Never
+          args:
+            - --master
+            - local[2]
+            - --packages
+            - io.delta:delta-spark_2.12:3.3.2,org.apache.hadoop:hadoop-aws:3.3.4
+            - --conf
+            - spark.jars.ivy=/opt/spark/ivy
+            - --conf
+            - spark.driver.memory=1g
+            - --conf
+            - spark.hadoop.fs.s3a.access.key=$(AWS_ACCESS_KEY_ID)
+            - --conf
+            - spark.hadoop.fs.s3a.secret.key=$(AWS_SECRET_ACCESS_KEY)
+            - --conf
+            - spark.hadoop.fs.s3a.endpoint=http://seaweedfs-all-in-one.se363-storage:8333
+            - --conf
+            - spark.hadoop.fs.s3a.path.style.access=true
+            - --conf
+            - spark.hadoop.fs.s3a.connection.ssl.enabled=false
+            - --conf
+            - spark.delta.logStore.class=org.apache.spark.sql.delta.storage.S3SingleDriverLogStore
+            - /opt/se363/src/se363_data_platform/streaming/delta_readback.py
+            - --table-path
+            - s3a://se363-lakehouse/bronze/news_articles
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_access_key
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_secret_key
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 3Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: se363-silver-readback
+  namespace: se363-storage
+  labels:
+    app.kubernetes.io/part-of: se363
+    se363.io/phase: historical-data-platform
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: spark
+          image: se363-spark-processing:phase2
+          imagePullPolicy: Never
+          args:
+            - --master
+            - local[2]
+            - --packages
+            - io.delta:delta-spark_2.12:3.3.2,org.apache.hadoop:hadoop-aws:3.3.4
+            - --conf
+            - spark.jars.ivy=/opt/spark/ivy
+            - --conf
+            - spark.driver.memory=1g
+            - --conf
+            - spark.hadoop.fs.s3a.access.key=$(AWS_ACCESS_KEY_ID)
+            - --conf
+            - spark.hadoop.fs.s3a.secret.key=$(AWS_SECRET_ACCESS_KEY)
+            - --conf
+            - spark.hadoop.fs.s3a.endpoint=http://seaweedfs-all-in-one.se363-storage:8333
+            - --conf
+            - spark.hadoop.fs.s3a.path.style.access=true
+            - --conf
+            - spark.hadoop.fs.s3a.connection.ssl.enabled=false
+            - --conf
+            - spark.delta.logStore.class=org.apache.spark.sql.delta.storage.S3SingleDriverLogStore
+            - /opt/se363/src/se363_data_platform/streaming/silver_readback.py
+            - --table-path
+            - s3a://se363-lakehouse/silver/articles
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_access_key
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_secret_key
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 3Gi

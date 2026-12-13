@@ -1,0 +1,51 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: se363-historical-merge
+  namespace: se363-storage
+  labels:
+    app.kubernetes.io/name: se363-historical-merge
+    app.kubernetes.io/part-of: se363
+    se363.io/phase: historical-data-platform
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: se363-historical-merge
+        app.kubernetes.io/part-of: se363
+    spec:
+      serviceAccountName: se363-historical-collector
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: merge
+          image: se363-collectors:phase2
+          imagePullPolicy: Never
+          args:
+            - historical-merge
+            - --manifest-key
+            - landing/worldbank/worldbank-pilot-001/manifest.json
+            - --batch-id
+            - phase2-batch-001
+            - --endpoint
+            - http://seaweedfs-all-in-one.se363-storage:8333
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_access_key
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: se363-seaweedfs-s3
+                  key: writer_secret_key
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

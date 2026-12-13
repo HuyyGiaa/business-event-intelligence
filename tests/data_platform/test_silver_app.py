@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+
 from se363_data_platform.streaming import silver_app
 from se363_data_platform.streaming.silver_app import SilverStreamingConfig
 
@@ -103,3 +104,22 @@ def test_process_only_batch_commits_silver_without_kafka_publication(
     monkeypatch.setattr(silver_app, "reconcile_news_clean", unexpected_publish)
 
     silver_app.process_silver_batch(object(), 7, config=config)
+
+
+def test_remote_delta_source_is_checked_through_delta_api(monkeypatch) -> None:
+    checked: list[tuple[object, str]] = []
+    spark = object()
+
+    def is_delta_table(candidate_spark: object, path: str) -> bool:
+        checked.append((candidate_spark, path))
+        return True
+
+    monkeypatch.setattr(silver_app.DeltaTable, "isDeltaTable", is_delta_table)
+
+    silver_app._wait_for_delta_source(
+        spark,
+        "s3a://se363-lakehouse/bronze/news_articles",
+        timeout_seconds=0,
+    )
+
+    assert checked == [(spark, "s3a://se363-lakehouse/bronze/news_articles")]

@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 
+from delta.tables import DeltaTable
 from pyspark.sql import DataFrame, SparkSession
 
 from se363_data_platform.streaming.silver_delta import commit_silver_batch
@@ -80,8 +81,8 @@ def process_silver_batch(batch: DataFrame, batch_id: int, *, config: SilverStrea
 def run(config: SilverStreamingConfig) -> None:
     """Run until stopped, available-now completion, or an unsafe batch fails."""
 
-    _wait_for_delta_source(config.bronze_path, config.source_wait_timeout_seconds)
     spark = _spark_session()
+    _wait_for_delta_source(spark, config.bronze_path, config.source_wait_timeout_seconds)
     bronze = spark.readStream.format("delta").load(config.bronze_path)
     writer = (
         bronze.writeStream.queryName("bronze_to_silver_and_news_clean")
@@ -135,10 +136,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     return 0
 
 
-def _wait_for_delta_source(path: str, timeout_seconds: int) -> None:
+def _wait_for_delta_source(spark: SparkSession, path: str, timeout_seconds: int) -> None:
     deadline = time.monotonic() + timeout_seconds
-    delta_log = Path(path) / "_delta_log"
-    while not delta_log.is_dir():
+    while not DeltaTable.isDeltaTable(spark, path):
         if time.monotonic() >= deadline:
             raise TimeoutError(f"Bronze Delta source was not available at {path}")
         time.sleep(1)

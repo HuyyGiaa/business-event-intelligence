@@ -97,9 +97,9 @@ spec:
             name: se363-fulltext-crawl-tasks
         - name: source-tree
           hostPath:
-            path: /home/huyy-giaa/Develop/business-event-intelligence/src
+            path: /opt/se363-repo/src
             type: Directory
         - name: contracts
           hostPath:
-            path: /home/huyy-giaa/Develop/business-event-intelligence/contracts
+            path: /opt/se363-repo/contracts
             type: Directory

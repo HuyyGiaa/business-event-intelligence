@@ -30,8 +30,11 @@ share the same contracts, identity rules, Bronze writer, and Silver processor.
 - P3-A — Spark Structured Streaming to Bronze Delta.
 - P3-B — canonical Silver revisions and acknowledgement-aware `news.clean` publication.
 - P3-C — bounded historical batch processing and exact 14-field batch/streaming parity.
+- Historical corpus — bounded five-publisher full-text crawler (coursework use only).
 
-Not yet implemented: authorized CafeF/VnExpress/Tuổi Trẻ full-text collection, P4 annotation dataset, NLP
+To rebuild the corpus on a new machine, see [infra/local/README.md](infra/local/README.md).
+
+Not yet implemented: P4 annotation dataset, NLP
 training/inference, Event Matching/Fusion, Gold and PostgreSQL serving, agents, or production
 deployment.
 

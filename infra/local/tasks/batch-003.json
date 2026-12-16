@@ -1,0 +1,35 @@
+[
+  {
+    "source": "cafef",
+    "run_id": "cafef-ft-batch-003",
+    "date_from": "2025-01-01",
+    "date_to": "2025-12-31",
+    "historical_cutoff": "2026-12-13T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 90,
+    "max_listing_pages": 30,
+    "start_page": 620
+  },
+  {
+    "source": "tuoitre",
+    "run_id": "tuoitre-ft-batch-003",
+    "date_from": "2025-01-01",
+    "date_to": "2025-12-31",
+    "historical_cutoff": "2026-12-13T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 90,
+    "max_listing_pages": 30,
+    "start_page": 620
+  },
+  {
+    "source": "baodautu",
+    "run_id": "baodautu-ft-batch-003",
+    "date_from": "2024-01-01",
+    "date_to": "2025-12-31",
+    "historical_cutoff": "2026-12-13T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 90,
+    "max_listing_pages": 40,
+    "start_page": 250
+  }
+]

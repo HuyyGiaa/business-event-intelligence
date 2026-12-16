@@ -110,7 +110,8 @@ deploy_phase2() {
 
   require_campaign_capacity
   kubectl apply -f "$repo_root/infra/kubernetes/phase2/campaign-rbac.yaml"
-  kubectl apply -f "$repo_root/infra/kubernetes/phase2/collector-job.yaml"
+  sed "s#/opt/se363-repo#$repo_root#" "$repo_root/infra/kubernetes/phase2/collector-job.yaml" \
+    | kubectl apply -f -
   wait_job se363-historical-collectors
   clone_job se363-historical-collectors se363-historical-collectors-replay
   wait_job se363-historical-collectors-replay

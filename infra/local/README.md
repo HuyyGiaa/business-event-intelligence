@@ -35,5 +35,23 @@ Nếu thiếu bài, tạo file task mới với `run_id` mới rồi:
 Mỗi lần merge dùng một `batch_id` mới. Chạy lại một `run_id` đã xong sẽ không tải lại bài.
 Không tăng tốc độ crawl; khi nguồn trả 401/403/429, task tự dừng.
 
+## Campaign Phase 3 (2026-12-16)
+
+Dataset cho các experiment Phase 3 được crawl lại trên laptop với cutoff chung
+`2026-12-16T00:00:00+07:00` (`date_to` = 2026-12-15):
+
+```bash
+infra/local/local.sh crawl infra/local/tasks/p3-001.json   # bài mới nhất, từ trang 1
+infra/local/local.sh crawl infra/local/tasks/p3-002.json   # lùi về trang sâu hơn
+infra/local/local.sh merge p3-batch-001
+PUBLISHED_TO=2026-12-15 infra/local/local.sh spark p3-batch-001
+infra/local/local.sh check
+infra/local/local.sh snapshot      # data/phase3/dataset/{articles.jsonl,manifest.json}
+```
+
+`snapshot` chỉ giữ năm nguồn báo, ghi số bài theo nguồn, khoảng thời gian, Delta version của
+Silver/Bronze, các run và batch đã dùng, commit Git và SHA-256 của file JSONL. EDA nằm ở
+`experiments/eda/`.
+
 32 bài World Bank không nằm trong các task này. Toàn văn bài báo chỉ dùng cho đồ án: không commit
 và không phân phối lại.

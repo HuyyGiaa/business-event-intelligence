@@ -1,0 +1,57 @@
+[
+  {
+    "source": "cafef",
+    "run_id": "cafef-ft-p3-001",
+    "date_from": "2024-01-01",
+    "date_to": "2026-12-15",
+    "historical_cutoff": "2026-12-16T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 110,
+    "max_listing_pages": 40,
+    "start_page": 1
+  },
+  {
+    "source": "vnexpress",
+    "run_id": "vnexpress-ft-p3-001",
+    "date_from": "2024-01-01",
+    "date_to": "2026-12-15",
+    "historical_cutoff": "2026-12-16T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 110,
+    "max_listing_pages": 40,
+    "start_page": 1
+  },
+  {
+    "source": "tuoitre",
+    "run_id": "tuoitre-ft-p3-001",
+    "date_from": "2024-01-01",
+    "date_to": "2026-12-15",
+    "historical_cutoff": "2026-12-16T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 110,
+    "max_listing_pages": 40,
+    "start_page": 1
+  },
+  {
+    "source": "baodautu",
+    "run_id": "baodautu-ft-p3-001",
+    "date_from": "2024-01-01",
+    "date_to": "2026-12-15",
+    "historical_cutoff": "2026-12-16T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 110,
+    "max_listing_pages": 40,
+    "start_page": 1
+  },
+  {
+    "source": "thoibaonganhang",
+    "run_id": "thoibaonganhang-ft-p3-001",
+    "date_from": "2024-01-01",
+    "date_to": "2026-12-15",
+    "historical_cutoff": "2026-12-16T00:00:00+07:00",
+    "collector_version": "0.4.0",
+    "max_articles": 110,
+    "max_listing_pages": 40,
+    "start_page": 1
+  }
+]

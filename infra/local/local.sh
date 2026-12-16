@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run the Phase 2 crawl -> merge -> Bronze/Silver pipeline locally, without Kubernetes.
-# Usage: local.sh up | crawl TASKS.json | merge BATCH_ID | spark BATCH_ID | check | down
+# Usage: local.sh up | crawl TASKS.json | merge BATCH_ID | spark BATCH_ID | check | snapshot | down
 set -Eeuo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 repo="$(cd "$here/../.." && pwd -P)"
@@ -119,10 +119,18 @@ check() {
   echo "Silver exported to $out"
 }
 
+# Freeze the Silver export from `check` into data/phase3/dataset/{articles.jsonl,manifest.json}.
+snapshot() {
+  collector python "$here/snapshot.py" --silver-export "$repo/data/phase2/local/silver.json" \
+    --output-dir "$repo/data/phase3/dataset" --endpoint "$endpoint" --bucket "$bucket" \
+    --git-commit "$(git -C "$repo" rev-parse HEAD)"
+}
+
 case "${1:-}" in
   up) up ;;
   crawl|merge|spark) [[ $# -eq 2 ]] || usage; load_env; "$1" "$2" ;;
   check) load_env; check ;;
+  snapshot) load_env; snapshot ;;
   down) load_env; compose down ;;
   *) usage ;;
 esac

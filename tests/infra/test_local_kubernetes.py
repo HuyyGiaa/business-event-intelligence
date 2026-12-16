@@ -176,6 +176,13 @@ class AcceptanceWorkloadTests(unittest.TestCase):
         self.assertIn("refusing overlap", script)
         self.assertNotIn("kubectl delete", script)
 
+    def test_manifests_do_not_hardcode_one_machine_checkout(self) -> None:
+        for name in ("collector-job.yaml", "fulltext-crawl-job.yaml"):
+            self.assertNotIn("/home/", read(f"phase2/{name}"))
+        for name in ("run-phase2.sh", "run-fulltext-batch.sh"):
+            self.assertIn("/opt/se363-repo", read(f"phase2/{name}"))
+
+
 class PhaseScriptsTests(unittest.TestCase):
     """Keep privileged bootstrap and live acceptance explicit and bounded."""
 

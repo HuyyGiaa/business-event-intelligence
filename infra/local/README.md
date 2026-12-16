@@ -22,8 +22,9 @@ cũng không vào Git.
 
 `tasks/*.json` là cấu hình đã dùng ngày 2026-12-14 (1.170 bài). Crawler đi theo số trang
 (`start_page`), còn các báo đăng bài mới mỗi ngày nên bài bị đẩy dần sang trang sau. Bài đăng từ
-`historical_cutoff` (2026-12-13) trở đi bị loại với lý do `out_of_range`. Càng để lâu,
-`pilot-001` và VnExpress càng ít bài hợp lệ.
+`historical_cutoff` (2026-12-13) trở đi bị loại với lý do `out_of_range`. Thử lại ngày
+2026-12-16, chỉ sau 2 ngày, Tuổi Trẻ đã phải bỏ qua 131 bài mới trước khi gặp bài hợp lệ. Vì vậy
+`pilot-001` (tối đa 8 trang, từ trang 1) sẽ sớm không còn ra bài nào.
 
 Nếu thiếu bài, tạo file task mới với `run_id` mới rồi:
 

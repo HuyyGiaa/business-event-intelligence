@@ -1,0 +1,45 @@
+[experiment]
+id = "A05"
+name = "gliner_zero_shot"
+display_name = "GLiNER zero-shot"
+approach = "zero-shot span-based NER"
+architecture = "GLiNER multi v2.1 (mDeBERTa-v3-base encoder, span representations scored against entity-type prompts)"
+research_question = "How far does a pretrained multilingual span extractor get with label names only, no training on our data?"
+
+[adapter]
+segmenter = "regex"       # GLiNER's own splitter
+overlap_words = 32
+
+[model]
+repo = "urchade/gliner_multi-v2.1"
+revision = "443d26d654e0324125a96bebd8e796c14ff2efe6"
+license = "apache-2.0"
+# From the checkpoint config: max_len = 384 words per input, max_width = 12 words per span.
+
+[labels]
+# Prompt strings sent to GLiNER, fixed a priori from the guideline definitions (never tuned on Dev/Test).
+# GLiNER v2.1 reads only these strings; the descriptions are documentation.
+prompts = { COMPANY = "company", PERSON = "person", LOCATION = "location", MONEY = "monetary amount" }
+descriptions = { COMPANY = "named commercial enterprise, bank, insurer, securities firm, group, subsidiary, or a ticker referring to one", PERSON = "named individual (names only, no titles or honorifics)", LOCATION = "named geographic or geopolitical place", MONEY = "monetary amount with its number and currency unit" }
+
+[inference]
+threshold = 0.5              # GLiNER default; primary result, no tuning
+flat_ner = true
+eval_batch_size = 8
+calibration_split = "train"  # threshold sweep on Train articles only (reported next to the primary result)
+calibration_articles = 200
+calibration_thresholds = [0.3, 0.4, 0.5, 0.6, 0.7]
+
+[hardware]
+device = "cuda"
+gpu_memory_budget_gib = 22.0
+gpu_hourly_usd = 0.461
+
+[profiles.smoke]
+data = { limit_train = 3, limit_dev = 3 }
+hardware = { device = "cpu", allow_cpu = true }
+inference = { calibration_articles = 3, calibration_thresholds = [0.4, 0.5], eval_batch_size = 4 }
+
+[profiles.gpu_smoke]
+data = { limit_train = 8, limit_dev = 8 }
+inference = { calibration_articles = 8, calibration_thresholds = [0.4, 0.5] }

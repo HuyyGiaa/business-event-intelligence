@@ -1,0 +1,53 @@
+[experiment]
+id = "A04"
+name = "xlmr_softmax"
+display_name = "XLM-R-softmax"
+approach = "supervised token classification"
+architecture = "XLM-RoBERTa-base -> dropout -> linear -> softmax over BIO tags of the first subword of each word"
+research_question = "Does a multilingual encoder generalise on Vietnamese business NER as well as the Vietnamese PhoBERT? (vs A02)"
+
+[adapter]
+segmenter = "regex"      # SentencePiece reads raw text; regex words give the label positions
+max_length = 512
+overlap_words = 64
+
+[model]
+repo = "FacebookAI/xlm-roberta-base"
+revision = "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+license = "mit"
+pretrained = true
+head = "softmax"
+dropout = 0.1
+
+[training]
+epochs = 20
+batch_size = 8
+grad_accum = 2           # effective 16 windows per step (as A02)
+lr = 3e-5
+head_lr = 1e-3
+weight_decay = 0.01
+warmup_ratio = 0.1
+max_grad_norm = 1.0
+bf16 = true
+gradient_checkpointing = false
+patience = 4
+seed = 319
+
+[inference]
+eval_batch_size = 32
+
+[hardware]
+device = "cuda"
+gpu_memory_budget_gib = 22.0
+gpu_hourly_usd = 0.461
+
+[profiles.smoke]
+data = { limit_train = 8, limit_dev = 3 }
+hardware = { device = "cpu", allow_cpu = true }
+# Real pretrained XLM-R weights (downloaded), a few optimiser steps on CPU.
+training = { epochs = 1, max_steps = 2, batch_size = 2, grad_accum = 1, log_every_steps = 1 }
+inference = { eval_batch_size = 4 }
+
+[profiles.gpu_smoke]
+data = { limit_train = 32, limit_dev = 8 }
+training = { epochs = 1, max_steps = 10, log_every_steps = 1 }

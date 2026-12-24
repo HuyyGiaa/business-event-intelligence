@@ -1,0 +1,62 @@
+[experiment]
+id = "A08"
+name = "qwen3_lora"
+display_name = "Qwen3-4B QLoRA"
+approach = "supervised generative NER (optional experiment)"
+architecture = "Qwen3-4B, 4-bit NF4 frozen base + LoRA adapters on all attention/MLP projections, A0 task format"
+research_question = "Does supervised specialisation of the LLM beat pretrained encoders and span models on the same data?"
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+path = "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
+quantization = "nf4"        # QLoRA (bitsandbytes 0.51, double quantisation, BF16 compute)
+
+[lora]
+r = 16
+alpha = 32
+dropout = 0.05
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+[training]
+epochs = 2
+batch_size = 1
+grad_accum = 16
+lr = 2e-4
+weight_decay = 0.0
+warmup_ratio = 0.05
+max_grad_norm = 1.0
+bf16 = true
+gradient_checkpointing = true
+patience = 1
+selection = "val_loss"      # Dev loss each epoch; Dev generation once, after merging the selected adapter
+log_every_steps = 10
+seed = 319
+
+[sft]
+# Overrides of A00's baseline config for building the SFT examples (none in the full profile: same prompt,
+# chunking and context window as A00, so training chunks are exactly the chunks seen at inference).
+baseline_overrides = {}
+
+[inference]
+backend = "vllm"          # "scripted" only in the CPU smoke profile (no model)
+engine = "vllm (merged BF16 weights, A00 pipeline and sampling)"
+
+[hardware]
+device = "cuda"
+gpu_memory_budget_gib = 22.0
+gpu_hourly_usd = 0.461
+
+[profiles.smoke]
+data = { limit_train = 3, limit_dev = 2 }
+inference = { backend = "scripted" }
+hardware = { device = "cpu", allow_cpu = true }
+model = { quantization = "none", smoke_overrides = { num_hidden_layers = 2, hidden_size = 64, intermediate_size = 128, num_attention_heads = 4, num_key_value_heads = 2, head_dim = 16 } }
+sft = { baseline_overrides = { chunking = { max_text_tokens = 256, overlap_tokens = 32 } } }   # small CPU memory
+training = { epochs = 1, max_steps = 2, grad_accum = 1, log_every_steps = 1, gradient_checkpointing = false }
+
+[profiles.gpu_smoke]
+# Real Qwen3-4B in NF4 + LoRA on CUDA, a few steps, adapter merge, then vLLM on 4 Dev articles.
+data = { limit_train = 8, limit_dev = 4 }
+training = { epochs = 1, max_steps = 4, grad_accum = 2, log_every_steps = 1 }

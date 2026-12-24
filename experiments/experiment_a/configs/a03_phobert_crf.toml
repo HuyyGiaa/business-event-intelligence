@@ -1,0 +1,57 @@
+[experiment]
+id = "A03"
+name = "phobert_crf"
+display_name = "PhoBERT-CRF"
+approach = "supervised sequence labelling"
+architecture = "PhoBERT-base -> dropout -> linear (emissions) -> linear-chain CRF over the first subword of each word"
+research_question = "Does a CRF output layer improve strict entity F1 over softmax with the same PhoBERT encoder? (vs A02)"
+
+[adapter]
+segmenter = "vncorenlp"   # RDRSegmenter (PhoBERT's pre-training segmenter) + edge-punctuation split
+max_length = 256          # PhoBERT max_position_embeddings 258 -> 256 tokens incl. <s> </s>
+overlap_words = 32        # sliding windows; each word predicted from the window where it has most context
+
+[model]
+repo = "vinai/phobert-base"
+revision = "ce23bbd954438fd5299906435183a8f9c93d009a"
+license = "mit (model card); repository gated on Hugging Face: accept the terms and log in"
+pretrained = true
+head = "crf"         # only difference from A02 (objective: CRF NLL; decoding: Viterbi)
+dropout = 0.1
+
+[training]
+epochs = 20
+batch_size = 16
+grad_accum = 1
+lr = 3e-5               # encoder
+head_lr = 1e-3          # linear head (and CRF transitions in A03): same value in A02 and A03
+weight_decay = 0.01
+warmup_ratio = 0.1
+max_grad_norm = 1.0
+bf16 = true
+gradient_checkpointing = false
+patience = 4
+seed = 319
+
+[inference]
+eval_batch_size = 64
+
+[hardware]
+device = "cuda"
+gpu_memory_budget_gib = 22.0
+gpu_hourly_usd = 0.461
+
+[profiles.smoke]
+data = { limit_train = 16, limit_dev = 4 }
+hardware = { device = "cpu", allow_cpu = true }
+# PhoBERT weights are gated (not downloadable without accepting the terms): the smoke test uses the real
+# PhoBERT tokenizer with a randomly initialised 2-layer encoder of the same family.
+model = { pretrained = false, smoke_overrides = { num_hidden_layers = 2, hidden_size = 64, num_attention_heads = 2, intermediate_size = 128 } }
+training = { epochs = 1, max_steps = 3, batch_size = 4, log_every_steps = 1 }
+inference = { eval_batch_size = 8 }
+
+[profiles.gpu_smoke]
+# On the rented GPU, before the full run: real PhoBERT-base weights (HF_TOKEN from the environment), CUDA,
+# small subset, a few optimiser steps, GPU memory probe.
+data = { limit_train = 32, limit_dev = 8 }
+training = { epochs = 1, max_steps = 10, log_every_steps = 1 }

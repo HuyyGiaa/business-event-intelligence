@@ -1,0 +1,32 @@
+# Phase 3.17 split configuration (v1). Paths are relative to the repository root.
+version = "v1"
+
+[inputs]
+articles = "data/phase3/dataset/articles.jsonl"
+annotations = "data/phase3/annotations/v0.4-cumulative-1150/annotations.jsonl"
+record_manifest = "data/phase3/annotations/v0.4-cumulative-1150/record_manifest.jsonl"
+owner_review_record = "data/phase3/annotations/v0.4-batch-101-200/owner_approval_record.json"
+
+[expectations]
+articles = 1150
+per_source = 230
+entities = 33141
+events = 1627
+snapshot_sha256 = "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b"
+annotations_sha256 = "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8"
+
+[leakage]
+# Candidate retrieval thresholds (candidates are reviewed by hand; they are not decisions).
+title_char_cosine = 0.55
+content_cosine = 0.45
+content_cosine_near_date = 0.25
+near_date_hours = 168
+event_signal_hours = 72
+event_signal_content_cosine = 0.12
+max_component_size = 10  # largest reviewed same-event component is a 9-article seminar
+
+[split]
+output_dir = "data/phase3/splits/v1"
+seed = 3170317
+targets = { train = 920, dev = 115, test = 115 }
+search_iterations = 20000

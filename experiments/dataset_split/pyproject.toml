@@ -1,0 +1,39 @@
+[project]
+name = "se363-dataset-split"
+version = "0.1.0"
+description = "Phase 3.17: leakage analysis and group-aware Train/Dev/Test splitting of the 1,150-article dataset."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "se363-nlp-core",
+    "numpy>=2.0",
+    "scikit-learn>=1.5",
+]
+
+[project.scripts]
+se363-split = "se363_dataset_split.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/se363_dataset_split"]
+
+[tool.uv.sources]
+se363-nlp-core = { path = "../nlp_core", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["se363_dataset_split", "se363_nlp_core"]

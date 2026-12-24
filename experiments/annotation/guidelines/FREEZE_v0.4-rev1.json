@@ -1,0 +1,34 @@
+{
+  "freeze_id": "v0.4-rev1-frozen",
+  "frozen_at": "2026-12-20T11:45:27+00:00",
+  "basis": "Project owner instruction, Phase 3.7 (2026-12-20): owner-reported completion of the 10-article human review of pilot-v0.4-rev1, quality and guidelines accepted without corrections.",
+  "guideline": {
+    "path": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.4.md",
+    "version": "v0.4-pilot rev. 1",
+    "sha256": "6a083f04b2ed070344fef869d472bcf51db12055ba58fc439b6250c9ac0bd0fb"
+  },
+  "prompt": {
+    "path": "experiments/annotation/prompts/article_annotation_v0.4.md",
+    "version": "article-annotation-prompt-v0.4.1",
+    "sha256": "e1847fceaacd8c3bec6c94c98a108e88b4ffe4cbf5f9569f1a92ebbc03e5d745"
+  },
+  "schema": {
+    "path": "experiments/annotation/schemas/article_annotation_v0.4.schema.json",
+    "sha256": "3c4ff7a6026556d0e725a95738532d895b929df1c1291ad214b120a9fc7cc49d"
+  },
+  "entity_labels": [
+    "COMPANY",
+    "PERSON",
+    "LOCATION",
+    "MONEY"
+  ],
+  "event_types": [
+    "earnings",
+    "business_deal",
+    "legal_regulatory",
+    "product_operations",
+    "corporate_change",
+    "other"
+  ],
+  "note": "The guideline file is kept byte-identical to the accepted version so its SHA-256 stays the one the pilot was accepted under; its 'Status: DRAFT' banner is superseded by this freeze record. Any later change requires a new version and a new owner decision."
+}

@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/experiments/annotation/article_annotation_v0.3.schema.json",
+  "title": "Experimental article annotation v0.3-pilot (A: COMPANY NER, B: document-level events); no target_impacts",
+  "description": "Guideline v0.3-pilot. Experiments C (impact) and D (event matching) are out of research scope. Semantic invariants are checked by annotation_tools.validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "article_id",
+    "article_version",
+    "content_hash",
+    "entities",
+    "companies",
+    "events",
+    "primary_event_id",
+    "metadata"
+  ],
+  "properties": {
+    "article_id": {
+      "$ref": "#/$defs/sha256"
+    },
+    "article_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "content_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/company"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "primary_event_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/eventId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mentionId": {
+      "type": "string",
+      "pattern": "^m[1-9][0-9]*$"
+    },
+    "companyId": {
+      "type": "string",
+      "pattern": "^c[1-9][0-9]*$"
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^e[1-9][0-9]*$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "start",
+        "end",
+        "text"
+      ],
+      "properties": {
+        "field": {
+          "enum": [
+            "title",
+            "clean_content"
+          ]
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mention_id",
+        "label",
+        "company_id",
+        "span"
+      ],
+      "properties": {
+        "mention_id": {
+          "$ref": "#/$defs/mentionId"
+        },
+        "label": {
+          "const": "COMPANY"
+        },
+        "company_id": {
+          "$ref": "#/$defs/companyId"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company_id",
+        "canonical_name",
+        "industry",
+        "industry_evidence"
+      ],
+      "properties": {
+        "company_id": {
+          "$ref": "#/$defs/companyId"
+        },
+        "canonical_name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "industry": {
+          "enum": [
+            "banking_finance",
+            "real_estate_construction",
+            "technology_telecom",
+            "manufacturing",
+            "retail_consumer",
+            "energy_utilities",
+            "transport_logistics",
+            "healthcare",
+            "agriculture_food",
+            "other",
+            "unknown"
+          ]
+        },
+        "industry_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        }
+      }
+    },
+    "participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company_id",
+        "role"
+      ],
+      "properties": {
+        "company_id": {
+          "$ref": "#/$defs/companyId"
+        },
+        "role": {
+          "enum": [
+            "actor",
+            "counterparty",
+            "affected",
+            "other"
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "summary",
+        "trigger",
+        "evidence",
+        "participants",
+        "event_date",
+        "time_expression",
+        "status",
+        "object"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/eventId"
+        },
+        "event_type": {
+          "enum": [
+            "earnings",
+            "business_deal",
+            "legal_regulatory",
+            "product_operations",
+            "corporate_change",
+            "other"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "trigger": {
+          "$ref": "#/$defs/span"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/participant"
+          }
+        },
+        "event_date": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time_expression": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "occurred",
+            "announced",
+            "planned",
+            "alleged",
+            "denied",
+            "unclear"
+          ]
+        },
+        "object": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "annotation_run_id",
+        "annotator_id",
+        "model_id",
+        "guideline_version",
+        "prompt_sha256",
+        "annotated_at",
+        "review_status",
+        "review_flags",
+        "notes"
+      ],
+      "properties": {
+        "annotation_run_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "annotator_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guideline_version": {
+          "const": "v0.3-pilot"
+        },
+        "prompt_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "annotated_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "review_status": {
+          "enum": [
+            "NOT_REVIEWED",
+            "AGREED",
+            "NEEDS_ADJUDICATION",
+            "ADJUDICATED"
+          ]
+        },
+        "review_flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "notes": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

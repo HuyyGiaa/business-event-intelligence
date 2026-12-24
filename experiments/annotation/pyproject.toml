@@ -1,0 +1,29 @@
+[project]
+name = "se363-annotation"
+version = "0.1.0"
+description = "Phase 3.2/3.3 annotation schemas, validators and pilot tooling (experimental, not a production contract)."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "jsonschema[format]>=4.23,<5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["annotation_tools"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

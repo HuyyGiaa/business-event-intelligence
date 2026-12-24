@@ -1,8 +1,10 @@
 [project]
 name = "se363-eda"
 version = "0.1.0"
-description = "Phase 3.1 exploratory data analysis of the Silver article snapshot."
-requires-python = ">=3.11,<3.14"
+description = "Phase 3 exploratory data analysis: Silver snapshot (3.1) and annotated dataset / baseline error analysis (3.19)."
+# Narrowed from >=3.11,<3.14 in Phase 3.19 to reuse the baseline evaluator (se363-initial-baseline
+# requires Python 3.12); the existing .venv already runs Python 3.12.
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "pandas>=2.2",
     "numpy>=2.0",
@@ -12,10 +14,26 @@ dependencies = [
     "jupyter>=1.1",
     "nbconvert>=7.16",
     "nbformat>=5.10",
+    # Phase 3.19: reuse contracts/grounding (nlp_core) and the eval-v3 evaluator; the tokenizer extra
+    # gives the pinned Qwen3 tokenizer for token lengths (no torch, no inference engine).
+    "se363-nlp-core",
+    "se363-initial-baseline[tokenizer]",
 ]
 
 [tool.uv]
 package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+se363-nlp-core = { path = "../nlp_core", editable = true }
+se363-initial-baseline = { path = "../initial_baseline", editable = true }
 
 [dependency-groups]
-dev = ["pytest>=8.3"]
+dev = ["pytest>=8.3", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

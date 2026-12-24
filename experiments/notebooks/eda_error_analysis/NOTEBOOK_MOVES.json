@@ -1,0 +1,11 @@
+[
+ {"old": "experiments/eda/notebooks/01_silver_dataset_eda.ipynb", "new": "experiments/notebooks/eda_error_analysis/01_silver_dataset_eda.ipynb", "sha256_before": "02e05a880ed8e4988c1e60d1e8d98fd67cfc8a7f2cdf0a4812faaf4c74f5b4e0"},
+ {"old": "experiments/eda/notebooks/advanced/02_annotated_dataset_eda.ipynb", "new": "experiments/notebooks/eda_error_analysis/advanced/02_annotated_dataset_eda.ipynb", "sha256_before": "8b78536d2c8b789a55290b10893ef9b05437d2870e895b82002746dfbf884d85"},
+ {"old": "experiments/eda/notebooks/advanced/03_ner_baseline_error_analysis.ipynb", "new": "experiments/notebooks/eda_error_analysis/advanced/03_ner_baseline_error_analysis.ipynb", "sha256_before": "17dde44c142fa66eeff4990997da19d10251ff01214efaaaabffb95f19cf01f7"},
+ {"old": "experiments/eda/notebooks/advanced/04_event_baseline_error_analysis.ipynb", "new": "experiments/notebooks/eda_error_analysis/advanced/04_event_baseline_error_analysis.ipynb", "sha256_before": "073fa88beef911dcd3ced7a835790310807bc8bb816a9c34b4d7b1fb2a074047"},
+ {"old": "experiments/eda/notebooks/advanced/05_baseline_system_analysis.ipynb", "new": "experiments/notebooks/eda_error_analysis/advanced/05_baseline_system_analysis.ipynb", "sha256_before": "03737d8a0f2d0cfbbc8b5e8e01dcd5b5a817fad07247a0c8c7eb3e630bc0d286"},
+ {"old": "experiments/eda/notebooks/advanced/reviews/event_case_review.csv", "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/event_case_review.csv", "sha256_before": "861f147a08245c2afe3837596a45f17c1a59df2f2822a391d423245d2a6d3802"},
+ {"old": "experiments/eda/notebooks/advanced/reviews/ner_case_review.csv", "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/ner_case_review.csv", "sha256_before": "83879d542cc0fd6af7f194b32e3231a9b49942a925537fda7093f6387b8e5b0f"},
+ {"old": "experiments/eda/notebooks/advanced/reviews/same_event_review.csv", "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/same_event_review.csv", "sha256_before": "49cc612eb27336ed266ca9c3bcbd7980ef8f67636d9ecd516886d3254f3ddbf5"},
+ {"old": "experiments/eda/notebooks/advanced/reviews/unlabeled_occurrence_review.csv", "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/unlabeled_occurrence_review.csv", "sha256_before": "334c4fb4ffb43e99f707697120c5aae0bc50b4aa30d5a607bd70d53b2ab0f645"}
+]

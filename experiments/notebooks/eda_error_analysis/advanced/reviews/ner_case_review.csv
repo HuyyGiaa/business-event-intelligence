@@ -1,0 +1,36 @@
+case_id,judgment,root_cause,improvement_direction
+A0-mis-6c8ce878-clean_content-2780-2802-COMPANY,model_error,"Model kept the parenthesised ticker inside the span; guideline asks for full name and acronym as separate mentions without parentheses",Prompt rule + few-shot for “Name (TICKER)” splitting; deterministic post-split of trailing parenthesised acronyms
+A0-mis-888e9cd6-clean_content-1168-1174-COMPANY,model_error,Well-known company (Amazon) typed as LOCATION in a lawsuit context,Type-consistency check across occurrences of the same form; few-shot with company-as-party contexts
+A0-mis-96e842f1-clean_content-1811-1814-COMPANY,model_error,"Project name “FAM - Quảng Trị” predicted as one LOCATION span; reference splits company and province",Few-shot on project names containing company + place; forbid labelling project names
+A0-mis-d619d4d4-clean_content-1536-1543-COMPANY,model_error,"Form omission: the form was never listed, so all its occurrences are lost (pipeline labels only listed forms)",Recall-oriented prompting or a second pass asking for missed names; dictionary/gazetteer from Train for seen forms
+A0-mis-119b0dec-clean_content-3553-3556-COMPANY,uncertain,"“NST” is embedded in a product name (NST X1 AI Server); guideline allows the embedded company name only when it identifies the enterprise — here plausible but borderline",Keep as reference; clarify product-embedded names with more examples
+A0-mis-96e842f1-clean_content-1817-1826-LOCATION,model_error,Same project-name span as the COMPANY case above (one error counted on two reference mentions),See project-name rule
+A0-mis-26a85c27-clean_content-3888-3896-LOCATION,model_error,Country in “các tập đoàn ... của Trung Quốc; Hàn Quốc và Nhật Bản” typed COMPANY,Type-consistency check; country gazetteer as a hard constraint
+A0-mis-0cc3a76c-clean_content-9851-9858-LOCATION,uncertain,"Reference labels the place inside “Ngân hàng Trung ương châu Âu” (an excluded public institution); model labelled the whole institution COMPANY (wrong per COMPANY rule). Labelling the embedded place is a convention not written in v0.3",Model side: exclude central banks; annotation side: document the embedded-place convention
+A0-mis-c56616c8-title-19-27-LOCATION,model_error,Title mention missed (title recall is far lower than content recall),Make the title an explicit input section and ask for title entities separately
+A0-mis-e8ee6c11-clean_content-2321-2329-LOCATION,model_error,"“Việt Nam” is the most-missed form; the model appears to treat the home country as too generic to list",Explicit instruction + few-shot that the home country is labelled every time
+A0-mis-c56616c8-title-54-68-MONEY,model_error,Title MONEY missed,As for title mentions
+A0-mis-f7d205fa-clean_content-1611-1621-MONEY,model_error,"Comparison amount (“so với mức 44 tỷ đồng”) not listed; MONEY recall is low on secondary amounts",Ask to list every amount; regex candidate generator for numbers + currency then classify
+A0-mis-b8fffcb9-clean_content-2024-2036-PERSON,model_error,Title/role (“Phó thủ tướng Thường trực”) kept in the PERSON span,Boundary rule in prompt; deterministic strip of known titles/honorifics
+A0-mis-8fbe10a2-clean_content-1048-1055-PERSON,pipeline_error,"Surname-only repeat mention (“Buffett”) of a person listed by full name: the model lists one form and the system only labels occurrences of listed forms, so short repeats are never labelled",Alias expansion: after extraction add last-name / given-name variants of predicted PERSON forms and label their occurrences
+A0-mis-a135c4c4-clean_content-596-599-PERSON,pipeline_error,"Given-name repeat (“ông Hải”) of “Đỗ Quý Hải”; same mechanism as above",Alias expansion for Vietnamese given names (last syllable) with a context check
+A0-spu-b1b51f27-clean_content-2729-2739-COMPANY,model_error,Product name (insurance product “SPA GoSafe”) included in the COMPANY span,Few-shot on company names embedded in product phrases
+A0-spu-26a85c27-clean_content-3888-3896-COMPANY,model_error,Country typed COMPANY (pair of the LOCATION miss above),Country gazetteer constraint
+A0-spu-da1c89ab-clean_content-905-929-COMPANY,model_error,Association (“Hội Tư vấn Thuế Việt Nam”) labelled COMPANY; v0.3 excludes associations that are not enterprises,Negative examples for associations/federations
+A0-spu-59233453-clean_content-3513-3527-COMPANY,model_error,Ministry labelled COMPANY; government bodies are excluded,Negative examples for ministries/regulators; post-filter with a public-body lexicon from Train
+A0-spu-7e640d86-clean_content-500-504-COMPANY,model_error,Business federation acronym (HUBA) labelled COMPANY; associations excluded,As for associations
+A0-spu-d50f56e6-clean_content-1101-1121-LOCATION,model_error,People's committee name (“UBND phường Kim Liên”) labelled LOCATION instead of the place only,Boundary rule: strip administrative-body prefixes
+A0-spu-888e9cd6-clean_content-1168-1174-LOCATION,model_error,Pair of the Amazon COMPANY miss,Type-consistency check
+A0-spu-0ca0c10b-clean_content-5058-5066-LOCATION,model_error,"Country inside a company name (“Piaggio Việt Nam”) labelled as a separate LOCATION; nested labelling is forbidden",Prefer maximal company span; drop LOCATION spans nested in a predicted COMPANY context
+A0-spu-40370496-clean_content-1295-1303-LOCATION,model_error,Stock index (VN-Index) labelled LOCATION,Negative examples for market indices
+A0-spu-44cb5e48-clean_content-1703-1723-LOCATION,model_error,Party committee of a ministry labelled LOCATION,Negative examples for public bodies
+A0-spu-914f63ac-clean_content-995-1000-MONEY,model_error,Percentage labelled MONEY,Rule: percentages and basis points are not MONEY; regex post-filter for “%”
+A0-spu-80570190-clean_content-715-721-MONEY,model_error,Growth rate (percentage) labelled MONEY,Same post-filter
+A0-spu-deaa40e6-clean_content-4788-4803-PERSON,model_error,Honorific “Ông” kept; under strict match this is FP + FN although the person is correct,Strip honorifics deterministically; report overlap F1 alongside strict
+A0-spu-917c50d1-clean_content-8402-8419-PERSON,model_error,Quoted social term (“Trung Quốc đại mụ”) labelled PERSON,Few-shot negatives for group nouns
+A0-spu-9ba608dd-clean_content-0-7-PERSON,model_error,News agency (Reuters) labelled PERSON,Negative examples for media attribution
+A0-spu-59233453-clean_content-4587-4602-PERSON,model_error,Generic noun (“Người tiêu dùng”) labelled PERSON,Require proper names for PERSON
+A0-ung-a9b5aa81-clean_content--1--1-COMPANY,model_error,Ticker (VNM) not present in the article: hallucinated or inferred from external knowledge,Drop ungrounded strings (already done by the system); penalise in prompt (“copy text exactly”)
+A0-ung-7257064d-clean_content--1--1-LOCATION,model_error,"“Hòa Bình” only appears as the common noun “Hòa bình” (peace) in a slogan; the model capitalised it into a place name",Exact-copy instruction; case-sensitive grounding is correct here
+A0-ung-40370496-clean_content--1--1-MONEY,model_error,Amount not present in the article (hallucinated or normalised),Exact-copy instruction
+A0-ung-deaa40e6-clean_content--1--1-PERSON,pipeline_error,"Text has lowercase “ông Đoàn Thanh Hải”; the model capitalised the honorific so exact alignment failed and the correct person was dropped",Case-insensitive alignment fallback plus honorific stripping before alignment

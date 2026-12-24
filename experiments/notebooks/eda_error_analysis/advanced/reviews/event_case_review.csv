@@ -1,0 +1,43 @@
+case_id,judgment,root_cause,improvement_direction
+B0-miss-96e842f1-g3,pipeline_error,"The model did extract this divestment (as corporate_change) but rewrote the evidence (dropped “(KOS)”), so the evidence could not be grounded and the event could not be matched",Constrain evidence to verbatim copies (constrained decoding or span-index output); fuzzy grounding fallback for minor edits
+B0-miss-c86bce0f-g2,model_error,Secondary financing event in a multi-event article not extracted,Ask for an exhaustive list of events; chunk-level extraction with article-level merge
+B0-miss-8fbe10a2-g1,model_error,Leadership change mentioned inside a biography-style article missed,Few-shot for corporate_change in narrative text
+B0-miss-639cd3be-g1,model_error,Charter-capital increase (corporate_change) mentioned as supporting detail was missed,Type definitions with capital actions as examples
+B0-miss-f7d205fa-g3,model_error,"Earnings roundup with many companies: only some earnings events extracted",Per-company enumeration for roundup articles
+B0-miss-5bbc784f-g2,uncertain,"Reference has two events (capital injection, earnings); the model produced one event typed earnings on the capital-injection evidence, i.e. merged them",Guideline example for “X in the context of Y” sentences
+B0-miss-96e842f1-g5,model_error,Regulatory termination of a project missed,legal_regulatory few-shot on project licence decisions
+B0-miss-92d7bf80-g1,model_error,"Two investor approvals were merged into one predicted event; the second reference event is left unmatched (association error)",Instruction: one event per company-action; post-split multi-sentence evidence
+B0-miss-a9b5aa81-g0,model_error,"Market move (index close) not extracted; recall of `other` market moves is low",Few-shot for `other` subtypes listed in the guideline
+B0-miss-0ebfe74f-g1,model_error,Dividend approval (reference `other`) missed,Clarify dividend handling with an example
+B0-miss-7627893b-g2,model_error,"Article with many project events; only part extracted (recall falls with event density)",Exhaustive extraction / per-chunk extraction
+B0-miss-7627893b-g1,model_error,Same article as above,Same
+B0-spur-af446026-p0,evaluator_limitation,"Same real event as reference g0 (PIDG exit from Dat Bike) but evidence taken from the headline and a different sentence: evidence overlap is 0 so it counts as FP + FN",Train-only audit of a participant/type-aware fallback match; do not change eval-v3 on Dev
+B0-spur-34284770-p0,uncertain,"Advisory mandate request (ministry asks Citigroup to advise on bonds); could be a valid business_deal missing from the reference or a non-final step",Reference re-check by a human annotator
+B0-spur-d6549e25-p1,uncertain,"Real completed sale (Nguyễn Kim to Pico) but background to the article; A1 centrality rule may exclude it",Human check of centrality; few-shot for background events
+B0-spur-29a2116d-p1,model_error,Market-context sentence (competitors present) predicted as corporate_change,Require an explicit action/change by a named company
+B0-spur-344d7a33-p6,model_error,"One decree split into many legal_regulatory events (the article has 8 predictions)",Instruction: one event per regulation; dedupe by shared legal instrument
+B0-spur-57f828d4-p0,model_error,Background citation of resolutions predicted as a news event,A1–A5 rules with negative examples of cited background policy
+B0-spur-914f63ac-p1,model_error,Expectation about Fed policy predicted as event,Exclude expectations/opinions
+B0-spur-80570190-p0,evaluator_limitation,"Same plan as reference g0 (TP Huế 2027 targets) with a different sentence as evidence; overlap 0",As for af446026
+B0-spur-59233453-p3,model_error,Macro outlook predicted as product_operations,Macro statistics/outlook belong to `other` only when central (A1)
+B0-spur-0ca0c10b-p0,model_error,Historical background (2011 R&D decision) predicted as event,Temporal filter: exclude past background unless central
+B0-wrong-150c19bd-g0p0,uncertain,"Programme launched by a destination-marketing body with four travel firms; `other` vs business_deal is ambiguous",Guideline example for programmes with partner firms
+B0-wrong-2adb24c9-g0p1,uncertain,"State ministry announcing closure of a state fund: legal_regulatory (reference) vs other is ambiguous",Guideline example
+B0-wrong-40370496-g1p0,model_error,Share-buyback plan typed `other` instead of corporate_change,Capital-action examples in type definitions
+B0-wrong-59233453-g0p1,model_error,PMI statistic typed product_operations (reference `other` macro release),Macro releases → `other`
+B0-wrong-59233453-g1p2,model_error,IIP statistic typed product_operations,Same
+B0-wrong-5bbc784f-g0p0,model_error,State capital injection from dividends typed earnings,Clarify capital injection = corporate_change
+B0-wrong-914f63ac-g3p4,model_error,Halted data-centre construction typed `other`,product_operations includes stopping projects
+B0-wrong-92d7bf80-g0p0,model_error,Investor approval typed product_operations and merged with a second approval,legal_regulatory for licences/approvals; one event per company
+B0-wrong-9ba608dd-g0p0,model_error,"State-to-state trade agreement typed business_deal with countries as participants",business_deal needs enterprise parties
+B0-wrong-a135c4c4-g2p0,model_error,"Divestment typed corporate_change and merged with insider share trades; people listed as participants",One event per action; participants limited to companies
+B0-wrong-a6c60cb5-g0p0,uncertain,Aggregate borrowing by big tech firms; business_deal (reference) vs other depends on whether a sector aggregate is an event,Guideline example for sector aggregates
+B0-wrong-d5b9a752-g1p0,uncertain,Financing programme launched with two banks: product_operations (reference) vs business_deal both plausible,Guideline tie-break rule
+B0-wrong-dfd29644-g0p0,uncertain,Ministry proposal to split a subsidiary: legal_regulatory (reference) vs corporate_change is ambiguous,Guideline tie-break rule for proposed restructurings
+B0-wrong-e6195c64-g0p0,model_error,Stock record high typed product_operations (reference `other` market move),Market moves → `other`
+B0-parti-cc588701-g1p0,model_error,Product (ChatGPT) listed as participant,Participants must be COMPANY mentions; filter by predicted COMPANY spans
+B0-parti-e715da3c-g0p0,model_error,"Ministry listed as participant; the two companies whose licences were revoked are missing",Participants restricted to enterprises affected/acting
+B0-parti-888e9cd6-g2p1,model_error,Opposing party (Amazon) omitted from a lawsuit event,Prompt: list all parties
+B0-parti-5cdf01a7-g0p0,model_error,"Two of four acquirer-side entities missing (vehicle and co-investor)",Prompt: include vehicles and co-investors
+B0-parti-8f68f1b6-g0p0,model_error,"Generic nouns and unrelated firms listed; evidence spans two sentences with different subjects",Participants from evidence sentences only and only COMPANY mentions
+B0-parti-2c426076-g0p0,model_error,Regulator (NHNN) listed as participant; reference has none,Exclude regulators from participants

@@ -1,0 +1,21 @@
+case_id,judgment,note
+B0-same-09146c7f-g0p0,same_event_different_evidence,Both describe Vestas's 16-turbine contract for two central-Vietnam projects; type also differs (business_deal vs product_operations)
+B0-same-0ca0c10b-g1p0,different_event,Award recognition vs 2011 R&D decision
+B0-same-2c9eb3f4-g0p0,uncertain,Same industrial-park project; reference is the site hand-over plan and prediction the construction progress
+B0-same-696230b4-g0p0,same_event_different_evidence,Both are PNJ's product-exchange programme
+B0-same-80570190-g0p0,same_event_different_evidence,Both are TP Huế's 2027 targets from the same plan
+B0-same-914f63ac-g0p0,same_event_merged,Prediction merges the gold-price fall (g0) and the US stock fall (g1) into one event
+B0-same-914f63ac-g1p0,same_event_merged,Second half of the merged prediction above
+B0-same-92534619-g0p0,different_event,Headquarters inauguration vs a generic strategy statement (not an event)
+B0-same-96e842f1-g3p1,same_event_ungrounded_evidence,Same divestment; predicted evidence rewritten so it was not grounded
+B0-same-a2285489-g0p0,different_event,Seminar vs a headline-like statement (not an event)
+B0-same-af446026-g0p0,same_event_different_evidence,PIDG exit from Dat Bike described with headline evidence
+B0-same-af446026-g1p0,different_event,TVS investment round vs PIDG exit
+B0-same-af446026-g2p0,different_event,Toshiba MoU vs PIDG exit
+B0-same-b8fffcb9-g0p0,different_event,Award ceremony vs an official's opinion
+B0-same-c56616c8-g0p0,different_event,Quarterly revenue vs Nguyễn Kim sale
+B0-same-c86bce0f-g0p0,different_event,Contractor commitment signing vs countdown of remaining work
+B0-same-c86bce0f-g1p0,uncertain,Investment disbursement progress vs countdown to completion of the same projects
+B0-same-e5ec4011-g0p0,same_event_ungrounded_evidence,"Same award; the article text repeats “được được” and the model corrected it, so its evidence was only partly grounded"
+B0-same-e5ec4011-g1p0,different_event,Scholarship programme vs award
+B0-same-fcbb69c9-g0p0,same_event_ungrounded_evidence,"Same EVN–CSG negotiation; the model replaced the full name “Tập đoàn Điện lực Việt Nam (EVN)” with “EVN”, so evidence did not ground"

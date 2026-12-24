@@ -1,0 +1,73 @@
+# Phase 3.18 zero-shot baseline configuration, CPU variant (this machine: no CUDA device visible).
+# Used for the 5-article Train smoke test only. Dev inference is planned on the RTX 4060 machine with
+# baseline_v1_rtx4060.toml (same model, prompts, sampling, chunking and evaluation).
+# Paths are relative to the repository root, prompt paths to this experiment directory.
+run_name = "phase3.18-initial-baseline-v1"
+
+[data]
+articles = "data/phase3/dataset/articles.jsonl"
+annotations = "data/phase3/annotations/v0.4-cumulative-1150/annotations.jsonl"
+splits_dir = "data/phase3/splits/v1"
+split_manifest = "data/phase3/splits/v1/split_manifest.json"
+output_dir = "data/phase3/initial_baseline"
+smoke_output_dir = "data/phase3/initial_baseline/smoke_train5"
+smoke_articles = 5  # first N Train article ids in sorted order
+
+[model]
+name = "Qwen3-4B"
+repo = "Qwen/Qwen3-4B-GGUF"
+revision = "bc640142c66e1fdd12af0bd68f40445458f3869b"
+filename = "Qwen3-4B-Q4_K_M.gguf"
+sha256 = "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+quantization = "GGUF Q4_K_M (4-bit k-quant, official Qwen release)"
+path = "data/models/Qwen3-4B-GGUF/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf"
+license = "apache-2.0"
+
+[runtime]
+backend = "llama_cpp"
+n_ctx = 8192
+n_batch = 512
+n_threads = 16
+n_gpu_layers = 0          # no CUDA device is visible on this machine (see hardware_report.json)
+seed = 318
+thinking = false          # Qwen3 non-thinking mode: empty <think></think> block in the assistant turn
+constrained_json = true   # JSON-schema grammar restricts decoding to the output schema
+
+[generation]
+# Qwen3 model card, recommended non-thinking sampling (temperature 0.7, top_p 0.8, top_k 20, min_p 0) and
+# presence_penalty 1.5 for quantized models. Greedy decoding (attempt 1) was abandoned after the Train smoke
+# test: it looped on one entity until the output budget (Qwen advises against greedy decoding).
+# Sampling is made reproducible with runtime.seed (best-effort determinism).
+temperature = 0.7
+top_k = 20
+top_p = 0.8
+min_p = 0.0
+repeat_penalty = 1.0
+presence_penalty = 1.5
+max_tokens = { a0 = 3072, b0 = 1536 }
+
+[chunking]
+max_text_tokens = 3000    # tokens of clean_content per chunk (real model tokenizer)
+overlap_tokens = 200
+safety_margin_tokens = 64
+
+[prompts]
+a0 = "prompts/a0_ner_v1.md"
+a0_version = "a0-ner-zero-shot-v1"
+b0 = "prompts/b0_events_v1.md"
+b0_version = "b0-events-zero-shot-v1"
+
+[evaluation]
+version = "phase3.18-eval-v3"
+# Fixed on Train before any Dev run (scripts/calibrate_matching.py ->
+# data/phase3/initial_baseline/evaluation_calibration_train.json; see EVALUATION_PROTOCOL_vi.md).
+# B0 pair admissible when evidence overlap coefficient >= threshold; pair score =
+# (1 - participant_weight) * evidence + participant_weight * participant Jaccard.
+evidence_overlap_threshold = 0.5
+participant_weight = 0.1
+length_bin_edges = [3021, 4736]            # Train tertiles of clean_content characters
+entity_density_bin_edges = [4.803, 9.605]  # Train tertiles of reference entities per 1,000 characters
+event_count_bin_edges = [1, 2, 3]          # 0 / 1 / 2 / >=3 reference events
+bootstrap_resamples = 2000
+bootstrap_seed = 318
+bootstrap_unit = "leakage_group"

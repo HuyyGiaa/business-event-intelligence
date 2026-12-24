@@ -1,0 +1,60 @@
+[project]
+name = "se363-initial-baseline"
+version = "0.1.0"
+description = "Phase 3.18 zero-shot A0 (NER) and B0 (event extraction) baseline with Qwen3-4B (vLLM BF16 or llama.cpp)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"  # one interpreter for both engines (vLLM wheels)
+# Core: prompting, chunking, checkpointing, evaluation. No inference engine here; each backend is an extra
+# so a machine installs only the engine it runs:
+#   uv sync --locked --extra vllm        (GPU, Vast.ai: Qwen/Qwen3-4B BF16)
+#   uv sync --locked --extra llamacpp    (local fallback: Qwen3-4B GGUF Q4_K_M)
+#   uv sync --locked --extra tokenizer   (local preflight with the HF tokenizer and chat template, no torch)
+dependencies = [
+    "se363-nlp-core",
+    "scipy>=1.14",
+]
+
+[project.optional-dependencies]
+llamacpp = ["llama-cpp-python==0.3.16"]
+vllm = ["vllm==0.35.0"]
+tokenizer = ["transformers>=5.16.1,<5.26.0", "jinja2>=3.1"]
+
+[project.scripts]
+se363-baseline = "se363_baseline.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.uv]
+# The two engines are resolved independently and never installed together.
+conflicts = [[{ extra = "llamacpp" }, { extra = "vllm" }]]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+se363-nlp-core = { path = "../nlp_core", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/se363_baseline"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a real model and accelerator (excluded by default)",
+    "tokenizer: needs the local Qwen3-4B tokenizer files (skipped when absent)",
+]
+addopts = "-m 'not gpu'"
+
+[tool.ruff.lint.per-file-ignores]
+# The prompt text lives in this script verbatim; wrapping it would change the hashed prompt files.
+"scripts/build_prompts.py" = ["E501"]

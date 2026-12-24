@@ -1,0 +1,92 @@
+# Phase 3.18 initial baseline, primary runtime: Qwen/Qwen3-4B BF16 with vLLM offline batched inference
+# on a rented 24 GB GPU (RTX 3090 / RTX 4090, Vast.ai). Prompts, sampling parameters, chunking and
+# evaluation are the same as the llama.cpp configurations; only the engine, weights precision and the
+# [vllm] table differ. Paths are relative to the repository root, prompt paths to this experiment directory.
+run_name = "phase3.18-initial-baseline-v1-vllm-bf16"
+
+[data]
+# Subset written by `export-bundle`: the 5 Train smoke articles + the 115 Dev articles (no Test texts).
+articles = "data/phase3/initial_baseline/gpu_inputs/articles_train5_dev115.jsonl"
+source_articles = "data/phase3/dataset/articles.jsonl"   # Silver snapshot (local only; not sent to the GPU)
+annotations = "data/phase3/annotations/v0.4-cumulative-1150/annotations.jsonl"   # local only
+splits_dir = "data/phase3/splits/v1"
+split_manifest = "data/phase3/splits/v1/split_manifest.json"
+output_dir = "data/phase3/initial_baseline/dev_vllm_bf16"
+smoke_output_dir = "data/phase3/initial_baseline/smoke_train5_vllm_bf16"
+smoke_articles = 5  # first N Train article ids in sorted order (same 5 as the CPU smoke test)
+
+[model]
+name = "Qwen3-4B"
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+quantization = "none: BF16 weights as released (no quantization)"
+path = "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+
+[model.files]
+# Pinned from the Hugging Face API at the revision: LFS files by SHA-256, small files by git blob SHA-1.
+"config.json" = "gitsha1:e49eccdc32f36da9c09cfa0e737084f9e0105e5e"
+"generation_config.json" = "gitsha1:20a8a9156fc8c3f25295ca067f61fdf120d517c5"
+"merges.txt" = "gitsha1:31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+"model-00001-of-00003.safetensors" = "sha256:328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+"model-00002-of-00003.safetensors" = "sha256:6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+"model-00003-of-00003.safetensors" = "sha256:e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+"model.safetensors.index.json" = "gitsha1:95c0a0059df040d75dc6c396b174382cf61d2f91"
+"tokenizer.json" = "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+"tokenizer_config.json" = "gitsha1:417d038a63fa3de29cfde265caedae14d1a58d92"
+"vocab.json" = "gitsha1:4783fe10ac3adce15ac8f358ef5462739852c569"
+
+[runtime]
+backend = "vllm"
+n_ctx = 8192              # vLLM max_model_len; same window as the llama.cpp runs so chunk plans match
+seed = 318
+thinking = false          # Qwen3 non-thinking mode: empty <think></think> block in the assistant turn
+constrained_json = true   # vLLM structured outputs (JSON schema) restrict decoding to the output schema
+
+[vllm]
+dtype = "bfloat16"
+gpu_memory_utilization = 0.90
+max_num_seqs = 64
+max_num_batched_tokens = 16384
+enable_prefix_caching = true   # the long system prompt is shared by every request of a task
+enforce_eager = false          # CUDA graphs enabled
+batch_size = 64                # requests per LLM.generate call; each finished batch is checkpointed
+# PyTorch top-k/top-p sampler instead of FlashInfer's: FlashInfer JIT-compiles its sampling kernel
+# and needs the CUDA toolkit headers (curand.h), absent from runtime images (GPU smoke, 2026-12-24).
+flashinfer_sampler = false
+
+[generation]
+# Qwen3 model card, recommended non-thinking sampling, and presence_penalty 1.5 (same as llama.cpp runs).
+temperature = 0.7
+top_k = 20
+top_p = 0.8
+min_p = 0.0
+repeat_penalty = 1.0      # vLLM repetition_penalty
+presence_penalty = 1.5
+max_tokens = { a0 = 3072, b0 = 1536 }
+
+[chunking]
+max_text_tokens = 3000    # tokens of clean_content per chunk (real model tokenizer)
+overlap_tokens = 200
+safety_margin_tokens = 64
+
+[prompts]
+a0 = "prompts/a0_ner_v1.md"
+a0_version = "a0-ner-zero-shot-v1"
+b0 = "prompts/b0_events_v1.md"
+b0_version = "b0-events-zero-shot-v1"
+
+[evaluation]
+version = "phase3.18-eval-v3"
+# Fixed on Train before any Dev run (scripts/calibrate_matching.py ->
+# data/phase3/initial_baseline/evaluation_calibration_train.json; see EVALUATION_PROTOCOL_vi.md).
+# B0 pair admissible when evidence overlap coefficient >= threshold; pair score =
+# (1 - participant_weight) * evidence + participant_weight * participant Jaccard.
+evidence_overlap_threshold = 0.5
+participant_weight = 0.1
+length_bin_edges = [3021, 4736]            # Train tertiles of clean_content characters
+entity_density_bin_edges = [4.803, 9.605]  # Train tertiles of reference entities per 1,000 characters
+event_count_bin_edges = [1, 2, 3]          # 0 / 1 / 2 / >=3 reference events
+bootstrap_resamples = 2000
+bootstrap_seed = 318
+bootstrap_unit = "leakage_group"

@@ -1,0 +1,10 @@
+experiment,strict_macro_f1
+Qwen3-4B zero-shot,0.4156
+BiLSTM-CRF,0.8878
+PhoBERT-softmax,0.9625
+PhoBERT-CRF,0.967
+XLM-R-softmax,0.959
+GLiNER zero-shot,0.613
+GLiNER fine-tuned,0.9668
+Qwen3-4B few-shot,0.4611
+Qwen3-4B QLoRA,0.8235

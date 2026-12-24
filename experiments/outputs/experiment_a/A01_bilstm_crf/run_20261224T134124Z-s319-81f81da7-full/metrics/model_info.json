@@ -1,0 +1,13 @@
+{
+  "device": "cuda",
+  "total_parameters": 2202900,
+  "trainable_parameters": 2202900,
+  "vocabulary": {
+    "dev_oov_rate": 0.011016,
+    "min_freq": 2,
+    "train_token_coverage": 0.996597,
+    "train_tokens": 947321,
+    "train_types": 9523,
+    "vocab_size": 6301
+  }
+}

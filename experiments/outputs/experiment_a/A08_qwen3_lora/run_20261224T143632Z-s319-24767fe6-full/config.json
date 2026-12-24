@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "24767fe6a24d4be3d360354256073359f1bc194c23531e11e5f410fa341a127f",
+    "source": "experiments/experiment_a/configs/a08_qwen3_lora.toml"
+  },
+  "experiment": {
+    "approach": "supervised generative NER (optional experiment)",
+    "architecture": "Qwen3-4B, 4-bit NF4 frozen base + LoRA adapters on all attention/MLP projections, A0 task format",
+    "display_name": "Qwen3-4B QLoRA",
+    "id": "A08",
+    "name": "qwen3_lora",
+    "research_question": "Does supervised specialisation of the LLM beat pretrained encoders and span models on the same data?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "inference": {
+    "backend": "vllm",
+    "engine": "vllm (merged BF16 weights, A00 pipeline and sampling)"
+  },
+  "lora": {
+    "alpha": 32,
+    "dropout": 0.05,
+    "r": 16,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "quantization": "nf4",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "sft": {
+    "baseline_overrides": {}
+  },
+  "training": {
+    "batch_size": 1,
+    "bf16": true,
+    "epochs": 2,
+    "grad_accum": 16,
+    "gradient_checkpointing": true,
+    "log_every_steps": 10,
+    "lr": 0.0002,
+    "max_grad_norm": 1.0,
+    "patience": 1,
+    "seed": 319,
+    "selection": "val_loss",
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.0
+  }
+}

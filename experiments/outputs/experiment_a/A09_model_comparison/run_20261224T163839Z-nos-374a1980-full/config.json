@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "374a198050b0d0dbea9aecef97e04f54081ea9470c3b51f9c7447242ec5be7e8",
+    "source": "experiments/experiment_a/configs/a09_model_comparison.toml"
+  },
+  "experiment": {
+    "approach": "comparison of completed runs (no training, no inference)",
+    "architecture": "n/a",
+    "display_name": "Experiment A comparison",
+    "id": "A09",
+    "name": "model_comparison",
+    "research_question": "Which approach gives the best strict entity-level micro F1 on Dev, at what training and inference cost?"
+  },
+  "hardware": {
+    "device": "cpu",
+    "requires_gpu": false
+  }
+}

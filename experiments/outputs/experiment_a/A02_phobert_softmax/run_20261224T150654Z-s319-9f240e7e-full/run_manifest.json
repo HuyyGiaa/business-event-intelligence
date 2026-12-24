@@ -1,0 +1,199 @@
+{
+  "artifacts": {
+    "figures": {
+      "latency": {
+        "csv": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/inference_latency_distribution.csv",
+        "png": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/inference_latency_distribution.png",
+        "svg": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/inference_latency_distribution.svg"
+      },
+      "per_label_prf": {
+        "csv": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/per_label_prf.csv",
+        "png": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/per_label_prf.png",
+        "svg": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/per_label_prf.svg"
+      },
+      "prediction_distribution": {
+        "csv": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/entity_prediction_distribution.csv",
+        "png": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/entity_prediction_distribution.png",
+        "svg": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/entity_prediction_distribution.svg"
+      },
+      "strict_vs_overlap": {
+        "csv": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/strict_vs_overlap_f1.csv",
+        "png": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/strict_vs_overlap_f1.png",
+        "svg": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/strict_vs_overlap_f1.svg"
+      },
+      "training": {
+        "loss": {
+          "csv": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/loss_curves.csv",
+          "png": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/loss_curves.png",
+          "svg": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/loss_curves.svg"
+        },
+        "lr": {
+          "csv": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/learning_rate_curve.csv",
+          "png": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/learning_rate_curve.png",
+          "svg": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/learning_rate_curve.svg"
+        },
+        "val_f1": {
+          "csv": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/validation_f1_curve.csv",
+          "png": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/validation_f1_curve.png",
+          "svg": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261224T150654Z-s319-9f240e7e-full/figures/validation_f1_curve.svg"
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "checkpoints/best.pt": {
+      "bytes": 537728202,
+      "sha256": "cb9990d8003d2239d05ab39df3a36a5cff7525e045124a675db63b56136a0231"
+    },
+    "checkpoints/last.pt": {
+      "bytes": 1613202263,
+      "sha256": "b8cd8b6d21d07169814f3dd64b4b5c4c5a883a58188052ef2ddf4590fd66e0e6"
+    }
+  },
+  "comparable": true,
+  "config": {
+    "_meta": {
+      "profile": "full",
+      "resolved_sha256": "9f240e7ea13f278302867fe5b59a1fdf3c1b56b3d8267a95fad60102379159ee",
+      "source": "experiments/experiment_a/configs/a02_phobert_softmax.toml"
+    },
+    "adapter": {
+      "max_length": 256,
+      "overlap_words": 32,
+      "segmenter": "vncorenlp"
+    },
+    "experiment": {
+      "approach": "supervised token classification",
+      "architecture": "PhoBERT-base -> dropout -> linear -> softmax over BIO tags of the first subword of each word",
+      "display_name": "PhoBERT-softmax",
+      "id": "A02",
+      "name": "phobert_softmax",
+      "research_question": "How much does a Vietnamese pretrained encoder gain over training from scratch? (CRF ablation baseline)"
+    },
+    "hardware": {
+      "device": "cuda",
+      "gpu_hourly_usd": 0.461,
+      "gpu_memory_budget_gib": 22.0
+    },
+    "inference": {
+      "eval_batch_size": 64
+    },
+    "model": {
+      "dropout": 0.1,
+      "head": "softmax",
+      "license": "mit (model card); repository gated on Hugging Face: accept the terms and log in",
+      "pretrained": true,
+      "repo": "vinai/phobert-base",
+      "revision": "ce23bbd954438fd5299906435183a8f9c93d009a"
+    },
+    "training": {
+      "batch_size": 16,
+      "bf16": true,
+      "epochs": 20,
+      "grad_accum": 1,
+      "gradient_checkpointing": false,
+      "head_lr": 0.001,
+      "lr": 3e-05,
+      "max_grad_norm": 1.0,
+      "patience": 4,
+      "seed": 319,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    }
+  },
+  "dataset": {
+    "dev_articles": 115,
+    "dev_ids_sha256": "320ef31181daa45bc0b08b1462e6eb8a70eda9a5d0c4369236e1c2717e409f1a",
+    "dev_used": 115,
+    "evaluation_version": "phase3.18-eval-v3",
+    "file_sha256": {
+      "annotations.jsonl": "99d356bedaa108ecf87d0a116a50390bef9f84dfba4c4de112945fdd8353e35d",
+      "article_group_mapping.jsonl": "9cca947a12398e57811c7fb726bd56b65715d9a435c730d1e199932f8e38ce15",
+      "articles.jsonl": "a7421918b145bf155c61c3c069885ddfe1cf4633b8f7896c413e0c8ef32af70f",
+      "dev.jsonl": "748153dfbf4570388b0beb105e4abc1cba301309816f76b33cae7449b79916fe",
+      "segmentation/vncorenlp_train_dev.jsonl": "e95e3a6607ca3d15d78678396f6d96e17e43b5c33556af3fd06a083cffe27f16",
+      "source/annotations.jsonl": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8",
+      "source/article_group_mapping.jsonl": "fbf683bedad9d45211872ee9bac192e3098efabd4bfe93726dfc29c5a44cccc2",
+      "source/articles.jsonl": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b",
+      "source/dev.jsonl": "7b38b4465a8b90f03e9796f3c161538f2d28c71e3622ca18cf5025d3e7375fe9",
+      "source/split_manifest.json": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764",
+      "source/test.jsonl": "67b463b802333d6cefecfdd21b3d79361a7f3da55abb450c4dbffea8e4d270d3",
+      "source/train.jsonl": "d0c5354fdb9f690fd53fd9925e93209776a60fbc5b9681b41b4bd7d5daf2ec8d",
+      "train.jsonl": "82db91cb2e19755d353b8fde2f70948ffb7087fa3f512da2e092704aed91b83d"
+    },
+    "location": "data/phase3/experiment_a/gpu_bundle/train_dev_v1",
+    "notes": [],
+    "source": "bundle",
+    "split_version": "v1",
+    "test_articles_loaded": 0,
+    "train_articles": 920,
+    "train_ids_sha256": "fad287a35db136120ba6b974821b8bccd7511ec602192dab42b04a17913249ea",
+    "train_used": 920
+  },
+  "ended_at": "2026-12-24T15:09:18Z",
+  "environment": {
+    "env": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "HF_HOME": "/workspace/hf_home",
+      "SE363_DATA_BUNDLE": "data/phase3/experiment_a/gpu_bundle/train_dev_v1",
+      "SE363_PROFILE": "full"
+    },
+    "packages": {
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "gliner": "0.2.30",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pytorch-crf": "0.7.2",
+      "se363-experiment-a": "0.1.0",
+      "se363-initial-baseline": "0.1.0",
+      "se363-nlp-core": "0.1.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.22.2",
+      "vllm": null
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "experiment_id": "A02",
+  "experiment_name": "phobert_softmax",
+  "git": {
+    "dirty_paths": null,
+    "note": "no git metadata here (copied tree); see source_tree_sha256",
+    "revision": null
+  },
+  "hardware": {
+    "cpu_model": "AMD EPYC 7543 32-Core Processor",
+    "cuda_device_visible": true,
+    "llama_cpp_gpu_offload_supported": false,
+    "llama_cpp_system_info": "",
+    "logical_cpus": 128,
+    "nvidia_driver_loaded": true,
+    "nvidia_smi": "NVIDIA GeForce RTX 4090, 24564 MiB, 595.99.02",
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "pci_display_devices": [],
+    "python": "3.12.3",
+    "ram_gib": 503.7,
+    "target_accelerator_visible": true,
+    "target_accelerators": "NVIDIA RTX 3090 or RTX 4090, 24 GB (Vast.ai)"
+  },
+  "kind": "full",
+  "model": {
+    "dropout": 0.1,
+    "head": "softmax",
+    "license": "mit (model card); repository gated on Hugging Face: accept the terms and log in",
+    "pretrained": true,
+    "repo": "vinai/phobert-base",
+    "revision": "ce23bbd954438fd5299906435183a8f9c93d009a"
+  },
+  "not_applicable": {},
+  "profile": "full",
+  "run_id": "20261224T150654Z-s319-9f240e7e-full",
+  "seed": 319,
+  "source_tree_sha256": "c3a0f0eb124b450d2c1f24bb7d2b4e04255c98ef3c8afe63d7187068e5615941",
+  "started_at": "2026-12-24T15:06:54Z",
+  "status": "completed"
+}

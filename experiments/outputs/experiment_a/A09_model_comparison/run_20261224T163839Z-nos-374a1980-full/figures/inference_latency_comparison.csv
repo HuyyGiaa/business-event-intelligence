@@ -1,0 +1,10 @@
+experiment,latency_p50_s
+Qwen3-4B zero-shot,12.9722
+BiLSTM-CRF,0.06838
+PhoBERT-softmax,0.01069
+PhoBERT-CRF,0.03052
+XLM-R-softmax,0.01745
+GLiNER zero-shot,0.07336
+GLiNER fine-tuned,0.07133
+Qwen3-4B few-shot,19.0148
+Qwen3-4B QLoRA,13.5615

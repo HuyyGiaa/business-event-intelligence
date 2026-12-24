@@ -1,0 +1,22 @@
+{
+  "best_checkpoint": "checkpoints/best.pt",
+  "best_dev_score": 0.8739,
+  "best_epoch": 24,
+  "early_stopping": {
+    "bad_epochs": 8,
+    "patience": 8,
+    "stopped_early": true
+  },
+  "epochs_run": 32,
+  "global_steps": 3680,
+  "max_steps_cap": null,
+  "peak_gpu_allocated_gib": 1.105,
+  "peak_gpu_reserved_gib": 1.631,
+  "resumed": false,
+  "selection_metric": "strict_micro_f1",
+  "total_parameters": 2202900,
+  "trainable_parameters": 2202900,
+  "training_cost_note": "measured training time x configured hourly price",
+  "training_cost_usd": 0.2085,
+  "training_seconds_measured": 1628.582
+}

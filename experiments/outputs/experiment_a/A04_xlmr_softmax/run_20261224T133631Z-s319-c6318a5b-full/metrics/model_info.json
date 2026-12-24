@@ -1,0 +1,11 @@
+{
+  "backbone_layers": 12,
+  "head": "softmax",
+  "hidden_size": 768,
+  "max_length": 512,
+  "pretrained": true,
+  "repo": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "total_parameters": 277459977,
+  "trainable_parameters": 277459977
+}

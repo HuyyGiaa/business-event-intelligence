@@ -1,0 +1,150 @@
+{
+  "artifacts": {
+    "figures": {
+      "latency": {
+        "csv": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/inference_latency_distribution.csv",
+        "png": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/inference_latency_distribution.png",
+        "svg": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/inference_latency_distribution.svg"
+      },
+      "per_label_prf": {
+        "csv": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/per_label_prf.csv",
+        "png": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/per_label_prf.png",
+        "svg": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/per_label_prf.svg"
+      },
+      "prediction_distribution": {
+        "csv": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/entity_prediction_distribution.csv",
+        "png": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/entity_prediction_distribution.png",
+        "svg": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/entity_prediction_distribution.svg"
+      },
+      "strict_vs_overlap": {
+        "csv": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/strict_vs_overlap_f1.csv",
+        "png": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/strict_vs_overlap_f1.png",
+        "svg": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full/figures/strict_vs_overlap_f1.svg"
+      }
+    }
+  },
+  "checkpoints": {},
+  "comparable": true,
+  "config": {
+    "_meta": {
+      "profile": "full",
+      "resolved_sha256": "1427acfc9faf6c2045a544860f517697952b56a42646bb23eab93441adc90f28",
+      "source": "experiments/experiment_a/configs/a00_qwen3_zero_shot.toml"
+    },
+    "experiment": {
+      "approach": "zero-shot generative NER",
+      "architecture": "Qwen3-4B (decoder-only LLM), BF16, vLLM 0.35.0; JSON list of (text, label, field) -> every occurrence aligned",
+      "display_name": "Qwen3-4B zero-shot (Initial Baseline A0)",
+      "id": "A00",
+      "name": "qwen3_zero_shot",
+      "research_question": "How well does an instruction-tuned 4B LLM extract business entities without any task-specific training?"
+    },
+    "hardware": {
+      "device": "cuda",
+      "gpu_hourly_usd": 0.461
+    },
+    "model": {
+      "license": "apache-2.0",
+      "repo": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "source": {
+      "baseline_config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+      "baseline_dir": "data/phase3/initial_baseline/dev_vllm_bf16",
+      "gpu": "RTX 4090 24 GB (Vast.ai), 0.461 USD/h, Phase 3.18"
+    }
+  },
+  "dataset": {
+    "dev_articles": 115,
+    "dev_ids_sha256": "320ef31181daa45bc0b08b1462e6eb8a70eda9a5d0c4369236e1c2717e409f1a",
+    "dev_used": 115,
+    "evaluation_version": "phase3.18-eval-v3",
+    "file_sha256": {
+      "annotations.jsonl": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8",
+      "article_group_mapping.jsonl": "fbf683bedad9d45211872ee9bac192e3098efabd4bfe93726dfc29c5a44cccc2",
+      "articles.jsonl": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b",
+      "dev.jsonl": "7b38b4465a8b90f03e9796f3c161538f2d28c71e3622ca18cf5025d3e7375fe9",
+      "split_manifest.json": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764",
+      "test.jsonl": "67b463b802333d6cefecfdd21b3d79361a7f3da55abb450c4dbffea8e4d270d3",
+      "train.jsonl": "d0c5354fdb9f690fd53fd9925e93209776a60fbc5b9681b41b4bd7d5daf2ec8d"
+    },
+    "location": ".",
+    "notes": [],
+    "source": "repo",
+    "split_version": "v1",
+    "test_articles_loaded": 0,
+    "train_articles": 920,
+    "train_ids_sha256": "fad287a35db136120ba6b974821b8bccd7511ec602192dab42b04a17913249ea",
+    "train_used": 920
+  },
+  "ended_at": "2026-12-24T11:09:54Z",
+  "environment": {
+    "env": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "HF_HOME": null,
+      "SE363_DATA_BUNDLE": null,
+      "SE363_PROFILE": "full"
+    },
+    "packages": {
+      "accelerate": "1.16.0",
+      "bitsandbytes": null,
+      "gliner": "0.2.30",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pytorch-crf": "0.7.2",
+      "se363-experiment-a": "0.1.0",
+      "se363-initial-baseline": "0.1.0",
+      "se363-nlp-core": "0.1.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.22.2",
+      "vllm": null
+    },
+    "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+    "python": "3.12.15"
+  },
+  "experiment_id": "A00",
+  "experiment_name": "qwen3_zero_shot",
+  "git": {
+    "dirty_paths": 21,
+    "note": null,
+    "revision": "7ad63aa79fa24c578889b2b8a0379cedf5ff2fa7"
+  },
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 185H",
+    "cuda_device_visible": false,
+    "llama_cpp_gpu_offload_supported": false,
+    "llama_cpp_system_info": "",
+    "logical_cpus": 22,
+    "nvidia_driver_loaded": false,
+    "nvidia_smi": null,
+    "os": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+    "pci_display_devices": [
+      "0000:00:02.0 VGA compatible controller: Intel Corporation Meteor Lake-P [Intel Arc Graphics] (rev 08)"
+    ],
+    "python": "3.12.15",
+    "ram_gib": 30.2,
+    "target_accelerator_visible": false,
+    "target_accelerators": "NVIDIA RTX 3090 or RTX 4090, 24 GB (Vast.ai)"
+  },
+  "kind": "import",
+  "model": {
+    "license": "apache-2.0",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "not_applicable": {
+    "checkpoints": "N/A: base model as released",
+    "git_revision_of_inference": "see the Initial Baseline run_manifest (source)",
+    "training": "N/A: zero-shot",
+    "training_curves": "N/A: zero-shot"
+  },
+  "profile": "full",
+  "run_id": "20261224T110952Z-nos-1427acfc-full",
+  "seed": null,
+  "source_tree_sha256": "e3987a9fa0931d2152f1a96686dd36654aaf6ddac454b9e97f16c351203edf3b",
+  "started_at": "2026-12-24T11:09:52Z",
+  "status": "imported"
+}

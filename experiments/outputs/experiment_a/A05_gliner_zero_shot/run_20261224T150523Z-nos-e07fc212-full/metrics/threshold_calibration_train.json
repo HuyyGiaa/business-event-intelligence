@@ -1,0 +1,55 @@
+{
+  "articles": 200,
+  "chosen_threshold": 0.6,
+  "dev_at_chosen_threshold": {
+    "COMPANY_f1": 0.7161,
+    "LOCATION_f1": 0.7152,
+    "MONEY_f1": 0.7262,
+    "PERSON_f1": 0.3176,
+    "fn": 1113,
+    "fp": 1223,
+    "overlap_macro_f1": 0.7472,
+    "overlap_micro_f1": 0.7507,
+    "strict_macro_f1": 0.6188,
+    "strict_micro_f1": 0.6533,
+    "strict_micro_f1_ci_high": 0.7042,
+    "strict_micro_f1_ci_low": 0.5927,
+    "strict_micro_precision": 0.6428,
+    "strict_micro_recall": 0.6642,
+    "tp": 2201
+  },
+  "note": "secondary result; the primary result uses the default threshold",
+  "split": "train",
+  "sweep": [
+    {
+      "strict_micro_f1": 0.6051,
+      "strict_micro_precision": 0.5083,
+      "strict_micro_recall": 0.7475,
+      "threshold": 0.3
+    },
+    {
+      "strict_micro_f1": 0.625,
+      "strict_micro_precision": 0.5501,
+      "strict_micro_recall": 0.7235,
+      "threshold": 0.4
+    },
+    {
+      "strict_micro_f1": 0.6354,
+      "strict_micro_precision": 0.5849,
+      "strict_micro_recall": 0.6954,
+      "threshold": 0.5
+    },
+    {
+      "strict_micro_f1": 0.6368,
+      "strict_micro_precision": 0.6181,
+      "strict_micro_recall": 0.6566,
+      "threshold": 0.6
+    },
+    {
+      "strict_micro_f1": 0.6233,
+      "strict_micro_precision": 0.6518,
+      "strict_micro_recall": 0.5972,
+      "threshold": 0.7
+    }
+  ]
+}

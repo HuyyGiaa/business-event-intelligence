@@ -1,0 +1,81 @@
+{
+  "baseline_model_config": {
+    "backend": "vllm",
+    "chunking": {
+      "max_text_tokens": 3000,
+      "overlap_tokens": 200,
+      "safety_margin_tokens": 64
+    },
+    "context_window_tokens": 8192,
+    "engine_metadata": "per inference session in sessions.jsonl",
+    "file_sha256": null,
+    "filename": null,
+    "files": {
+      "config.json": "gitsha1:e49eccdc32f36da9c09cfa0e737084f9e0105e5e",
+      "generation_config.json": "gitsha1:20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+      "merges.txt": "gitsha1:31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "model-00001-of-00003.safetensors": "sha256:328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+      "model-00002-of-00003.safetensors": "sha256:6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+      "model-00003-of-00003.safetensors": "sha256:e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+      "model.safetensors.index.json": "gitsha1:95c0a0059df040d75dc6c396b174382cf61d2f91",
+      "tokenizer.json": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "gitsha1:417d038a63fa3de29cfde265caedae14d1a58d92",
+      "vocab.json": "gitsha1:4783fe10ac3adce15ac8f358ef5462739852c569"
+    },
+    "generation": {
+      "max_tokens": {
+        "a0": 3072,
+        "b0": 1536
+      },
+      "min_p": 0.0,
+      "presence_penalty": 1.5,
+      "repeat_penalty": 1.0,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "inference_fingerprint": "0fcb2d17f831785457cfdfa26b133ceab14b14b367f910bda3615bdd561f3c7f",
+    "license": "apache-2.0",
+    "model_name": "Qwen3-4B",
+    "prompts": {
+      "a0": {
+        "path": "prompts/a0_ner_v1.md",
+        "sha256": "66a8e671d144d55c08ef3a04845ca71fab533325c180c99fb2ea05e69094f701",
+        "version": "a0-ner-zero-shot-v1"
+      },
+      "b0": {
+        "path": "prompts/b0_events_v1.md",
+        "sha256": "70c576eea2b01cedf86c21f1fca94ad9c52243bdd1f3619ff1794267a9b29fe1",
+        "version": "b0-events-zero-shot-v1"
+      }
+    },
+    "quantization": "none: BF16 weights as released (no quantization)",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "runtime": {
+      "backend": "vllm",
+      "constrained_json": true,
+      "n_ctx": 8192,
+      "seed": 318,
+      "thinking": false
+    },
+    "thinking_mode": "non-thinking (assistant turn starts with an empty <think></think> block)",
+    "tokenizer": "HF tokenizer of the same snapshot (vLLM)",
+    "vllm": {
+      "batch_size": 64,
+      "dtype": "bfloat16",
+      "enable_prefix_caching": true,
+      "enforce_eager": false,
+      "flashinfer_sampler": false,
+      "gpu_memory_utilization": 0.9,
+      "max_num_batched_tokens": 16384,
+      "max_num_seqs": 64
+    }
+  },
+  "engine": "vLLM 0.35.0 BF16",
+  "parameters_source": "safetensors index total_size / 2 bytes (BF16)",
+  "repo": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "total_parameters": 4022468096,
+  "trainable_parameters": 0
+}

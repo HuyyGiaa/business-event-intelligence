@@ -521,6 +521,21 @@ def score(root: Path, eid: str, frozen_path: Path | None = None) -> dict[str, An
             h.write(json.dumps(row, ensure_ascii=False, sort_keys=True, default=str) + "\n")
     summary = {"experiment_id": eid, "test": {**headline(metrics), **strict_macro_prf(metrics)}, "articles": len(ids)}
     (out / "metrics/test_summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    manifest = {
+        "experiment_id": eid,
+        "split": "test",
+        "articles": len(ids),
+        "frozen_manifest_sha256": frozen["_sha256"],
+        "frozen_entry": frozen["experiments"][eid],
+        "evaluation": frozen["evaluation"],
+        "prediction_run": run_info,
+        "scored_at": result["scored_at"],
+        "note": "predictions/ quote article text and stay local; metrics/ are shareable",
+    }
+    (out / "test_run_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True, default=str) + "\n")
+    from se363_experiment_a.runs import Run
+
+    Run(out, {}).checksums()  # SHA256SUMS over metrics, predictions, inputs and the manifest
     return summary
 
 
@@ -531,3 +546,67 @@ def test_summary_rows(root: Path, ids: Sequence[str] = EXPERIMENTS) -> list[dict
         if p.exists():
             rows.append(json.loads(p.read_text()))
     return rows
+
+
+# ---------------------------------------------------------------------------------------------- notebook
+def notebook_report(root: Path, eid: str) -> str:
+    """Markdown for the "Final evaluation" section of an experiment notebook (read-only).
+
+    Reads the frozen manifest, the preserved model artifact and the frozen Test result if they exist;
+    a smoke or not-yet-frozen run only gets an explanation.
+    """
+    path = final_dir(root) / FROZEN_NAME
+    if not path.exists():
+        return "Chưa có frozen evaluation manifest: Test chưa được mở (đúng quy trình trước Model Selection)."
+    frozen = json.loads(path.read_text(encoding="utf-8"))
+    entry = frozen["experiments"].get(eid)
+    if entry is None:
+        return f"{eid} không có trong frozen manifest."
+    run = entry.get("run") or {}
+    lines = [
+        f"**Run chính thức (frozen {frozen['frozen_at']}):** `{run.get('run_dir', 'n/a')}`.",
+        f"- Seed: {run.get('seed', 'n/a')}; Dev strict micro F1 {run.get('dev_strict_micro_f1', 'n/a')}.",
+    ]
+    art = entry.get("artifact")
+    if art:
+        lines.append(
+            f"- Model artifact (gitignored, không commit): `{art['artifact_dir']}`; "
+            f"SHA256SUMS `{art['sha256sums'][:16]}…`; reload verification đạt: "
+            f"{', '.join(art.get('verifications_passed', []))}."
+        )
+    if entry.get("generation"):
+        g = entry["generation"]
+        lines.append(
+            f"- Generation config cố định: fingerprint `{g['inference_fingerprint'][:16]}…`, "
+            f"model {g['model']['repo']}@{str(g['model']['revision'])[:12]}."
+        )
+    summ = final_dir(root) / "test" / eid / "metrics/test_summary.json"
+    if summ.exists():
+        t = json.loads(summ.read_text(encoding="utf-8"))["test"]
+        info_p = summ.parent / "test_prediction_run.json"
+        info = json.loads(info_p.read_text(encoding="utf-8")) if info_p.exists() else {}
+        lines += [
+            "",
+            f"**Test (115 bài, chỉ báo cáo, không dùng để chọn hay chỉnh):** strict micro P/R/F1 = "
+            f"{t['strict_micro_precision']:.4f} / {t['strict_micro_recall']:.4f} / **{t['strict_micro_f1']:.4f}**"
+            + (
+                f" (95% CI {t['strict_micro_f1_ci_low']:.4f}–{t['strict_micro_f1_ci_high']:.4f})"
+                if t.get("strict_micro_f1_ci_low") is not None
+                else ""
+            )
+            + f"; strict macro F1 {t['strict_macro_f1']:.4f}.",
+            "- F1 theo nhãn: "
+            + ", ".join(f"{lab} {t[lab + '_f1']:.3f}" for lab in ("COMPANY", "PERSON", "LOCATION", "MONEY"))
+            + ".",
+            f"- Dự đoán Test trên {info.get('device', 'n/a')} trong {info.get('seconds', 'n/a')} s; kết quả ở "
+            f"`experiments/outputs/experiment_a/_final/test/{eid}/`.",
+        ]
+    else:
+        lines += ["", "Chưa có kết quả Test cho thực nghiệm này."]
+    lines += [
+        "",
+        "**Tái lập:** `se363-exp-a verify-artifact <artifact>` (nạp lại và so dự đoán Dev), "
+        f"`se363-exp-a test-predict {eid}` rồi `se363-exp-a test-score {eid}` "
+        "(frozen manifest được kiểm tra trước khi chạy).",
+    ]
+    return "\n".join(lines)

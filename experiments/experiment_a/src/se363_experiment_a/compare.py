@@ -31,13 +31,29 @@ EXPERIMENTS = [
 ]
 
 
+# Finalization policy (2026-12-25): the seed-2 retraining runs are the official runs of these experiments;
+# the earlier seed-319 runs stay as historical results (seed comparison). No seed is chosen by its score.
+OFFICIAL_SEED = {"A01": 2, "A02": 2, "A03": 2, "A04": 2, "A06": 2}
+HISTORICAL_SEED = {"A01": 319, "A02": 319, "A03": 319, "A04": 319, "A06": 319}
+
+
+def _comparable(runs: Sequence[dict[str, Any]], eid: str, seed: int | None = None) -> list[dict[str, Any]]:
+    out = [
+        r
+        for r in runs
+        if r["experiment_id"] == eid and r.get("comparable") and r["status"] in {"completed", "imported"}
+    ]
+    return [r for r in out if r.get("seed") == seed] if seed is not None else out
+
+
 def collect(root: Path) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
-    """(status table with one row per experiment, summaries of the selected comparable runs)."""
+    """(status table with one row per experiment, summaries of the selected comparable runs). The official
+    run is the latest comparable run with the official seed (``OFFICIAL_SEED``), else the latest one."""
     runs = list_runs(root)
     status_rows, selected = [], []
     for eid, _name, display in EXPERIMENTS:
         mine = [r for r in runs if r["experiment_id"] == eid]
-        comparable = [r for r in mine if r.get("comparable") and r["status"] in {"completed", "imported"}]
+        comparable = _comparable(runs, eid, OFFICIAL_SEED.get(eid))
         smoke = [r for r in mine if r["kind"] == "smoke"]
         chosen = comparable[-1] if comparable else None
         summary = None
@@ -240,4 +256,238 @@ def comparison_figures(table: pd.DataFrame, directory: Path) -> dict[str, Any]:
         what = "latency" if "latency" in x else "cost"
         ax.set_title(f"Quality vs {what} ({len(sub)} of {len(EXPERIMENTS)} experiments with results)")
         out[name] = figures.save(fig, directory, name, sub)
+    return out
+
+
+def _summary(run: dict[str, Any]) -> dict[str, Any]:
+    return json.loads((Path(run["_dir"]) / "metrics/summary.json").read_text(encoding="utf-8"))
+
+
+def seed_comparison(root: Path) -> pd.DataFrame:
+    """Historical (seed 319) vs official (seed 2) Dev results of the retrained models. Descriptive only:
+    two seeds are no variance estimate, and the official run is fixed by policy, not by score."""
+    runs = list_runs(root)
+    rows = []
+    for eid, _name, display in EXPERIMENTS:
+        if eid not in OFFICIAL_SEED:
+            continue
+        old, new = _comparable(runs, eid, HISTORICAL_SEED[eid]), _comparable(runs, eid, OFFICIAL_SEED[eid])
+        row: dict[str, Any] = {"experiment_id": eid, "experiment": display}
+        for tag, chosen in (("seed319", old[-1] if old else None), ("seed2", new[-1] if new else None)):
+            if chosen is None:
+                row[f"{tag}_run_id"] = None
+                continue
+            sm = _summary(chosen)
+            tr = sm.get("training") or {}
+            row.update(
+                {
+                    f"{tag}_run_id": sm["run_id"],
+                    f"{tag}_strict_micro_f1": sm["dev"]["strict_micro_f1"],
+                    f"{tag}_strict_macro_f1": sm["dev"]["strict_macro_f1"],
+                    f"{tag}_best_epoch": tr.get("best_epoch"),
+                    f"{tag}_epochs_run": tr.get("epochs_run"),
+                    f"{tag}_training_seconds": tr.get("training_seconds_measured"),
+                }
+            )
+        if row.get("seed319_strict_micro_f1") is not None and row.get("seed2_strict_micro_f1") is not None:
+            a, b = row["seed319_strict_micro_f1"], row["seed2_strict_micro_f1"]
+            row["delta_f1_seed2_minus_seed319"] = round(b - a, 4)
+            row["mean_f1_two_seeds"] = round((a + b) / 2, 4)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+SELECTION_RULE = (
+    "Pre-registered on 2026-12-25 before the seed-2 results were seen: the champion is the official run with the "
+    "highest Dev strict micro F1 (eval-v3, 115 Dev articles); the runner-up is the second highest. Ties at 4 "
+    "decimals go to the higher Dev strict macro F1. Bootstrap CIs are reported; overlapping CIs are stated as "
+    "'not separable on Dev'. Test is not used and the choice is not revisited after Test."
+)
+
+
+def model_selection(table: pd.DataFrame) -> dict[str, Any]:
+    """Champion and runner-up from the A09 Dev comparison table (official runs only)."""
+    ranked = table.sort_values(["strict_micro_f1", "strict_macro_f1"], ascending=False).reset_index(drop=True)
+    top, second = ranked.iloc[0], ranked.iloc[1]
+
+    def entry(r: Any) -> dict[str, Any]:
+        return {
+            "experiment_id": r.experiment_id,
+            "experiment": r.experiment,
+            "run_id": r.run_id,
+            "dev_strict_micro_f1": float(r.strict_micro_f1),
+            "dev_strict_micro_f1_ci": [r.strict_micro_f1_ci_low, r.strict_micro_f1_ci_high],
+            "dev_strict_macro_f1": float(r.strict_macro_f1),
+        }
+
+    lo, hi = top.strict_micro_f1_ci_low, second.strict_micro_f1_ci_high
+    separable = bool(pd.notna(lo) and pd.notna(hi) and lo > hi)
+    return {
+        "decided_on": "dev",
+        "test_seen": False,
+        "rule": SELECTION_RULE,
+        "champion": entry(top),
+        "runner_up": entry(second),
+        "champion_minus_runner_up_f1": round(float(top.strict_micro_f1 - second.strict_micro_f1), 4),
+        "separable_on_dev_by_bootstrap_ci": separable,
+        "ranking": [entry(r) for r in ranked.itertuples()],
+    }
+
+
+def official_runs(root: Path, artifact_root: Path) -> dict[str, dict[str, str]]:
+    """ID -> {run_dir, artifact_dir} of the official runs (input of ``se363-exp-a freeze``)."""
+    from se363_experiment_a.artifacts import TRAINED
+
+    _, selected = collect(root)
+    out: dict[str, dict[str, str]] = {}
+    for s in selected:
+        run_dir = Path(s["_dir"])
+        entry = {"run_dir": str(run_dir.relative_to(root))}
+        if s["experiment_id"] in TRAINED:
+            art = artifact_root / run_dir.parent.name / run_dir.name.removeprefix("run_")
+            entry["artifact_dir"] = str(art.relative_to(root))
+        out[s["experiment_id"]] = entry
+    return out
+
+
+def test_table(root: Path) -> pd.DataFrame:
+    """Final Test metrics (``_final/test/<ID>/metrics/test_summary.json``) next to the Dev result."""
+    from se363_experiment_a.final_test import final_dir
+
+    rows = []
+    for eid, _name, display in EXPERIMENTS:
+        p = final_dir(root) / "test" / eid / "metrics/test_summary.json"
+        if not p.exists():
+            continue
+        t = json.loads(p.read_text())["test"]
+        info_p = p.parent / "test_prediction_run.json"
+        info = json.loads(info_p.read_text()) if info_p.exists() else {}
+        rows.append(
+            {
+                "experiment_id": eid,
+                "experiment": display,
+                "test_strict_micro_p": t["strict_micro_precision"],
+                "test_strict_micro_r": t["strict_micro_recall"],
+                "test_strict_micro_f1": t["strict_micro_f1"],
+                "test_strict_micro_f1_ci_low": t.get("strict_micro_f1_ci_low"),
+                "test_strict_micro_f1_ci_high": t.get("strict_micro_f1_ci_high"),
+                "test_strict_macro_f1": t["strict_macro_f1"],
+                "test_overlap_micro_f1": t["overlap_micro_f1"],
+                "test_tp": t["tp"],
+                "test_fp": t["fp"],
+                "test_fn": t["fn"],
+                **{f"test_{lab}_f1": t[f"{lab}_f1"] for lab in ENTITY_LABELS},
+                "test_device": info.get("device"),
+                "test_prediction_seconds": info.get("seconds"),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _grouped(ax: plt.Axes, names: Sequence[str], series: Sequence[tuple[str, Sequence[float], str]]) -> None:
+    k = len(series)
+    w = 0.8 / k
+    for j, (label, values, color) in enumerate(series):
+        xs = [i + (j - (k - 1) / 2) * w for i in range(len(names))]
+        bars = ax.bar(xs, values, w * 0.92, color=color, label=label)
+        figures._bar_labels(ax, bars, "{:.3f}")
+    ax.set_xticks(range(len(names)), names, rotation=20, ha="right")
+
+
+def final_figures(
+    dev: pd.DataFrame, test: pd.DataFrame, seeds: pd.DataFrame, histories: dict[str, pd.DataFrame], directory: Path
+) -> dict[str, Any]:
+    """Test P/R/F1, Dev vs Test F1, per-label Test F1, seed 319 vs seed 2, Dev F1 curves of the trained models."""
+    figures.setup()
+    out: dict[str, Any] = {}
+    if not test.empty:
+        n = len(test)
+        fig, ax = plt.subplots(figsize=(max(6, 1.4 * n + 2), 3.8))
+        _grouped(
+            ax,
+            test.experiment.tolist(),
+            [
+                ("Precision", test.test_strict_micro_p.tolist(), figures.PAIR["precision"]),
+                ("Recall", test.test_strict_micro_r.tolist(), figures.PAIR["recall"]),
+                ("F1", test.test_strict_micro_f1.tolist(), figures.PAIR["f1"]),
+            ],
+        )
+        ax.set_ylim(0, 1.12)
+        ax.set_ylabel("Test strict micro score")
+        ax.set_title(f"Precision, recall and F1 on Test (strict micro, {n} models, 115 articles)")
+        ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.28))
+        out["test_prf"] = figures.save(fig, directory, "test_precision_recall_f1", test)
+        both = dev[["experiment_id", "experiment", "strict_micro_f1"]].merge(
+            test[["experiment_id", "test_strict_micro_f1"]], on="experiment_id"
+        )
+        both["gap_test_minus_dev"] = (both.test_strict_micro_f1 - both.strict_micro_f1).round(4)
+        fig, ax = plt.subplots(figsize=(max(6, 1.2 * len(both) + 2), 3.8))
+        _grouped(
+            ax,
+            both.experiment.tolist(),
+            [
+                ("Dev", both.strict_micro_f1.tolist(), figures.PAIR["strict"]),
+                ("Test", both.test_strict_micro_f1.tolist(), figures.PAIR["overlap"]),
+            ],
+        )
+        ax.set_ylim(0, 1.12)
+        ax.set_ylabel("Strict micro F1")
+        ax.set_title("Dev vs Test strict micro F1 (official runs)")
+        ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.28))
+        out["dev_vs_test"] = figures.save(fig, directory, "dev_vs_test_f1", both)
+        long = test.melt(
+            id_vars="experiment",
+            value_vars=[f"test_{lab}_f1" for lab in ENTITY_LABELS],
+            var_name="label",
+            value_name="f1",
+        )
+        long["label"] = long.label.str.replace("test_", "").str.replace("_f1", "")
+        fig, ax = plt.subplots(figsize=(max(6, 1.5 * n + 2), 3.8))
+        for k, lab in enumerate(ENTITY_LABELS):
+            v = long[long.label == lab].f1
+            ax.bar([i + (k - 1.5) * 0.2 for i in range(n)], v, 0.18, color=figures.LABEL_COLORS[lab], label=lab)
+        ax.set_xticks(range(n), test.experiment, rotation=20, ha="right")
+        ax.set_ylim(0, 1.08)
+        ax.set_ylabel("Test strict F1")
+        ax.set_title("Per-label strict F1 on Test")
+        ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.28))
+        out["test_per_label"] = figures.save(fig, directory, "test_per_label_f1", long)
+    need = {"seed319_strict_micro_f1", "seed2_strict_micro_f1"}
+    s = seeds.dropna(subset=sorted(need)) if need <= set(seeds.columns) else pd.DataFrame()
+    if not s.empty:
+        fig, ax = plt.subplots(figsize=(max(6, 1.2 * len(s) + 2), 3.8))
+        _grouped(
+            ax,
+            s.experiment.tolist(),
+            [
+                ("Seed 319 (historical)", s.seed319_strict_micro_f1.tolist(), figures.NEUTRAL),
+                ("Seed 2 (official)", s.seed2_strict_micro_f1.tolist(), figures.PAIR["f1"]),
+            ],
+        )
+        lo = min(s.seed319_strict_micro_f1.min(), s.seed2_strict_micro_f1.min())
+        ax.set_ylim(max(0, lo - 0.1), 1.02)
+        ax.set_ylabel("Dev strict micro F1")
+        ax.set_title("Previous run (seed 319) vs seed 2 on Dev: two runs, descriptive only")
+        ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.28))
+        out["seed_comparison"] = figures.save(fig, directory, "seed_comparison_f1", s)
+    if histories:
+        rows = []
+        fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+        for name, h in histories.items():
+            h = h.dropna(subset=["val_strict_micro_f1"]) if "val_strict_micro_f1" in h else h
+            axes[0].plot(h.epoch, h.train_loss, marker="o", markersize=3, linewidth=2, label=name)
+            if "val_strict_micro_f1" in h:
+                axes[1].plot(h.epoch, h.val_strict_micro_f1, marker="o", markersize=3, linewidth=2, label=name)
+            rows += [
+                {"experiment": name, **r} for r in h[["epoch", "train_loss", "val_strict_micro_f1"]].to_dict("records")
+            ]
+        axes[0].set_title("Training loss per epoch (seed 2)")
+        axes[0].set_xlabel("Epoch")
+        axes[0].set_ylabel("Train loss")
+        axes[0].set_yscale("log")
+        axes[1].set_title("Dev strict micro F1 per epoch (seed 2)")
+        axes[1].set_xlabel("Epoch")
+        axes[1].set_ylabel("Dev strict micro F1")
+        axes[1].legend(fontsize=8)
+        out["training_curves"] = figures.save(fig, directory, "training_loss_dev_f1_curves", pd.DataFrame(rows))
     return out

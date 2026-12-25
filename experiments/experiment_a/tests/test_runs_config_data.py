@@ -125,16 +125,24 @@ def summary(eid, f1):
 def test_a09_uses_only_comparable_runs(tmp_path, monkeypatch):
     monkeypatch.setenv("SE363_OUTPUTS", str(tmp_path / "out"))
     base = tmp_path / "out/experiment_a"
-    for eid, kind, status, f1 in (
-        ("A01", "smoke", "smoke_completed", 0.9),
-        ("A02", "full", "completed", 0.7),
-        ("A03", "full", "failed", 0.8),
+    for eid, kind, status, f1, seed, rid in (
+        ("A01", "smoke", "smoke_completed", 0.9, 2, "1"),
+        ("A02", "full", "completed", 0.7, 2, "1"),
+        ("A02", "full", "completed", 0.99, 319, "2"),  # newer and better, but not the official seed
+        ("A03", "full", "failed", 0.8, 2, "1"),
     ):
-        d = base / f"{eid}_x/run_1"
+        d = base / f"{eid}_x/run_{rid}"
         (d / "metrics").mkdir(parents=True)
         (d / "run_manifest.json").write_text(
             json.dumps(
-                {"experiment_id": eid, "run_id": "1", "kind": kind, "status": status, "comparable": kind == "full"}
+                {
+                    "experiment_id": eid,
+                    "run_id": rid,
+                    "kind": kind,
+                    "status": status,
+                    "comparable": kind == "full",
+                    "seed": seed,
+                }
             )
         )
         (d / "metrics/summary.json").write_text(json.dumps(summary(eid, f1)))

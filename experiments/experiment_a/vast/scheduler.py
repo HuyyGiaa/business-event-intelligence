@@ -392,6 +392,8 @@ def cmd_run() -> None:
                 continue  # artifacts of this instance not yet safe locally
             if inst["hold_until"] and now() < inst["hold_until"]:
                 continue
+            if "keep" in inst["tags"]:
+                continue  # next role decided by hand (e.g. becomes the Qwen instance)
             release(state, inst)
         if now() - last_cost > COST_S:
             update_cost(state)

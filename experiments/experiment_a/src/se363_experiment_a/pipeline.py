@@ -331,14 +331,19 @@ def segmentation_cache_path(root: Path) -> Path:
 
 def make_segmenter(ctx: Context) -> Any:
     """``regex`` (GLiNER splitter) or ``vncorenlp`` (RDRSegmenter + edge-punctuation split, cached)."""
+    return segmenter_for(ctx.cfg, ctx.root)
+
+
+def segmenter_for(cfg: Mapping[str, Any], root: Path, cache_path: Path | None = None) -> Any:
+    """The configured segmenter; ``cache_path`` selects another VnCoreNLP cache (the Test cache)."""
     from se363_experiment_a.adapters.word_tagging import RegexSegmenter, VnCoreNLPSegmenter
 
-    kind = ctx.cfg["adapter"]["segmenter"]
+    kind = cfg["adapter"]["segmenter"]
     if kind == "regex":
         return RegexSegmenter()
     if kind == "vncorenlp":
-        jar = ctx.root / f"data/models/vncorenlp/{VNCORENLP_COMMIT}/VnCoreNLP-1.2.jar"
-        return VnCoreNLPSegmenter(jar if jar.exists() else None, segmentation_cache_path(ctx.root))
+        jar = root / f"data/models/vncorenlp/{VNCORENLP_COMMIT}/VnCoreNLP-1.2.jar"
+        return VnCoreNLPSegmenter(jar if jar.exists() else None, cache_path or segmentation_cache_path(root))
     raise ValueError(f"unknown segmenter {kind!r}")
 
 

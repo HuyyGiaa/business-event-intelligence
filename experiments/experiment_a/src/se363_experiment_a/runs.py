@@ -140,7 +140,8 @@ def environment() -> dict[str, Any]:
         "platform": platform.platform(),
         "packages": versions,
         "env": {
-            k: os.environ.get(k) for k in ("SE363_PROFILE", "SE363_DATA_BUNDLE", "HF_HOME", "CUDA_VISIBLE_DEVICES")
+            k: os.environ.get(k)
+            for k in ("SE363_PROFILE", "SE363_SEED", "SE363_DATA_BUNDLE", "HF_HOME", "CUDA_VISIBLE_DEVICES")
         },
     }
 

@@ -1,5 +1,9 @@
 """``se363-exp-a``: data bundle, segmentation cache, alignment check, GPU environment preflight, notebook
-execution with automatic export and packaging, run verification. No command touches the Test split."""
+execution with automatic export and packaging, run verification, model artifact export and reload check.
+
+Only the ``freeze`` / ``segment-test`` / ``test-bundle`` / ``test-predict`` / ``test-score`` commands reach the
+Test split, and only through :mod:`se363_experiment_a.final_test` once a frozen evaluation manifest exists;
+every other command refuses Test."""
 
 from __future__ import annotations
 
@@ -119,6 +123,9 @@ def cmd_run_notebook(args: argparse.Namespace) -> int:
     env = dict(os.environ, SE363_PROFILE=args.profile, SE363_RUNNER="1")
     if args.resume:
         env["SE363_RESUME_RUN_ID"] = args.resume
+    env.pop("SE363_SEED", None)
+    if args.seed is not None:
+        env["SE363_SEED"] = str(args.seed)  # replaces training.seed only; recorded in config _meta
     out_dir = root / "experiments/outputs/experiment_a/_executed"
     out_dir.mkdir(parents=True, exist_ok=True)
     started = time.time()
@@ -175,6 +182,78 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0 if not bad else 1
 
 
+def cmd_export_artifact(args: argparse.Namespace) -> int:
+    from se363_experiment_a.artifacts import export
+
+    out = export(Path(args.run_dir), out_dir=Path(args.out) if args.out else None)
+    print(json.dumps({"artifact": str(out)}, indent=2))
+    return 0
+
+
+def cmd_verify_artifact(args: argparse.Namespace) -> int:
+    from se363_experiment_a.artifacts import verify
+
+    report = verify(
+        Path(args.artifact_dir),
+        args.device,
+        Path(args.run_dir) if args.run_dir else None,
+        args.tolerance_f1,
+        Path(args.scratch) if args.scratch else None,
+        args.keep_merged,
+    )
+    brief = {k: report.get(k) for k in ("passed", "device", "abs_delta_strict_micro_f1", "report_path")}
+    brief["checksums"] = report["checksums"]["passed"]
+    cmp = report.get("comparison")
+    if isinstance(cmp, dict):
+        brief["comparison"] = {k: v for k, v in cmp.items() if k != "differing_article_ids"}
+    if isinstance(report.get("reload"), dict) and "files" in report["reload"]:
+        brief["merged_files_match"] = report["reload"]["exact_match"]
+    print(json.dumps(brief, indent=2))
+    return 0 if report["passed"] else 1
+
+
+def cmd_freeze(args: argparse.Namespace) -> int:
+    from se363_experiment_a import final_test
+
+    official = json.loads(Path(args.official).read_text(encoding="utf-8"))
+    print(json.dumps({"frozen": str(final_test.freeze(repo_root(), official, Path(args.selection)))}, indent=2))
+    return 0
+
+
+def cmd_segment_test(args: argparse.Namespace) -> int:
+    from se363_experiment_a import final_test
+
+    root = repo_root()
+    print(json.dumps(final_test.segment_test(root, final_test.load_frozen(root)), indent=2))
+    return 0
+
+
+def cmd_test_bundle(args: argparse.Namespace) -> int:
+    from se363_experiment_a import final_test
+
+    root = repo_root()
+    manifest = final_test.write_test_bundle(root, final_test.load_frozen(root, args.frozen), Path(args.out))
+    print(json.dumps(manifest, indent=2))
+    return 0
+
+
+def cmd_test_predict(args: argparse.Namespace) -> int:
+    from se363_experiment_a import final_test
+
+    info = final_test.predict(
+        repo_root(), args.experiment, args.device, args.frozen, Path(args.merged_model) if args.merged_model else None
+    )
+    print(json.dumps(info, indent=2, default=str))
+    return 0
+
+
+def cmd_test_score(args: argparse.Namespace) -> int:
+    from se363_experiment_a import final_test
+
+    print(json.dumps(final_test.score(repo_root(), args.experiment, args.frozen), indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="se363-exp-a")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -197,7 +276,42 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--resume", help="run id to resume after an interruption")
     p.add_argument("--timeout", type=int, default=-1)
     p.add_argument("--with-checkpoints", action="store_true")
+    p.add_argument("--seed", type=int, help="replace training.seed (trained models only); recorded in the run")
     p.set_defaults(fn=cmd_run_notebook)
+    p = sub.add_parser("export-artifact", help="reusable model artifact of a finished training run")
+    p.add_argument("run_dir")
+    p.add_argument("--out", help="artifact directory (default: experiments/model_artifacts/experiment_a/...)")
+    p.set_defaults(fn=cmd_export_artifact)
+    p = sub.add_parser("verify-artifact", help="checksums + strict reload + Dev predictions vs the run")
+    p.add_argument("artifact_dir")
+    p.add_argument("--device", default="cpu")
+    p.add_argument("--run-dir", help="run whose Dev predictions are compared (default: found by run id)")
+    p.add_argument("--tolerance-f1", type=float, default=0.0, help="0 = identical predictions required")
+    p.add_argument("--scratch", help="A08: where the re-merged weights are written (deleted afterwards)")
+    p.add_argument("--keep-merged", action="store_true", help="A08: keep the re-merged model (Test generation)")
+    p.set_defaults(fn=cmd_verify_artifact)
+
+    p = sub.add_parser("freeze", help="write the frozen evaluation manifest (once, after Dev model selection)")
+    p.add_argument("--official", required=True, help="JSON: ID -> {run_dir, artifact_dir}")
+    p.add_argument("--selection", required=True, help="model selection report (JSON, decided on Dev)")
+    p.set_defaults(fn=cmd_freeze)
+    p = sub.add_parser("segment-test", help="VnCoreNLP cache of the Test text (frozen manifest required)")
+    p.set_defaults(fn=cmd_segment_test)
+    p = sub.add_parser("test-bundle", help="text-only Test bundle for GPU generation (frozen manifest required)")
+    p.add_argument("--out", required=True)
+    p.add_argument("--frozen")
+    p.set_defaults(fn=cmd_test_bundle)
+    p = sub.add_parser("test-predict", help="Test predictions of one frozen model (no labels loaded)")
+    p.add_argument("experiment", choices=["A00", "A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08"])
+    p.add_argument("--device", default="cpu")
+    p.add_argument("--frozen")
+    p.add_argument("--merged-model", help="A08: re-merged, digest-verified model directory")
+    p.set_defaults(fn=cmd_test_predict)
+    p = sub.add_parser("test-score", help="eval-v3 on Test of stored predictions (local)")
+    p.add_argument("experiment", choices=["A00", "A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08"])
+    p.add_argument("--frozen")
+    p.set_defaults(fn=cmd_test_score)
+
     p = sub.add_parser("verify-run")
     p.add_argument("run_dir")
     p.set_defaults(fn=cmd_verify)

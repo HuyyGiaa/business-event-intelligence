@@ -87,3 +87,6 @@ experiments/outputs/**/metrics/alignment_*.json
 experiments/outputs/experiment_a/_downloads/
 experiments/outputs/experiment_a/_alignment/
 experiments/outputs/experiment_a/_instance_logs/
+
+# Exported model artifacts (weights): never versioned, never pushed (public repository)
+/experiments/model_artifacts/

@@ -2,7 +2,11 @@
 
 A file has a base configuration and optional ``[profiles.<name>]`` tables that override it key by key
 (``smoke`` for CPU/synthetic smoke tests, ``full`` for the GPU run). The profile is chosen explicitly
-(argument or ``SE363_PROFILE``); there is no implicit default for anything that changes results."""
+(argument or ``SE363_PROFILE``); there is no implicit default for anything that changes results.
+
+``SE363_SEED`` (set by ``run-notebook --seed``) replaces ``training.seed`` and nothing else, for a repeat run of
+a trained model with another seed. The configured value and the override are kept in ``_meta.seed_override``,
+and the resolved digest (and so the run id) changes with the seed."""
 
 from __future__ import annotations
 
@@ -40,7 +44,24 @@ def config_sha(cfg: dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(cfg, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
 
 
-def load(path: Path, profile: str | None = None) -> dict[str, Any]:
+def apply_seed_override(cfg: dict[str, Any], seed: str | int | None) -> dict[str, Any] | None:
+    """Replace ``training.seed`` in place; ``None``/empty leaves the configuration untouched."""
+    if seed is None or str(seed).strip() == "":
+        return None
+    try:
+        value = int(str(seed).strip())
+    except ValueError as exc:
+        raise ConfigError(f"seed override must be an integer, got {seed!r}") from exc
+    if value < 0:
+        raise ConfigError("seed override must be >= 0")
+    if "training" not in cfg or "seed" not in cfg["training"]:
+        raise ConfigError("seed override only applies to trained models (no training.seed in this configuration)")
+    record = {"configured": cfg["training"]["seed"], "used": value, "source": "SE363_SEED"}
+    cfg["training"]["seed"] = value
+    return record
+
+
+def load(path: Path, profile: str | None = None, seed: int | None = None) -> dict[str, Any]:
     """Resolved configuration dict with ``_meta`` (source file, profile, sha256 of the resolved values)."""
     path = Path(path)
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
@@ -51,8 +72,11 @@ def load(path: Path, profile: str | None = None) -> dict[str, Any]:
         raise ConfigError(f"profile must be one of {PROFILES}")
     profiles = raw.pop("profiles", {})
     cfg = deep_merge(raw, profiles.get(profile, {}))
+    override = apply_seed_override(cfg, seed if seed is not None else os.environ.get("SE363_SEED"))
     validate(cfg, profile)
     cfg["_meta"] = {"source": str(path), "profile": profile, "resolved_sha256": config_sha(cfg)}
+    if override:
+        cfg["_meta"]["seed_override"] = override
     return cfg
 
 

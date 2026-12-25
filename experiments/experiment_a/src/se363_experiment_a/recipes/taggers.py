@@ -66,6 +66,25 @@ class BiLSTMRecipe:
             float(model_cfg["dropout"]),
         ).to(device)
 
+    @classmethod
+    def for_inference(
+        cls, model_cfg: dict[str, Any], vocab: Vocabulary, device: torch.device, batch_size: int
+    ) -> BiLSTMRecipe:
+        """The same model around a saved Train vocabulary, without training data (model artifact reload)."""
+        self = cls.__new__(cls)
+        self.device, self.batch_size, self.word_dropout = device, batch_size, 0.0
+        self.vocab, self.vocab_stats = vocab, {"vocab_size": len(vocab), "source": "saved vocabulary"}
+        self.train_docs, self.dev_docs, self.dev_ids = [], [], []
+        self.model = BiLSTMCRF(
+            len(vocab),
+            len(TAGS),
+            int(model_cfg["embedding_dim"]),
+            int(model_cfg["hidden_size"]),
+            int(model_cfg["num_layers"]),
+            float(model_cfg["dropout"]),
+        ).to(device)
+        return self
+
     def _tensors(self, docs: Sequence[FieldDoc], rng: random.Random | None) -> dict[str, torch.Tensor]:
         n = max(len(d.words) for d in docs)
         ids, labels, mask, lengths = [], [], [], []

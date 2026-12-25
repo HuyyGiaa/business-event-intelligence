@@ -1,0 +1,7 @@
+experiment,epochs_run,best_epoch,training_seconds,training_cost_usd,peak_gpu_allocated_gib
+BiLSTM-CRF,29,21,1694.915,0.217,1.108
+PhoBERT-softmax,8,4,135.381,0.0173,3.345
+PhoBERT-CRF,15,11,974.789,0.1248,3.345
+XLM-R-softmax,12,8,330.328,0.0423,6.029
+GLiNER fine-tuned,9,6,1804.9,0.2311,9.836
+Qwen3-4B QLoRA,2,1,4462.794,0.5715,17.842

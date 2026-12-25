@@ -1,0 +1,6 @@
+{
+  "diagnostic_only": true,
+  "word_tag_accuracy": 0.991382,
+  "word_tag_micro_f1_non_o": 0.918462,
+  "words": 125549
+}

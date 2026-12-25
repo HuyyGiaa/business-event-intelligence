@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "0767f0e9c961cc5c2bd8ce1d4ed380823a45405ff8f7b399ed8d083ca1a35c64",
+    "seed_override": {
+      "configured": 319,
+      "source": "SE363_SEED",
+      "used": 2
+    },
+    "source": "experiments/experiment_a/configs/a03_phobert_crf.toml"
+  },
+  "adapter": {
+    "max_length": 256,
+    "overlap_words": 32,
+    "segmenter": "vncorenlp"
+  },
+  "experiment": {
+    "approach": "supervised sequence labelling",
+    "architecture": "PhoBERT-base -> dropout -> linear (emissions) -> linear-chain CRF over the first subword of each word",
+    "display_name": "PhoBERT-CRF",
+    "id": "A03",
+    "name": "phobert_crf",
+    "research_question": "Does a CRF output layer improve strict entity F1 over softmax with the same PhoBERT encoder? (vs A02)"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "inference": {
+    "eval_batch_size": 64
+  },
+  "model": {
+    "dropout": 0.1,
+    "head": "crf",
+    "license": "mit (model card); repository gated on Hugging Face: accept the terms and log in",
+    "pretrained": true,
+    "repo": "vinai/phobert-base",
+    "revision": "ce23bbd954438fd5299906435183a8f9c93d009a"
+  },
+  "training": {
+    "batch_size": 16,
+    "bf16": true,
+    "epochs": 20,
+    "grad_accum": 1,
+    "gradient_checkpointing": false,
+    "head_lr": 0.001,
+    "lr": 3e-05,
+    "max_grad_norm": 1.0,
+    "patience": 4,
+    "seed": 2,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01
+  }
+}

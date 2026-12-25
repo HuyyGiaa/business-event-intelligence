@@ -1,0 +1,23 @@
+{
+  "articles": 115,
+  "experiment_id": "A06",
+  "test": {
+    "COMPANY_f1": 0.9472,
+    "LOCATION_f1": 0.9571,
+    "MONEY_f1": 0.9923,
+    "PERSON_f1": 0.9919,
+    "fn": 111,
+    "fp": 128,
+    "overlap_macro_f1": 0.978,
+    "overlap_micro_f1": 0.9714,
+    "strict_macro_f1": 0.9721,
+    "strict_macro_precision": 0.9696,
+    "strict_macro_recall": 0.9746,
+    "strict_micro_f1": 0.9638,
+    "strict_micro_f1_ci_high": 0.9739,
+    "strict_micro_f1_ci_low": 0.9518,
+    "strict_micro_precision": 0.9613,
+    "strict_micro_recall": 0.9663,
+    "tp": 3183
+  }
+}

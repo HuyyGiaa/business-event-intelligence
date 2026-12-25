@@ -1,0 +1,13 @@
+{
+  "articles": 115,
+  "data_source": "repo",
+  "device": "cpu",
+  "ended_at": "2026-12-25T10:39:21Z",
+  "experiment_id": "A03",
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "predictions_sha256": "5462d6cb64d6658a0369a4beb22afd8c5b24dc43fb09aca937e416105147e7dc",
+  "reference_labels_loaded": false,
+  "seconds": 193.2,
+  "segmentation_cache_sha256": "fef3c82d36f0903a437aa5d491d60109180667360457adbe23ea8939b7a3d4b7",
+  "started_at": "2026-12-25T10:36:07Z"
+}

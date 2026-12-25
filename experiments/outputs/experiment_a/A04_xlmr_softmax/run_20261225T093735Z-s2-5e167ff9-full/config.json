@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "5e167ff9d6c01e82fa6dd1c6e3032ce9b3a028e5f225ba53203f79674f844e16",
+    "seed_override": {
+      "configured": 319,
+      "source": "SE363_SEED",
+      "used": 2
+    },
+    "source": "experiments/experiment_a/configs/a04_xlmr_softmax.toml"
+  },
+  "adapter": {
+    "max_length": 512,
+    "overlap_words": 64,
+    "segmenter": "regex"
+  },
+  "experiment": {
+    "approach": "supervised token classification",
+    "architecture": "XLM-RoBERTa-base -> dropout -> linear -> softmax over BIO tags of the first subword of each word",
+    "display_name": "XLM-R-softmax",
+    "id": "A04",
+    "name": "xlmr_softmax",
+    "research_question": "Does a multilingual encoder generalise on Vietnamese business NER as well as the Vietnamese PhoBERT? (vs A02)"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "inference": {
+    "eval_batch_size": 32
+  },
+  "model": {
+    "dropout": 0.1,
+    "head": "softmax",
+    "license": "mit",
+    "pretrained": true,
+    "repo": "FacebookAI/xlm-roberta-base",
+    "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+  },
+  "training": {
+    "batch_size": 8,
+    "bf16": true,
+    "epochs": 20,
+    "grad_accum": 2,
+    "gradient_checkpointing": false,
+    "head_lr": 0.001,
+    "lr": 3e-05,
+    "max_grad_norm": 1.0,
+    "patience": 4,
+    "seed": 2,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "experiment": "Qwen3-4B zero-shot",
+    "experiment_id": "A00",
+    "runs_total": 1,
+    "selected_run": "20261224T110952Z-nos-1427acfc-full",
+    "smoke_runs": 0,
+    "state": "imported (existing results)"
+  },
+  {
+    "experiment": "BiLSTM-CRF",
+    "experiment_id": "A01",
+    "runs_total": 5,
+    "selected_run": "20261225T091654Z-s2-8074e52c-full",
+    "smoke_runs": 3,
+    "state": "training/evaluation completed"
+  },
+  {
+    "experiment": "PhoBERT-softmax",
+    "experiment_id": "A02",
+    "runs_total": 6,
+    "selected_run": "20261225T093246Z-s2-bcee54f3-full",
+    "smoke_runs": 4,
+    "state": "training/evaluation completed"
+  },
+  {
+    "experiment": "PhoBERT-CRF",
+    "experiment_id": "A03",
+    "runs_total": 5,
+    "selected_run": "20261225T091332Z-s2-0767f0e9-full",
+    "smoke_runs": 3,
+    "state": "training/evaluation completed"
+  },
+  {
+    "experiment": "XLM-R-softmax",
+    "experiment_id": "A04",
+    "runs_total": 5,
+    "selected_run": "20261225T093735Z-s2-5e167ff9-full",
+    "smoke_runs": 3,
+    "state": "training/evaluation completed"
+  },
+  {
+    "experiment": "GLiNER zero-shot",
+    "experiment_id": "A05",
+    "runs_total": 3,
+    "selected_run": "20261224T150523Z-nos-e07fc212-full",
+    "smoke_runs": 2,
+    "state": "training/evaluation completed"
+  },
+  {
+    "experiment": "GLiNER fine-tuned",
+    "experiment_id": "A06",
+    "runs_total": 5,
+    "selected_run": "20261225T091335Z-s2-7a45f4f5-full",
+    "smoke_runs": 3,
+    "state": "training/evaluation completed"
+  },
+  {
+    "experiment": "Qwen3-4B few-shot",
+    "experiment_id": "A07",
+    "runs_total": 3,
+    "selected_run": "20261224T142407Z-s318-48c84cb4-full",
+    "smoke_runs": 2,
+    "state": "training/evaluation completed"
+  },
+  {
+    "experiment": "Qwen3-4B QLoRA",
+    "experiment_id": "A08",
+    "runs_total": 5,
+    "selected_run": "20261224T143632Z-s319-24767fe6-full",
+    "smoke_runs": 4,
+    "state": "training/evaluation completed"
+  }
+]

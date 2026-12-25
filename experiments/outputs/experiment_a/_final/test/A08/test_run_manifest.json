@@ -1,0 +1,83 @@
+{
+  "articles": 115,
+  "evaluation": {
+    "config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+    "config_sha256": "77b51023f099256a1e7b11549d90a8da2a946913b7838722f1a6b4ec118a2c27",
+    "version": "phase3.18-eval-v3"
+  },
+  "experiment_id": "A08",
+  "frozen_entry": {
+    "artifact": {
+      "artifact_dir": "experiments/model_artifacts/experiment_a/A08_qwen3_lora/20261224T143632Z-s319-24767fe6-full",
+      "sha256sums": "c1c236576ef58607a0c16b3b9418233f612fc3e36d60d694bf96cf70b5394b9c",
+      "verifications_passed": [
+        "reload_cpu_20261225T091908.json"
+      ],
+      "weights_sha256": "9d7be4424fbbd46422836707d63910b068aa4dd754eb7535066e9dfb3af1aac9"
+    },
+    "generation": {
+      "inference_fingerprint": "f735f68db358eb9f67cf614550766641a5b2a84ed56005d82394bf804abc4b12",
+      "model": {
+        "files": {
+          "config.json": "sha256:018c1e6633388c34ced1dfb2c1af6892340bfa07665b1d6d944e67815d88ffe8",
+          "generation_config.json": "sha256:2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "merges.txt": "sha256:8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "model.safetensors": "sha256:74aee65335ceb41a5cd9bf9aef264d6ec9f10c7b15365d17ad57c85b514aba35",
+          "tokenizer.json": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "sha256:d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+          "vocab.json": "sha256:ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+      },
+      "prompt_a0_sha256": "66a8e671d144d55c08ef3a04845ca71fab533325c180c99fb2ea05e69094f701",
+      "source_config": "experiments/outputs/experiment_a/A08_qwen3_lora/run_20261224T143632Z-s319-24767fe6-full/inputs/baseline_config.toml",
+      "source_config_sha256": "f69654aeb4bfd4c8cf50d6b6d9581454bc3827c23b20f98581d65a3b18bf7a73"
+    },
+    "run": {
+      "config_resolved_sha256": "24767fe6a24d4be3d360354256073359f1bc194c23531e11e5f410fa341a127f",
+      "dev_strict_micro_f1": 0.8013,
+      "model": {
+        "license": "apache-2.0",
+        "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+        "quantization": "nf4",
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+      },
+      "run_dir": "experiments/outputs/experiment_a/A08_qwen3_lora/run_20261224T143632Z-s319-24767fe6-full",
+      "run_id": "20261224T143632Z-s319-24767fe6-full",
+      "run_sha256sums": "7155ad370cf1ef986ab260ed0b39f2478d6bec307f4ac98a1df37c34c3c3b8f8",
+      "seed": 319,
+      "status": "completed"
+    }
+  },
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "note": "predictions/ quote article text and stay local; metrics/ are shareable",
+  "prediction_run": {
+    "articles": 115,
+    "chunks": 129,
+    "data_source": "test-bundle",
+    "device": "cuda",
+    "ended_at": "2026-12-25T10:42:25Z",
+    "engine": {
+      "VLLM_USE_FLASHINFER_SAMPLER": "0",
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "engine": "vllm",
+      "gpu_capability": "8.9",
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "torch_cuda": "13.0",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0"
+    },
+    "experiment_id": "A08",
+    "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+    "generation_seconds_sum": null,
+    "inference_fingerprint": "f735f68db358eb9f67cf614550766641a5b2a84ed56005d82394bf804abc4b12",
+    "predictions_sha256": "bbb97d1850ab5f37ceeff38ffcd1eee97649a00b825f5a13b804f171e40e8a62",
+    "reference_labels_loaded": false,
+    "seconds": 153.8,
+    "started_at": "2026-12-25T10:39:52Z"
+  },
+  "scored_at": "2026-12-25T10:44:14Z",
+  "split": "test"
+}

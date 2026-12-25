@@ -1,0 +1,13 @@
+aggregate,matching,f1
+micro,strict,0.9522
+micro,overlap,0.9635
+macro,strict,0.9625
+macro,overlap,0.9718
+COMPANY,strict,0.9095
+COMPANY,overlap,0.9286
+PERSON,strict,0.9859
+PERSON,overlap,0.993
+LOCATION,strict,0.9645
+LOCATION,overlap,0.9738
+MONEY,strict,0.9899
+MONEY,overlap,0.992

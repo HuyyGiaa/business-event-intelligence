@@ -1,0 +1,274 @@
+{
+  "article_any_failure_rate": 0.0,
+  "article_failure_rate": 0.0,
+  "article_status": {
+    "ok": 115
+  },
+  "articles": 115,
+  "bootstrap": {
+    "overlap_micro_f1": {
+      "ci95": [
+        0.7832,
+        0.8399
+      ],
+      "point": 0.8127,
+      "resamples": 2000,
+      "seed": 318,
+      "units": 110
+    },
+    "strict_micro_f1": {
+      "ci95": [
+        0.7644,
+        0.8216
+      ],
+      "point": 0.7934,
+      "resamples": 2000,
+      "seed": 318,
+      "units": 110
+    },
+    "unit": "leakage_group"
+  },
+  "boundary_errors": {
+    "missing_by_category": {
+      "boundary": 60,
+      "label": 3,
+      "label_and_boundary": 16,
+      "no_overlap": 923
+    },
+    "overlap_matched_not_strict": 56,
+    "spurious_by_category": {
+      "boundary": 56,
+      "label": 3,
+      "label_and_boundary": 16,
+      "no_overlap": 117
+    }
+  },
+  "by_entity_density": {
+    "<4.803": {
+      "articles": 41,
+      "f1": 0.8422,
+      "fn": 111,
+      "fp": 31,
+      "precision": 0.9244,
+      "recall": 0.7735,
+      "tp": 379
+    },
+    ">=9.605": {
+      "articles": 36,
+      "f1": 0.774,
+      "fn": 519,
+      "fp": 92,
+      "precision": 0.9192,
+      "recall": 0.6684,
+      "tp": 1046
+    },
+    "[4.803,9.605)": {
+      "articles": 38,
+      "f1": 0.7972,
+      "fn": 372,
+      "fp": 69,
+      "precision": 0.9263,
+      "recall": 0.6998,
+      "tp": 867
+    }
+  },
+  "by_length": {
+    "<3021": {
+      "articles": 39,
+      "f1": 0.8055,
+      "fn": 238,
+      "fp": 72,
+      "precision": 0.8992,
+      "recall": 0.7295,
+      "tp": 642
+    },
+    ">=4736": {
+      "articles": 38,
+      "f1": 0.8267,
+      "fn": 356,
+      "fp": 59,
+      "precision": 0.9438,
+      "recall": 0.7355,
+      "tp": 990
+    },
+    "[3021,4736)": {
+      "articles": 38,
+      "f1": 0.7378,
+      "fn": 408,
+      "fp": 61,
+      "precision": 0.9154,
+      "recall": 0.618,
+      "tp": 660
+    }
+  },
+  "by_source": {
+    "baodautu": {
+      "articles": 23,
+      "f1": 0.827,
+      "fn": 156,
+      "fp": 34,
+      "precision": 0.9303,
+      "recall": 0.7443,
+      "tp": 454
+    },
+    "cafef": {
+      "articles": 23,
+      "f1": 0.788,
+      "fn": 280,
+      "fp": 67,
+      "precision": 0.9059,
+      "recall": 0.6973,
+      "tp": 645
+    },
+    "thoibaonganhang": {
+      "articles": 23,
+      "f1": 0.7911,
+      "fn": 173,
+      "fp": 24,
+      "precision": 0.9395,
+      "recall": 0.6832,
+      "tp": 373
+    },
+    "tuoitre": {
+      "articles": 23,
+      "f1": 0.7875,
+      "fn": 151,
+      "fp": 32,
+      "precision": 0.9137,
+      "recall": 0.6918,
+      "tp": 339
+    },
+    "vnexpress": {
+      "articles": 23,
+      "f1": 0.7764,
+      "fn": 242,
+      "fp": 35,
+      "precision": 0.9322,
+      "recall": 0.6653,
+      "tp": 481
+    }
+  },
+  "duplicate_entities_removed": 4,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "A08",
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "invalid_items": 0,
+  "label_conflicts_removed": 0,
+  "label_confusion_exact_span": {
+    "COMPANY": {
+      "LOCATION": 2
+    },
+    "LOCATION": {
+      "COMPANY": 1
+    },
+    "MONEY": {},
+    "PERSON": {}
+  },
+  "macro_labels": [
+    "COMPANY",
+    "PERSON",
+    "LOCATION",
+    "MONEY"
+  ],
+  "model_items_returned": 1508,
+  "overlap_conflicts_removed": 97,
+  "overlap_macro_f1": 0.8237,
+  "overlap_micro": {
+    "f1": 0.8127,
+    "fn": 946,
+    "fp": 136,
+    "precision": 0.9452,
+    "recall": 0.7128,
+    "tp": 2348
+  },
+  "overlap_per_label": {
+    "COMPANY": {
+      "f1": 0.7879,
+      "fn": 334,
+      "fp": 73,
+      "precision": 0.9119,
+      "recall": 0.6936,
+      "support": 1090,
+      "tp": 756
+    },
+    "LOCATION": {
+      "f1": 0.7985,
+      "fn": 392,
+      "fp": 46,
+      "precision": 0.9497,
+      "recall": 0.6889,
+      "support": 1260,
+      "tp": 868
+    },
+    "MONEY": {
+      "f1": 0.8955,
+      "fn": 90,
+      "fp": 9,
+      "precision": 0.9792,
+      "recall": 0.8249,
+      "support": 514,
+      "tp": 424
+    },
+    "PERSON": {
+      "f1": 0.813,
+      "fn": 130,
+      "fp": 8,
+      "precision": 0.974,
+      "recall": 0.6977,
+      "support": 430,
+      "tp": 300
+    }
+  },
+  "primary_metric": "strict_micro_f1",
+  "reference_status": "preliminary scores against LLM-generated reference annotations, not human-verified gold",
+  "scored_at": "2026-12-25T10:44:14Z",
+  "split": "test",
+  "strict_macro_f1": 0.8064,
+  "strict_micro": {
+    "f1": 0.7934,
+    "fn": 1002,
+    "fp": 192,
+    "precision": 0.9227,
+    "recall": 0.6958,
+    "tp": 2292
+  },
+  "strict_per_label": {
+    "COMPANY": {
+      "f1": 0.7598,
+      "fn": 361,
+      "fp": 100,
+      "precision": 0.8794,
+      "recall": 0.6688,
+      "support": 1090,
+      "tp": 729
+    },
+    "LOCATION": {
+      "f1": 0.7801,
+      "fn": 412,
+      "fp": 66,
+      "precision": 0.9278,
+      "recall": 0.673,
+      "support": 1260,
+      "tp": 848
+    },
+    "MONEY": {
+      "f1": 0.8891,
+      "fn": 93,
+      "fp": 12,
+      "precision": 0.9723,
+      "recall": 0.8191,
+      "support": 514,
+      "tp": 421
+    },
+    "PERSON": {
+      "f1": 0.7967,
+      "fn": 136,
+      "fp": 14,
+      "precision": 0.9545,
+      "recall": 0.6837,
+      "support": 430,
+      "tp": 294
+    }
+  },
+  "ungrounded_entities": 9
+}

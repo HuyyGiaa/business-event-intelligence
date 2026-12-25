@@ -1,0 +1,25 @@
+{
+  "articles": 115,
+  "chunks": 129,
+  "data_source": "test-bundle",
+  "device": "cuda",
+  "ended_at": "2026-12-25T10:42:25Z",
+  "engine": {
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "engine": "vllm",
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "torch_cuda": "13.0",
+    "torch_version": "2.14.0+cu130",
+    "vllm_version": "0.35.0"
+  },
+  "experiment_id": "A08",
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "generation_seconds_sum": null,
+  "inference_fingerprint": "f735f68db358eb9f67cf614550766641a5b2a84ed56005d82394bf804abc4b12",
+  "predictions_sha256": "bbb97d1850ab5f37ceeff38ffcd1eee97649a00b825f5a13b804f171e40e8a62",
+  "reference_labels_loaded": false,
+  "seconds": 153.8,
+  "started_at": "2026-12-25T10:39:52Z"
+}

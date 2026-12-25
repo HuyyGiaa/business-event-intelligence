@@ -1,0 +1,91 @@
+{
+  "approach": "supervised span-based NER",
+  "architecture": "GLiNER multi v2.1 fine-tuned on Train (same checkpoint and prompts as A05)",
+  "comparable": true,
+  "cost": {
+    "per_1000_articles_usd": 0.0092,
+    "per_1000_basis": "mean measured per-article wall time (one article at a time) x hourly price"
+  },
+  "dev": {
+    "COMPANY_f1": 0.9283,
+    "LOCATION_f1": 0.9779,
+    "MONEY_f1": 0.9919,
+    "PERSON_f1": 0.9802,
+    "fn": 104,
+    "fp": 138,
+    "overlap_macro_f1": 0.9735,
+    "overlap_micro_f1": 0.9676,
+    "strict_macro_f1": 0.9696,
+    "strict_macro_precision": 0.965,
+    "strict_macro_recall": 0.9742,
+    "strict_micro_f1": 0.9637,
+    "strict_micro_f1_ci_high": 0.973,
+    "strict_micro_f1_ci_low": 0.9534,
+    "strict_micro_precision": 0.9588,
+    "strict_micro_recall": 0.9686,
+    "tp": 3210
+  },
+  "dev_articles": 115,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "A06",
+  "experiment_name": "gliner_finetuned",
+  "kind": "full",
+  "latency": {
+    "definition": "per-article wall time, one article at a time",
+    "max_s": 0.19501,
+    "mean_s": 0.07199,
+    "measured": true,
+    "n": 115,
+    "p50_s": 0.0664,
+    "p95_s": 0.14067,
+    "throughput_per_s": 13.8917,
+    "total_s": 8.278,
+    "unit": "article"
+  },
+  "measured_vs_estimated": "every number in this file is measured in this run",
+  "model": {
+    "checkpoint": {
+      "files_sha256": {
+        "gliner_config.json": "e25f61d91620df84aae8076811ee592e926e94d341b82e7bc1be359718f83017",
+        "model.safetensors": "2100142f31627531497850659dcb3821c99d5e71c08a8e01a98e4b11ef32a199"
+      },
+      "repo": "urchade/gliner_multi-v2.1",
+      "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+      "verified": true
+    },
+    "encoder": "microsoft/mdeberta-v3-base",
+    "max_len_words": 384,
+    "max_width_words": 12,
+    "repo": "urchade/gliner_multi-v2.1",
+    "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+    "threshold": 0.5,
+    "total_parameters": 288949504,
+    "trainable_parameters": 288949504
+  },
+  "run_id": "20261225T091335Z-s2-7a45f4f5-full",
+  "split": "dev",
+  "status": "completed",
+  "train_articles": 920,
+  "training": {
+    "best_checkpoint": "checkpoints/best.pt",
+    "best_dev_score": 0.9635,
+    "best_epoch": 6,
+    "early_stopping": {
+      "bad_epochs": 3,
+      "patience": 3,
+      "stopped_early": true
+    },
+    "epochs_run": 9,
+    "global_steps": 6345,
+    "max_steps_cap": null,
+    "peak_gpu_allocated_gib": 9.836,
+    "peak_gpu_reserved_gib": 13.604,
+    "resumed": false,
+    "selection_metric": "strict_micro_f1",
+    "total_parameters": 288949504,
+    "trainable_parameters": 288949504,
+    "training_cost_note": "measured training time x configured hourly price",
+    "training_cost_usd": 0.2311,
+    "training_seconds_measured": 1804.9
+  }
+}

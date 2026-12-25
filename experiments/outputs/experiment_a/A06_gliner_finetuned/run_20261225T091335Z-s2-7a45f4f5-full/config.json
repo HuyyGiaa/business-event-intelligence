@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "7a45f4f54bf65443e94a10e252c8506ca84edf9e4d104eb946b4464a04fd5c61",
+    "seed_override": {
+      "configured": 319,
+      "source": "SE363_SEED",
+      "used": 2
+    },
+    "source": "experiments/experiment_a/configs/a06_gliner_finetuned.toml"
+  },
+  "adapter": {
+    "overlap_words": 32,
+    "segmenter": "regex"
+  },
+  "experiment": {
+    "approach": "supervised span-based NER",
+    "architecture": "GLiNER multi v2.1 fine-tuned on Train (same checkpoint and prompts as A05)",
+    "display_name": "GLiNER fine-tuned",
+    "id": "A06",
+    "name": "gliner_finetuned",
+    "research_question": "How much does supervised fine-tuning add to the span-based model, and how does span-based compare with token-based (A02-A04)?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "inference": {
+    "eval_batch_size": 8,
+    "flat_ner": true,
+    "threshold": 0.5
+  },
+  "labels": {
+    "prompts": {
+      "COMPANY": "company",
+      "LOCATION": "location",
+      "MONEY": "monetary amount",
+      "PERSON": "person"
+    }
+  },
+  "model": {
+    "license": "apache-2.0",
+    "repo": "urchade/gliner_multi-v2.1",
+    "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+  },
+  "training": {
+    "batch_size": 8,
+    "bf16": true,
+    "epochs": 10,
+    "grad_accum": 1,
+    "head_lr": 5e-05,
+    "lr": 1e-05,
+    "max_grad_norm": 1.0,
+    "patience": 3,
+    "seed": 2,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01
+  }
+}

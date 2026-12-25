@@ -1,0 +1,332 @@
+{
+  "code": {
+    "git": {
+      "dirty_paths": 13,
+      "note": null,
+      "revision": "4545bf7d39263b5bd8d3d20685fd359d9c0a10f8"
+    },
+    "source_tree_sha256": "6d41d28332173af4200709a50167bf75cd4af63184d1cf68432ffa65d6003534"
+  },
+  "evaluation": {
+    "config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+    "config_sha256": "77b51023f099256a1e7b11549d90a8da2a946913b7838722f1a6b4ec118a2c27",
+    "version": "phase3.18-eval-v3"
+  },
+  "experiments": {
+    "A00": {
+      "generation": {
+        "inference_fingerprint": "0fcb2d17f831785457cfdfa26b133ceab14b14b367f910bda3615bdd561f3c7f",
+        "model": {
+          "files": {
+            "config.json": "gitsha1:e49eccdc32f36da9c09cfa0e737084f9e0105e5e",
+            "generation_config.json": "gitsha1:20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "merges.txt": "gitsha1:31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "model-00001-of-00003.safetensors": "sha256:328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+            "model-00002-of-00003.safetensors": "sha256:6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+            "model-00003-of-00003.safetensors": "sha256:e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+            "model.safetensors.index.json": "gitsha1:95c0a0059df040d75dc6c396b174382cf61d2f91",
+            "tokenizer.json": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "gitsha1:417d038a63fa3de29cfde265caedae14d1a58d92",
+            "vocab.json": "gitsha1:4783fe10ac3adce15ac8f358ef5462739852c569"
+          },
+          "repo": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "prompt_a0_sha256": "66a8e671d144d55c08ef3a04845ca71fab533325c180c99fb2ea05e69094f701",
+        "source_config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+        "source_config_sha256": "77b51023f099256a1e7b11549d90a8da2a946913b7838722f1a6b4ec118a2c27"
+      },
+      "run": {
+        "config_resolved_sha256": "1427acfc9faf6c2045a544860f517697952b56a42646bb23eab93441adc90f28",
+        "dev_strict_micro_f1": 0.5004,
+        "model": {
+          "license": "apache-2.0",
+          "repo": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full",
+        "run_id": "20261224T110952Z-nos-1427acfc-full",
+        "run_sha256sums": "04ade23c120d6a34a02bba8593a3c8257536bb3b4c0ac3b054273bc191efc9c1",
+        "seed": null,
+        "status": "imported"
+      }
+    },
+    "A01": {
+      "artifact": {
+        "artifact_dir": "experiments/model_artifacts/experiment_a/A01_bilstm_crf/20261225T091654Z-s2-8074e52c-full",
+        "sha256sums": "03b395e8600ef6a0e0b4a5950d8d0388f7006ba6ff81a7578b589dcb71cbdba2",
+        "verifications_passed": [
+          "reload_cpu_20261225T164933.json",
+          "reload_cuda_20261225T094725.json"
+        ],
+        "weights_sha256": "e4dca687c7b44a9048dc1a2af71ba524a17a53cd602e693b08c6ea9acee741c7"
+      },
+      "run": {
+        "config_resolved_sha256": "8074e52cfa5e7ff8670298389a3f8793628fa887e9289cccae0e190559a8b44d",
+        "dev_strict_micro_f1": 0.8709,
+        "model": {
+          "dropout": 0.5,
+          "embedding_dim": 200,
+          "hidden_size": 256,
+          "min_freq": 2,
+          "num_layers": 1,
+          "word_dropout": 0.05
+        },
+        "run_dir": "experiments/outputs/experiment_a/A01_bilstm_crf/run_20261225T091654Z-s2-8074e52c-full",
+        "run_id": "20261225T091654Z-s2-8074e52c-full",
+        "run_sha256sums": "2085c2ab0c433b5f09e560d9f792ea259f929fa9128027ac07da8fd5e17f4c6f",
+        "seed": 2,
+        "status": "completed"
+      }
+    },
+    "A02": {
+      "artifact": {
+        "artifact_dir": "experiments/model_artifacts/experiment_a/A02_phobert_softmax/20261225T093246Z-s2-bcee54f3-full",
+        "sha256sums": "591955f606ad8727396ffa22696ecd07fe0fdb6cece9ce060ff6c9d3cbeebbdd",
+        "verifications_passed": [
+          "reload_cpu_20261225T164458.json",
+          "reload_cuda_20261225T093609.json"
+        ],
+        "weights_sha256": "b8c5acbea42cca82556e5f9d3a4bda6109e62047eda22ee618599f358e3dc88c"
+      },
+      "run": {
+        "config_resolved_sha256": "bcee54f30f8ffa16336cd17cafe0d473f0bab5dafb4efcabb39445914509f31a",
+        "dev_strict_micro_f1": 0.9554,
+        "model": {
+          "dropout": 0.1,
+          "head": "softmax",
+          "license": "mit (model card); repository gated on Hugging Face: accept the terms and log in",
+          "pretrained": true,
+          "repo": "vinai/phobert-base",
+          "revision": "ce23bbd954438fd5299906435183a8f9c93d009a"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261225T093246Z-s2-bcee54f3-full",
+        "run_id": "20261225T093246Z-s2-bcee54f3-full",
+        "run_sha256sums": "cd964fc90c7a705e7579a264f7df4a53631f30bca479a3d272cac608c15da677",
+        "seed": 2,
+        "status": "completed"
+      }
+    },
+    "A03": {
+      "artifact": {
+        "artifact_dir": "experiments/model_artifacts/experiment_a/A03_phobert_crf/20261225T091332Z-s2-0767f0e9-full",
+        "sha256sums": "d8d97a1b19f1475ad7d07f731f53a5f33df2b3765f93e834e75fbd9586ef352e",
+        "verifications_passed": [
+          "reload_cpu_20261225T164059.json",
+          "reload_cuda_20261225T093123.json"
+        ],
+        "weights_sha256": "fa347acf211c5b3383163e6eb165fa429f1b668baf1a4aec1e69f275a44358e4"
+      },
+      "run": {
+        "config_resolved_sha256": "0767f0e9c961cc5c2bd8ce1d4ed380823a45405ff8f7b399ed8d083ca1a35c64",
+        "dev_strict_micro_f1": 0.963,
+        "model": {
+          "dropout": 0.1,
+          "head": "crf",
+          "license": "mit (model card); repository gated on Hugging Face: accept the terms and log in",
+          "pretrained": true,
+          "repo": "vinai/phobert-base",
+          "revision": "ce23bbd954438fd5299906435183a8f9c93d009a"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A03_phobert_crf/run_20261225T091332Z-s2-0767f0e9-full",
+        "run_id": "20261225T091332Z-s2-0767f0e9-full",
+        "run_sha256sums": "57cb48f85af82a0798c67dac76ecc4c757ae3e30edfd0882f87e5bdf41a44c8f",
+        "seed": 2,
+        "status": "completed"
+      }
+    },
+    "A04": {
+      "artifact": {
+        "artifact_dir": "experiments/model_artifacts/experiment_a/A04_xlmr_softmax/20261225T093735Z-s2-5e167ff9-full",
+        "sha256sums": "110a8d4945c208a7022227fba64f8673a7204a79fd7e10e8c162c1c6215a7958",
+        "verifications_passed": [
+          "reload_cpu_20261225T165940.json",
+          "reload_cuda_20261225T094510.json"
+        ],
+        "weights_sha256": "6defd8a0622ad54c618bfcdb7a82fca1e82ab7dbb7bc08f3db4e7b0c61636703"
+      },
+      "run": {
+        "config_resolved_sha256": "5e167ff9d6c01e82fa6dd1c6e3032ce9b3a028e5f225ba53203f79674f844e16",
+        "dev_strict_micro_f1": 0.9522,
+        "model": {
+          "dropout": 0.1,
+          "head": "softmax",
+          "license": "mit",
+          "pretrained": true,
+          "repo": "FacebookAI/xlm-roberta-base",
+          "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A04_xlmr_softmax/run_20261225T093735Z-s2-5e167ff9-full",
+        "run_id": "20261225T093735Z-s2-5e167ff9-full",
+        "run_sha256sums": "f701e8c16ab576318070b78195c50acc2869a64dc0a20ed26d4015198f8054e5",
+        "seed": 2,
+        "status": "completed"
+      }
+    },
+    "A05": {
+      "pretrained": {
+        "repo": "urchade/gliner_multi-v2.1",
+        "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+      },
+      "run": {
+        "config_resolved_sha256": "e07fc2127df51eecde605789cf689bb24f227c284c234361d561ad7290e87d9b",
+        "dev_strict_micro_f1": 0.6509,
+        "model": {
+          "license": "apache-2.0",
+          "repo": "urchade/gliner_multi-v2.1",
+          "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A05_gliner_zero_shot/run_20261224T150523Z-nos-e07fc212-full",
+        "run_id": "20261224T150523Z-nos-e07fc212-full",
+        "run_sha256sums": "7a6970da80e490c9020fb0021fb71fb1f8507ebb7744d4e8d80b20411df36510",
+        "seed": null,
+        "status": "completed"
+      }
+    },
+    "A06": {
+      "artifact": {
+        "artifact_dir": "experiments/model_artifacts/experiment_a/A06_gliner_finetuned/20261225T091335Z-s2-7a45f4f5-full",
+        "sha256sums": "101f9e6edfe95007141a319779c3caa8e2a26e2199ec5ab1043169392064f8d3",
+        "verifications_passed": [
+          "reload_cpu_20261225T172932.json"
+        ],
+        "weights_sha256": "b2842e907edb97e7e7252578a86148a71c8f825663f266eef54f6ca68b4b588f"
+      },
+      "run": {
+        "config_resolved_sha256": "7a45f4f54bf65443e94a10e252c8506ca84edf9e4d104eb946b4464a04fd5c61",
+        "dev_strict_micro_f1": 0.9637,
+        "model": {
+          "license": "apache-2.0",
+          "repo": "urchade/gliner_multi-v2.1",
+          "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A06_gliner_finetuned/run_20261225T091335Z-s2-7a45f4f5-full",
+        "run_id": "20261225T091335Z-s2-7a45f4f5-full",
+        "run_sha256sums": "88b6f0bdfaa91abcf14ccabbb9cf969910346a08f23299d926b5cc6d2ff121a7",
+        "seed": 2,
+        "status": "completed"
+      }
+    },
+    "A07": {
+      "generation": {
+        "inference_fingerprint": "3218ae77901e899fc32317987b2e5e1ee62e0954fc4307e2e6029cf1b157fc15",
+        "model": {
+          "files": {
+            "config.json": "gitsha1:e49eccdc32f36da9c09cfa0e737084f9e0105e5e",
+            "generation_config.json": "gitsha1:20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+            "merges.txt": "gitsha1:31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+            "model-00001-of-00003.safetensors": "sha256:328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+            "model-00002-of-00003.safetensors": "sha256:6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+            "model-00003-of-00003.safetensors": "sha256:e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+            "model.safetensors.index.json": "gitsha1:95c0a0059df040d75dc6c396b174382cf61d2f91",
+            "tokenizer.json": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "gitsha1:417d038a63fa3de29cfde265caedae14d1a58d92",
+            "vocab.json": "gitsha1:4783fe10ac3adce15ac8f358ef5462739852c569"
+          },
+          "repo": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "prompt_a0_sha256": "901e593b8b44cd39a9be371c95f048eb1939dccd97bec78ea7ba64d36b6e4d20",
+        "source_config": "experiments/outputs/experiment_a/A07_qwen3_few_shot/run_20261224T142407Z-s318-48c84cb4-full/inputs/baseline_config.toml",
+        "source_config_sha256": "639e97eead9efefc947ffcc722d97da022c80387fe18f9e6352e9cadbf3cb354"
+      },
+      "run": {
+        "config_resolved_sha256": "48c84cb4d56c0ea26d5e8c50c2c3dadd6433adbce70b91967d88163f0679bfba",
+        "dev_strict_micro_f1": 0.5492,
+        "model": {
+          "license": "apache-2.0",
+          "repo": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A07_qwen3_few_shot/run_20261224T142407Z-s318-48c84cb4-full",
+        "run_id": "20261224T142407Z-s318-48c84cb4-full",
+        "run_sha256sums": "b5417bb3d5d238ed30749962684fd54df2226b5bfd392c76d9d27c69dd0ff15d",
+        "seed": 318,
+        "status": "completed"
+      }
+    },
+    "A08": {
+      "artifact": {
+        "artifact_dir": "experiments/model_artifacts/experiment_a/A08_qwen3_lora/20261224T143632Z-s319-24767fe6-full",
+        "sha256sums": "c1c236576ef58607a0c16b3b9418233f612fc3e36d60d694bf96cf70b5394b9c",
+        "verifications_passed": [
+          "reload_cpu_20261225T091908.json"
+        ],
+        "weights_sha256": "9d7be4424fbbd46422836707d63910b068aa4dd754eb7535066e9dfb3af1aac9"
+      },
+      "generation": {
+        "inference_fingerprint": "f735f68db358eb9f67cf614550766641a5b2a84ed56005d82394bf804abc4b12",
+        "model": {
+          "files": {
+            "config.json": "sha256:018c1e6633388c34ced1dfb2c1af6892340bfa07665b1d6d944e67815d88ffe8",
+            "generation_config.json": "sha256:2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "merges.txt": "sha256:8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "model.safetensors": "sha256:74aee65335ceb41a5cd9bf9aef264d6ec9f10c7b15365d17ad57c85b514aba35",
+            "tokenizer.json": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "sha256:d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "sha256:ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          },
+          "repo": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "prompt_a0_sha256": "66a8e671d144d55c08ef3a04845ca71fab533325c180c99fb2ea05e69094f701",
+        "source_config": "experiments/outputs/experiment_a/A08_qwen3_lora/run_20261224T143632Z-s319-24767fe6-full/inputs/baseline_config.toml",
+        "source_config_sha256": "f69654aeb4bfd4c8cf50d6b6d9581454bc3827c23b20f98581d65a3b18bf7a73"
+      },
+      "run": {
+        "config_resolved_sha256": "24767fe6a24d4be3d360354256073359f1bc194c23531e11e5f410fa341a127f",
+        "dev_strict_micro_f1": 0.8013,
+        "model": {
+          "license": "apache-2.0",
+          "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+          "quantization": "nf4",
+          "repo": "Qwen/Qwen3-4B",
+          "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "run_dir": "experiments/outputs/experiment_a/A08_qwen3_lora/run_20261224T143632Z-s319-24767fe6-full",
+        "run_id": "20261224T143632Z-s319-24767fe6-full",
+        "run_sha256sums": "7155ad370cf1ef986ab260ed0b39f2478d6bec307f4ac98a1df37c34c3c3b8f8",
+        "seed": 319,
+        "status": "completed"
+      }
+    }
+  },
+  "frozen_at": "2026-12-25T10:30:53Z",
+  "kind": "se363-experiment-a-frozen-evaluation-manifest",
+  "model_selection": {
+    "champion": {
+      "dev_strict_macro_f1": 0.9696,
+      "dev_strict_micro_f1": 0.9637,
+      "dev_strict_micro_f1_ci": [
+        0.9534,
+        0.973
+      ],
+      "experiment": "GLiNER fine-tuned",
+      "experiment_id": "A06",
+      "run_id": "20261225T091335Z-s2-7a45f4f5-full"
+    },
+    "report": "experiments/outputs/experiment_a/_final/model_selection_report.json",
+    "report_sha256": "9ac09b8e35e4b4048583257c8c426e2485b16d250555c6910b0f2dc6ca8d9837",
+    "runner_up": {
+      "dev_strict_macro_f1": 0.9683,
+      "dev_strict_micro_f1": 0.963,
+      "dev_strict_micro_f1_ci": [
+        0.9509,
+        0.9731
+      ],
+      "experiment": "PhoBERT-CRF",
+      "experiment_id": "A03",
+      "run_id": "20261225T091332Z-s2-0767f0e9-full"
+    }
+  },
+  "official_runs_policy": "seed-2 retraining runs are official for A01-A04 and A06; the seed-319 runs are kept as historical; A00, A05, A07, A08 keep their Dev runs",
+  "reference_label_status": "LLM-generated reference annotations (prelabels), not independently human-verified gold",
+  "rule": "written once after Dev-based model selection; Test is evaluated only with these models",
+  "test_articles": 115,
+  "test_split": {
+    "annotations.jsonl": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8",
+    "articles.jsonl": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b",
+    "split_manifest.json": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764",
+    "test.jsonl": "67b463b802333d6cefecfdd21b3d79361a7f3da55abb450c4dbffea8e4d270d3"
+  }
+}

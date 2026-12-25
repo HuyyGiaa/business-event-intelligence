@@ -1,0 +1,7 @@
+experiment,training_seconds
+BiLSTM-CRF,1694.915
+PhoBERT-softmax,135.381
+PhoBERT-CRF,974.789
+XLM-R-softmax,330.328
+GLiNER fine-tuned,1804.9
+Qwen3-4B QLoRA,4462.794

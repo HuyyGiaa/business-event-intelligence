@@ -1,0 +1,77 @@
+{
+  "dev_vs_test": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/dev_vs_test_f1.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/dev_vs_test_f1.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/dev_vs_test_f1.svg"
+  },
+  "inference_latency_comparison": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/inference_latency_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/inference_latency_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/inference_latency_comparison.svg"
+  },
+  "parameter_count_comparison": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/parameter_count_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/parameter_count_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/parameter_count_comparison.svg"
+  },
+  "per_label": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/per_label_f1_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/per_label_f1_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/per_label_f1_comparison.svg"
+  },
+  "prf": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/precision_recall_f1_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/precision_recall_f1_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/precision_recall_f1_comparison.svg"
+  },
+  "quality_cost_tradeoff": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/quality_cost_tradeoff.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/quality_cost_tradeoff.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/quality_cost_tradeoff.svg"
+  },
+  "quality_latency_tradeoff": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/quality_latency_tradeoff.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/quality_latency_tradeoff.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/quality_latency_tradeoff.svg"
+  },
+  "seed_comparison": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/seed_comparison_f1.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/seed_comparison_f1.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/seed_comparison_f1.svg"
+  },
+  "strict_macro_f1_comparison": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_macro_f1_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_macro_f1_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_macro_f1_comparison.svg"
+  },
+  "strict_micro_f1": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_micro_f1_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_micro_f1_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_micro_f1_comparison.svg"
+  },
+  "strict_vs_overlap": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_vs_overlap_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_vs_overlap_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/strict_vs_overlap_comparison.svg"
+  },
+  "test_per_label": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/test_per_label_f1.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/test_per_label_f1.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/test_per_label_f1.svg"
+  },
+  "test_prf": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/test_precision_recall_f1.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/test_precision_recall_f1.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/test_precision_recall_f1.svg"
+  },
+  "training_curves": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/training_loss_dev_f1_curves.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/training_loss_dev_f1_curves.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/training_loss_dev_f1_curves.svg"
+  },
+  "training_time_comparison": {
+    "csv": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/training_time_comparison.csv",
+    "png": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/training_time_comparison.png",
+    "svg": "experiments/outputs/experiment_a/A09_model_comparison/run_20261225T132325Z-nos-374a1980-full/figures/training_time_comparison.svg"
+  }
+}

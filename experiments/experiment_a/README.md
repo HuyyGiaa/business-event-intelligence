@@ -1,9 +1,34 @@
 # Experiment A: Business NER (A00–A09)
 
+## Status: COMPLETE (2026-12-25)
+
+| Item | State |
+|---|---|
+| Methods | 9 methods, A00–A08: Qwen3-4B zero-shot, BiLSTM-CRF, PhoBERT-softmax, PhoBERT-CRF, XLM-R-softmax, GLiNER zero-shot, GLiNER fine-tuned, Qwen3-4B few-shot, Qwen3-4B QLoRA |
+| Comparison | A09 Model Comparison (15 sections, every figure with its CSV) |
+| Selected Model | **A06 GLiNER fine-tuned**: highest Dev strict micro F1 under the pre-registered rule (Dev 0.9637, Test 0.9638) |
+| Alternative Model | **A03 PhoBERT-CRF**: practically equivalent within this experiment (Dev 0.9630, Test 0.9539) |
+| Selection | Decided on Dev before Test; frozen evaluation manifest written before any Test prediction |
+| Dev/Test results | All 9 methods, in `docs/EXPERIMENT_A_FINAL_REPORT_vi.md` (sections 8 and 9) |
+| Model artifacts | Preserved locally under `experiments/model_artifacts/experiment_a/` (gitignored, checksummed, reload-verified) |
+| GPU cost | 5.23 USD on Vast.ai in total (final campaign 1.80 USD); no instance left running |
+| Deferred | Comparative Error Analysis, after Experiment B; all predictions and error records are kept locally for it |
+
+The code and JSON keep the keys `champion` / `runner_up` for the Selected / Alternative Model, so that the frozen
+files stay unchanged. Most reference annotations are LLM prelabels that have not been fully verified by human experts.
+
+| Report | Location |
+|---|---|
+| Final report | `docs/EXPERIMENT_A_FINAL_REPORT_vi.md` |
+| Model Selection Report | `docs/EXPERIMENT_A_MODEL_SELECTION_REPORT_vi.md` |
+
+## Overview
+
 The task is Business NER over `title` and `clean_content`, with four labels: `COMPANY`, `PERSON`, `LOCATION` and `MONEY`.
 
 - **Canonical output:** `{field, start, end, text, label}`, using zero-based, half-open character offsets.
-- **Data:** split v1, Train 920 / Dev 115. Test is locked: neither its text nor its labels are ever read.
+- **Data:** split v1, Train 920 / Dev 115 / Test 115. Test stayed locked until the frozen evaluation manifest was
+  written; after that only the `test-*` commands read it, and Test labels are read only by the local `test-score`.
 - **Metric:** strict entity-level micro F1, computed with eval-v3. The code reuses
   `se363_baseline.evaluation.evaluate_a0` from `experiments/initial_baseline` unchanged.
 

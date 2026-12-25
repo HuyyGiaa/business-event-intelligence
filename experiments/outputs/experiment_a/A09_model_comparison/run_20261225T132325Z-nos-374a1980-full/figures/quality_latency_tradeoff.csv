@@ -1,0 +1,10 @@
+experiment,latency_p50_s,strict_micro_f1,latency_definition
+Qwen3-4B zero-shot,12.9722,0.5004,"per-article sum of vLLM request latencies (queue-inclusive, batched)"
+BiLSTM-CRF,0.08108,0.8709,"per-article wall time, one article at a time"
+PhoBERT-softmax,0.01306,0.9554,"per-article wall time, one article at a time"
+PhoBERT-CRF,0.03906,0.963,"per-article wall time, one article at a time"
+XLM-R-softmax,0.01915,0.9522,"per-article wall time, one article at a time"
+GLiNER zero-shot,0.07336,0.6509,"per-article wall time, one article at a time"
+GLiNER fine-tuned,0.0664,0.9637,"per-article wall time, one article at a time"
+Qwen3-4B few-shot,19.0148,0.5492,"per-article sum of vLLM request latencies (queue-inclusive, batched)"
+Qwen3-4B QLoRA,13.5615,0.8013,"per-article sum of vLLM request latencies (queue-inclusive, batched)"

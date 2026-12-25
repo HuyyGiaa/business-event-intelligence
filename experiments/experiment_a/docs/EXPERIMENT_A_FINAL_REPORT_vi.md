@@ -18,17 +18,35 @@
 
 ## 1. Tóm tắt
 
-- **Champion: A06 GLiNER fine-tuned.** Mô hình được chọn **trên Dev, trước khi mở Test**, theo quy tắc đã chốt từ trước.
-  - Dev: strict micro F1 0,9637 (CI 95% 0,953–0,973).
-  - Test: 0,9638 (CI 0,952–0,974). Test cũng là điểm cao nhất trong 9 mô hình.
-- **Runner-up: A03 PhoBERT-CRF.** Dev 0,9630, Test 0,9539.
-  - Chênh lệch với A06 trên Dev là 0,0007, nhỏ hơn nhiều so với độ rộng CI. Thứ tự giữa A06, A03, A02 và A04
-    **không tách biệt được về thống kê** trên cả Dev lẫn Test.
-- **Nhóm encoder fine-tune** (A02, A03, A04, A06) đạt 0,952–0,964 trên cả hai tập. Nhóm này hơn BiLSTM-CRF khoảng
-  0,09 F1 và hơn Qwen3-4B QLoRA khoảng 0,16 F1.
-- **Dev và Test khớp nhau:** chênh lệch giữa hai tập của các mô hình train nằm trong khoảng ±0,01. Không có dấu hiệu
-  overfit Dev.
-- **Seed 2 so với seed 319:** F1 Dev của năm mô hình train lại thay đổi tối đa 0,0035. Kết luận ở trên không đổi.
+**Mục tiêu.** Experiment A thực nghiệm, đánh giá và so sánh các phương pháp Business NER thuộc năm họ khác nhau:
+BiLSTM-CRF (DL truyền thống), PhoBERT và XLM-R (encoder Transformer), GLiNER (span-based) và Qwen3-4B (LLM sinh).
+Mọi phương pháp dùng cùng split, cùng bộ tham chiếu và cùng evaluator. Giá trị chính của thực nghiệm nằm ở các phát
+hiện từ so sánh; việc chọn một mô hình cho giai đoạn sau là hệ quả của quy tắc chọn đặt trước.
+
+**Phát hiện chính**
+- **Fine-tune trên dữ liệu trong miền là yếu tố quyết định.** Bốn mô hình encoder/span fine-tune (A02, A03, A04, A06)
+  đạt 0,952–0,964 strict micro F1 trên cả Dev lẫn Test. Cùng một kiến trúc nhưng không fine-tune thì thấp hơn nhiều:
+  GLiNER zero-shot 0,65 so với fine-tuned 0,96.
+- **Trong nhóm fine-tune, các kiến trúc cho kết quả xấp xỉ nhau.** Chênh lệch giữa A02, A03, A04 và A06 không vượt
+  quá 0,012 F1, CI bootstrap chồng lấn, và thứ tự đổi giữa Dev với Test. Báo cáo **không** khẳng định kiến trúc nào
+  trong nhóm này vượt trội; chưa có kiểm định thống kê ghép cặp.
+- **BiLSTM-CRF** thấp hơn nhóm fine-tune khoảng 0,09 F1, chủ yếu ở COMPANY.
+- **Qwen3-4B:** zero-shot và few-shot ở mức 0,50–0,55; QLoRA tăng lên khoảng 0,80 nhờ precision cao, nhưng recall
+  vẫn khoảng 0,70 và chi phí suy luận cao hơn nhiều bậc.
+
+**Mô hình cho các giai đoạn tiếp theo** (chọn **trên Dev, trước khi mở Test**, theo quy tắc đã chốt từ trước)
+- **Selected Model: A06 GLiNER fine-tuned**, vì đạt Dev strict micro F1 cao nhất theo tiêu chí đã thống nhất.
+  - Dev: 0,9637 (CI 95% 0,953–0,973). Test: 0,9638 (CI 0,952–0,974).
+- **Alternative Model: A03 PhoBERT-CRF**, hiệu năng tương đương về mặt thực tiễn trong phạm vi thực nghiệm này.
+  - Dev: 0,9630 (CI 0,951–0,973). Test: 0,9539.
+  - Chênh lệch với A06 trên Dev là 0,0007, nhỏ hơn nhiều so với độ rộng CI. Việc A06 được chọn không có nghĩa A06
+    tốt hơn A03.
+
+**Độ tin cậy của kết quả**
+- **Early stopping và Dev–Test:** mọi mô hình có train đều dùng early stopping và khôi phục best checkpoint theo Dev
+  (mục 6). Chênh lệch Dev–Test của các mô hình này nằm trong khoảng ±0,01, tức tương đối nhất quán; chưa quan sát
+  thấy suy giảm lớn trên Test.
+- **Seed 2 so với seed 319:** F1 Dev của năm mô hình train lại thay đổi tối đa 0,0035. Các phát hiện ở trên không đổi.
 - **Chi phí GPU thực tế của đợt cuối là 1,80 USD**, dưới mức trần 5 USD. Tính cả đợt Dev đầu, toàn bộ Experiment A
   tốn 5,23 USD.
 
@@ -101,6 +119,25 @@ COMPANY được theo dõi riêng vì Experiment B dùng trực tiếp nhãn nà
 - **Tách từ:** A02 và A03 dùng VnCoreNLP word segmentation, có ánh xạ span về văn bản gốc.
 - † A08 đếm trọng số NF4 theo dạng lưu.
 
+### Lý do lựa chọn các kiến trúc
+
+Các phương pháp được chọn để mỗi cặp so sánh trả lời một câu hỏi cụ thể, với càng ít biến thay đổi càng tốt.
+
+| Phương pháp | Vai trò trong thiết kế | So sánh liên quan |
+|---|---|---|
+| A01 BiLSTM-CRF | Mốc DL truyền thống (Lample et al. 2016), không dùng pretrained, train từ đầu trên 920 bài | A01 vs A02–A04: giá trị của pretraining |
+| A02 PhoBERT-softmax | Encoder đơn ngữ tiếng Việt, head đơn giản nhất | Mốc chung cho hai ablation dưới |
+| A03 PhoBERT-CRF | Cùng config với A02, chỉ đổi head sang CRF (kiểm bằng test tự động) | A03 vs A02: tác động của CRF head |
+| A04 XLM-R-softmax | Encoder đa ngôn ngữ, cùng head và cùng siêu tham số chính như A02 | A04 vs A02: đơn ngữ vs đa ngôn ngữ |
+| A05 GLiNER zero-shot | Span-based NER với nhãn dạng prompt, không train | Mốc cho A06 |
+| A06 GLiNER fine-tuned | Cùng checkpoint, prompt và ngưỡng như A05, chỉ thêm fine-tune | A06 vs A05: tác động của fine-tune; A06 vs A02–A04: span vs token |
+| A00 Qwen3-4B zero-shot | LLM sinh JSON chỉ với hướng dẫn | Mốc cho họ LLM |
+| A07 Qwen3-4B few-shot | Thêm ví dụ lấy từ Train vào prompt | A07 vs A00: tác động của in-context examples |
+| A08 Qwen3-4B QLoRA | Fine-tune tham số hiệu quả trên cùng prompt và chunking như A00 | A08 vs A00/A07: fine-tune LLM; A08 vs encoder: LLM so với encoder nhỏ |
+
+Siêu tham số của từng mô hình lấy theo thực hành chuẩn của kiến trúc đó, không tuning trên Dev ngoài early stopping
+(cơ sở chi tiết trong `EXPERIMENT_A_HYPERPARAMETERS_vi.md`).
+
 ## 6. Training
 
 | ID | Epoch chạy | Best epoch | Train (đo được) | VRAM đỉnh |
@@ -112,10 +149,24 @@ COMPANY được theo dõi riêng vì Experiment B dùng trực tiếp nhãn nà
 | A06 | 9 (dừng sớm) | 6 | 30,1 phút | 9,8 GiB |
 | A08 (seed 319, không train lại) | 2 | 1 (theo Dev loss) | 74,4 phút | 17,8 GiB |
 
-**Quy trình chọn checkpoint**
-- Mỗi epoch đánh giá trên Dev.
-- Checkpoint tốt nhất được chọn theo strict micro F1 trên Dev, kèm early stopping với patience cấu hình sẵn.
-- Kết quả Dev cuối cùng được tính lại từ best checkpoint đã khôi phục, dự đoán từng bài một.
+**Early stopping và chọn checkpoint**
+
+Mọi mô hình có train đều áp dụng early stopping theo cấu hình huấn luyện. Best checkpoint được chọn theo kết quả
+trên Dev với tiêu chí tương ứng của từng mô hình:
+
+| ID | Epoch tối đa | Patience | Tiêu chí chọn best checkpoint |
+|---|---|---|---|
+| A01 | 50 | 8 | Dev strict micro F1 |
+| A02, A03, A04 | 20 | 4 | Dev strict micro F1 |
+| A06 | 10 | 3 | Dev strict micro F1 (ngưỡng 0,5) |
+| A08 | 2 | 1 | Dev loss (sinh trên Dev mỗi epoch quá tốn kém) |
+
+- Mỗi epoch đánh giá trên Dev. Khi tiêu chí không cải thiện trong số epoch bằng patience, quá trình train dừng.
+- Cuối run, best checkpoint được khôi phục. Kết quả Dev cuối cùng được tính lại từ checkpoint này, dự đoán từng bài
+  một.
+- Early stopping giúp hạn chế nguy cơ overfitting: mô hình được báo cáo là checkpoint tốt nhất trên Dev, không phải
+  checkpoint ở epoch cuối. Early stopping không loại bỏ hoàn toàn nguy cơ overfitting, và vì Dev được dùng để chọn
+  checkpoint, điểm Dev có thể hơi lạc quan. Test (mục 9) là phép đo độc lập cho điểm này.
 - Batched validation trong lúc train có thể lệch ±1 thực thể so với cách tính này. Đây là sai khác đã biết, không
   phải lỗi.
 
@@ -138,7 +189,7 @@ Thứ tự thực hiện được ràng buộc bằng code, không chỉ bằng 
 2. **A09 tính bảng Dev và Model Selection Report.**
    - Report ghi vào `_final/model_selection_report.json` lúc 10:30:26Z, với `decided_on = "dev"` và
      `test_seen = false`.
-   - Quy tắc chọn được chốt trước khi có kết quả seed 2: champion là run có strict micro F1 trên Dev cao nhất;
+   - Quy tắc chọn được chốt trước khi có kết quả seed 2: Selected Model là run có strict micro F1 trên Dev cao nhất;
      hòa thì xét macro F1.
 3. **Freeze** lúc 10:30:53Z: `frozen_evaluation_manifest.json` (sha256 `a41fb0db…`). Manifest khóa:
    - run, sha256 của `SHA256SUMS` của run và artifact của cả 9 thực nghiệm;
@@ -190,19 +241,23 @@ Thứ tự thực hiện được ràng buộc bằng code, không chỉ bằng 
 
 | ID | Dev F1 | Test F1 | Test − Dev | COMPANY Dev / Test | PERSON | LOCATION | MONEY |
 |---|---|---|---|---|---|---|---|
-| A00 | 0,500 | 0,528 | +0,028 | 0,692 / 0,677 | 0,164 / 0,424 | 0,406 / 0,472 | 0,400 / 0,371 |
+| A00 | 0,500 | 0,528 | +0,028 | 0,692 / 0,677 | 0,164 / 0,425 | 0,407 / 0,472 | 0,400 / 0,371 |
 | A01 | 0,871 | 0,866 | −0,005 | 0,738 / 0,779 | 0,896 / 0,871 | 0,924 / 0,888 | 0,981 / 0,983 |
-| A02 | 0,955 | 0,952 | −0,003 | 0,918 / 0,935 | 0,968 / 0,976 | 0,972 / 0,958 | 0,983 / 0,956 |
+| A02 | 0,955 | 0,952 | −0,003 | 0,918 / 0,935 | 0,969 / 0,976 | 0,973 / 0,958 | 0,983 / 0,956 |
 | A03 | 0,963 | 0,954 | −0,009 | 0,935 / 0,941 | 0,973 / 0,981 | 0,974 / 0,956 | 0,992 / 0,954 |
-| A04 | 0,952 | 0,957 | +0,004 | 0,910 / 0,930 | 0,986 / 0,983 | 0,964 / 0,960 | 0,990 / 0,983 |
+| A04 | 0,952 | 0,957 | +0,004 | 0,910 / 0,930 | 0,986 / 0,983 | 0,965 / 0,960 | 0,990 / 0,983 |
 | A05 | 0,651 | 0,652 | +0,002 | 0,708 / 0,716 | 0,305 / 0,453 | 0,728 / 0,637 | 0,712 / 0,719 |
 | A06 | 0,964 | 0,964 | +0,000 | 0,928 / 0,947 | 0,980 / 0,992 | 0,978 / 0,957 | 0,992 / 0,992 |
-| A07 | 0,549 | 0,531 | −0,018 | 0,645 / 0,656 | 0,187 / 0,328 | 0,591 / 0,543 | 0,421 / 0,352 |
+| A07 | 0,549 | 0,531 | −0,018 | 0,645 / 0,657 | 0,187 / 0,328 | 0,591 / 0,543 | 0,421 / 0,352 |
 | A08 | 0,801 | 0,793 | −0,008 | 0,740 / 0,760 | 0,878 / 0,797 | 0,798 / 0,780 | 0,878 / 0,889 |
 
 **Nhận xét**
-- Các mô hình train có chênh lệch Dev–Test trong khoảng ±0,01, nằm trong CI. Thứ hạng của nhóm đầu thay đổi nhẹ
-  trên Test: A04 vượt A03 và A02. Cả hai khoảng cách đều nhỏ hơn CI.
+- **Dev và Test tương đối nhất quán.** Các mô hình có train (đều đã dùng early stopping) có chênh lệch Dev–Test trong
+  khoảng ±0,01, nhỏ hơn độ rộng CI. Chưa quan sát thấy suy giảm lớn về hiệu năng trên Test. Điều này phù hợp với việc
+  early stopping đã hạn chế overfitting, nhưng không chứng minh mô hình hoàn toàn không overfit; không có thí nghiệm
+  bổ sung nào được làm cho câu hỏi này.
+- Thứ hạng của nhóm đầu thay đổi nhẹ trên Test: A04 vượt A03 và A02. Các khoảng cách đều nhỏ hơn độ rộng CI, nên
+  không nên đọc thành thứ hạng ổn định.
 - COMPANY vẫn là nhãn khó nhất với nhóm fine-tune: 0,93–0,95 trên Test, trong khi các nhãn khác đạt khoảng 0,96–0,99.
 - PERSON của các mô hình không train (A00, A05, A07) tăng rõ trên Test. Ngược lại, LOCATION giảm ở hầu hết mô hình,
   kể cả nhóm fine-tune (0,97 → 0,96). Điều này khớp với việc LOCATION trùng Train nhiều nhất (92% trên Dev).
@@ -229,7 +284,7 @@ mô hình so sánh được với nhau. Chi phí thuê thật ở mục 14.
 - Qwen: latency request trong batch vLLM, gồm cả thời gian xếp hàng.
 
 **Hiệu quả chất lượng trên chi phí:**
-- **A02** cho chất lượng gần nhất với champion (Test 0,952 so với 0,964): train 2,3 phút, suy luận nhanh nhất nhóm.
+- **A02** có chất lượng xấp xỉ Selected Model (Test 0,952 so với 0,964): train 2,3 phút, suy luận nhanh nhất nhóm.
 - **A06** chậm hơn A02 khoảng 5 lần khi suy luận và train lâu hơn khoảng 13 lần.
 - **A08** đắt nhất cả khi train lẫn khi suy luận, nhưng chất lượng thấp hơn nhóm encoder khoảng 0,16 F1.
 
@@ -263,35 +318,43 @@ trước khi tạo Test bundle. Test không thay đổi lựa chọn.
 
 | | Mô hình | Run | Dev F1 (CI) | Test F1 |
 |---|---|---|---|---|
-| Champion | A06 GLiNER fine-tuned | `20261225T091335Z-s2-7a45f4f5-full` | 0,9637 (0,953–0,973) | 0,9638 |
-| Runner-up | A03 PhoBERT-CRF | `20261225T091332Z-s2-0767f0e9-full` | 0,9630 (0,951–0,973) | 0,9539 |
+| **Selected Model** | A06 GLiNER fine-tuned | `20261225T091335Z-s2-7a45f4f5-full` | 0,9637 (0,953–0,973) | 0,9638 |
+| **Alternative Model** | A03 PhoBERT-CRF | `20261225T091332Z-s2-0767f0e9-full` | 0,9630 (0,951–0,973) | 0,9539 |
+
+Trong code và JSON, hai vai trò này vẫn mang key `champion` và `runner_up`; tên key không đổi để giữ nguyên các file
+đã freeze.
 
 **Diễn giải**
-- Khoảng cách 0,0007 trên Dev không có ý nghĩa thống kê (`separable_on_dev_by_bootstrap_ci = false`). Report ghi
-  rõ điều này.
-- Champion là kết quả của quy tắc đã chốt từ trước, không phải bằng chứng rằng A06 tốt hơn A03.
+- A06 được chọn để dùng trong các giai đoạn tiếp theo vì đạt Dev strict micro F1 cao nhất theo tiêu chí đã thống nhất.
+- A03 là phương án thay thế có hiệu năng tương đương về mặt thực tiễn. Khoảng cách 0,0007 trên Dev nhỏ hơn nhiều so
+  với độ rộng CI (`separable_on_dev_by_bootstrap_ci = false`). Đây là chỉ báo mô tả; chưa làm kiểm định thống kê ghép
+  cặp, nên không kết luận A06 tốt hơn A03.
 - Nếu ưu tiên chi phí suy luận, A02 hoặc A04 là lựa chọn hợp lý với mức mất khoảng 0,01 F1. Đây là nhận xét,
   không phải lựa chọn chính thức.
 
 ## 13. Trả lời các câu hỏi nghiên cứu
 
-1. **Transformer encoder so với DL truyền thống:** encoder tốt hơn rõ.
+Các câu trả lời dưới đây là so sánh mô tả trên 115 bài mỗi tập. CI bootstrap được dùng làm chỉ báo độ bất định;
+chưa có kiểm định thống kê ghép cặp, nên báo cáo không tuyên bố khác biệt nào là có ý nghĩa thống kê.
+
+1. **Transformer encoder so với DL truyền thống:** khoảng cách lớn nhất và nhất quán nhất trong thực nghiệm.
    - Dev: A02–A04 đạt 0,952–0,963, A01 đạt 0,871. Test: 0,952–0,957 so với 0,866.
-   - Khoảng cách khoảng 0,09 F1, CI không chồng nhau.
-   - BiLSTM yếu nhất ở COMPANY (Test 0,78 so với 0,93–0,94).
-2. **CRF head so với softmax (A03 vs A02):** CRF nhỉnh hơn nhưng không đáng kể. Dev +0,008 (recall tăng), Test +0,002.
-   Cả hai đều trong CI.
-3. **PhoBERT so với XLM-R (A02 vs A04):** không phân định được, vì thứ tự đảo giữa hai tập. Dev 0,955 so với 0,952,
-   Test 0,952 so với 0,957. XLM-R lớn gấp đôi và suy luận chậm hơn khoảng 1,5 lần.
-4. **Span-based GLiNER:** zero-shot (A05) chỉ đạt 0,65. Fine-tune (A06) lên 0,964 trên cả hai tập, cao nhất nhóm
-   nhưng không tách biệt thống kê.
+   - Khoảng cách khoảng 0,09 F1 ở cả hai tập, CI không chồng lấn.
+   - Phần lớn khoảng cách đến từ COMPANY (Test 0,78 so với 0,93–0,94). Pretraining giúp nhận ra tên công ty mà
+     BiLSTM học từ đầu trên 920 bài khó bao quát.
+2. **CRF head so với softmax (A03 vs A02):** CRF cao hơn một chút ở cả hai tập (Dev +0,008, chủ yếu nhờ recall;
+   Test +0,002), nhưng chênh lệch nằm trong CI. Không đủ để kết luận CRF tốt hơn.
+3. **PhoBERT so với XLM-R (A02 vs A04):** xấp xỉ nhau, thứ tự đảo giữa hai tập (Dev 0,955 so với 0,952; Test 0,952
+   so với 0,957). XLM-R lớn gấp đôi và suy luận chậm hơn khoảng 1,5 lần.
+4. **Span-based GLiNER:** fine-tune là yếu tố quyết định. Zero-shot (A05) chỉ đạt 0,65; fine-tune (A06) lên 0,964 trên
+   cả hai tập, cùng mức với nhóm encoder token-classification.
 5. **LLM: zero-shot → few-shot → QLoRA:**
    - Dev: 0,500 → 0,549 → 0,801. Test: 0,528 → 0,531 → 0,793.
    - Few-shot gần như không giúp trên Test (+0,003).
    - QLoRA tăng mạnh nhờ precision (0,92), nhưng recall chỉ khoảng 0,70: mô hình bỏ sót khoảng 1.000 thực thể ở
      mỗi tập.
-   - Với cấu hình đã duyệt, LLM 4B kém encoder fine-tune nhỏ hơn 15–30 lần về tham số, và đắt hơn nhiều bậc ở khâu
-     suy luận.
+   - Với cấu hình đã duyệt, LLM 4B đạt điểm thấp hơn các encoder fine-tune nhỏ hơn 15–30 lần về tham số, và đắt
+     hơn nhiều bậc ở khâu suy luận.
 
 ## 14. Kho artifact
 
@@ -367,6 +430,10 @@ uv run --locked --extra cpu se363-exp-a run-notebook A09_model_comparison --prof
 - **Nhãn tham chiếu:** phần lớn do LLM tạo, chưa có xác minh toàn bộ bởi chuyên gia. Một phần sai số đo được có thể
   đến từ chính bộ tham chiếu.
 - **Dev và Test nhỏ** (mỗi tập 115 bài). Khác biệt giữa A02, A03, A04 và A06 nằm trong CI trên cả hai tập.
+- **Chưa có kiểm định thống kê ghép cặp** (ví dụ paired bootstrap hoặc approximate randomization). CI chồng lấn hay
+  không chỉ được dùng như chỉ báo mô tả.
+- **Overfitting:** early stopping hạn chế nhưng không loại bỏ hoàn toàn nguy cơ overfitting. Dev đã được dùng để
+  chọn checkpoint và chọn mô hình, nên Test là phép đo độc lập duy nhất.
 - **Seed:** chỉ năm mô hình có hai lần chạy, các mô hình còn lại chỉ có một. Không có ước lượng phương sai.
 - **A08 dùng seed 319,** không train lại. Lý do: adapter đã có và tái tạo được chính xác.
 - **Trùng lặp với Train cao,** nhất là LOCATION. Điểm số cao của nhóm fine-tune có thể lạc quan hơn so với tin tức
@@ -375,20 +442,28 @@ uv run --locked --extra cpu se363-exp-a run-notebook A09_model_comparison --prof
 - **Latency** giữa encoder và vLLM đo theo hai cách khác nhau, nên không so sánh trực tiếp.
 - **A01:** quá trình train mất ổn định sau epoch 22. Kết quả lấy từ epoch 21, nhưng nên kiểm tra lại learning rate
   và gradient clipping nếu dùng tiếp.
-- **Chưa làm error analysis chuyên sâu** trên Test.
+- **Chưa làm error analysis chuyên sâu.** Comparative Error Analysis được hoãn đến sau Experiment B; toàn bộ
+  predictions, error records và artifacts cần thiết được giữ ở local.
 
 ## 18. Kết luận
 
-- **Lựa chọn chính thức:** A06 GLiNER fine-tuned là champion theo quy tắc chọn trên Dev. Test xác nhận A06 tổng quát
-  hóa tốt (0,9638). Tuy vậy, nhóm encoder fine-tune (A02, A03, A04, A06) cho chất lượng tương đương nhau trong giới
-  hạn thống kê của dữ liệu này.
-- **Về chi phí:** A02 PhoBERT-softmax rẻ nhất cả khi train lẫn khi suy luận, chất lượng kém champion khoảng 0,01 F1.
-- **Về LLM:** dưới cấu hình đã duyệt, LLM (zero-shot, few-shot, QLoRA) không cạnh tranh được với encoder fine-tune
-  cho NER bốn nhãn. QLoRA cải thiện lớn nhưng vẫn thiếu recall.
-- **Về độ tin cậy:** kết quả ổn định giữa hai seed (|Δ| ≤ 0,0035) và giữa Dev với Test (±0,01 với mô hình train).
-- **Việc nên làm tiếp:**
+- **Phát hiện từ so sánh:**
+  - Fine-tune trên dữ liệu trong miền quan trọng hơn lựa chọn kiến trúc cụ thể: PhoBERT, XLM-R và GLiNER sau
+    fine-tune cho chất lượng tương đương nhau trong giới hạn của dữ liệu này.
+  - Pretraining tạo khoảng cách rõ so với BiLSTM-CRF, nhất là ở COMPANY.
+  - CRF head và encoder đơn ngữ hay đa ngôn ngữ chỉ tạo khác biệt nhỏ, không nhất quán giữa Dev và Test.
+  - Dưới cấu hình đã duyệt, LLM 4B (zero-shot, few-shot, QLoRA) không đạt mức của encoder fine-tune cho NER bốn
+    nhãn; QLoRA cải thiện lớn nhưng vẫn thiếu recall và đắt hơn nhiều khi suy luận.
+- **Mô hình cho các giai đoạn tiếp theo:**
+  - **Selected Model: A06 GLiNER fine-tuned**, vì đạt Dev strict micro F1 cao nhất theo tiêu chí đã thống nhất.
+    Test 0,9638.
+  - **Alternative Model: A03 PhoBERT-CRF**, hiệu năng tương đương về mặt thực tiễn trong phạm vi thực nghiệm này.
+  - Nếu ưu tiên chi phí, A02 PhoBERT-softmax rẻ nhất cả khi train lẫn khi suy luận, với chất lượng xấp xỉ.
+- **Về độ tin cậy:** kết quả ổn định giữa hai seed (|Δ| ≤ 0,0035). Nhờ early stopping và chọn checkpoint theo Dev,
+  Dev và Test tương đối nhất quán (±0,01 với mô hình có train).
+- **Việc để sau:**
+  - Comparative Error Analysis, sau khi hoàn thành Experiment B;
   - xác minh một phần nhãn Test bởi người;
-  - error analysis riêng cho COMPANY;
   - xem lại độ ổn định khi train A01.
 
-  Các việc này nằm ngoài phạm vi đợt hoàn thiện này.
+  Các việc này nằm ngoài phạm vi Experiment A.

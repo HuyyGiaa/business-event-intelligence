@@ -13,14 +13,22 @@
   | 10:30:53 | Freeze: `frozen_evaluation_manifest.json` (sha256 `a41fb0dba3d17922…`) ghi lại report này. |
   | 10:30:58 | Tạo Test bundle chỉ chứa văn bản. Chưa có dự đoán Test nào trước thời điểm này. |
 
+## Mục đích
+
+Experiment A là thực nghiệm so sánh các phương pháp Business NER. Report này chỉ xác định mô hình dùng cho các giai
+đoạn tiếp theo theo một quy tắc đặt trước; nó không xếp hạng các kiến trúc theo nghĩa khẳng định kiến trúc nào vượt
+trội.
+
 ## Quy tắc chọn
 
-Quy tắc được chốt ngày 2026-12-25, trước khi có kết quả seed 2. Code: `compare.SELECTION_RULE`.
+Quy tắc được chốt ngày 2026-12-25, trước khi có kết quả seed 2. Code: `compare.SELECTION_RULE`. Trong code và JSON
+đã freeze, hai vai trò dưới đây mang key `champion` và `runner_up`; tên key được giữ nguyên.
 
-- **Champion:** run chính thức có strict micro F1 trên Dev cao nhất (eval-v3, 115 bài Dev).
-- **Runner-up:** run có F1 cao thứ hai.
+- **Selected Model** (`champion`): run chính thức có strict micro F1 trên Dev cao nhất (eval-v3, 115 bài Dev).
+- **Alternative Model** (`runner_up`): run có F1 cao thứ hai.
 - **Khi hòa** ở 4 chữ số thập phân: chọn run có strict macro F1 trên Dev cao hơn.
-- **Khoảng tin cậy:** CI bootstrap được báo cáo. CI chồng nhau thì ghi là "không tách biệt trên Dev".
+- **Khoảng tin cậy:** CI bootstrap được báo cáo như chỉ báo mô tả độ bất định. CI chồng nhau thì ghi là "không tách
+  biệt trên Dev". Đây không phải kiểm định thống kê; chưa làm kiểm định ghép cặp.
 - **Test:** không dùng để chọn. Lựa chọn không được xem lại sau khi có kết quả Test.
 
 **Run chính thức**
@@ -44,13 +52,16 @@ Quy tắc được chốt ngày 2026-12-25, trước khi có kết quả seed 2.
 
 ## Kết quả
 
-- **Champion:** A06 GLiNER fine-tuned.
-- **Runner-up:** A03 PhoBERT-CRF.
+- **Selected Model: A06 GLiNER fine-tuned.** Được chọn để dùng trong các giai đoạn tiếp theo vì đạt Dev strict micro
+  F1 cao nhất theo tiêu chí đã thống nhất.
+- **Alternative Model: A03 PhoBERT-CRF.** Phương án thay thế có hiệu năng tương đương về mặt thực tiễn trong phạm vi
+  thực nghiệm hiện tại.
 - **Chênh lệch:** +0,0007 F1. `separable_on_dev_by_bootstrap_ci = false`: hai CI chồng nhau gần như hoàn toàn.
-  Champion được chọn theo quy tắc, không phải vì Dev chứng minh A06 tốt hơn A03.
+  A06 được chọn theo quy tắc, không phải vì Dev chứng minh A06 tốt hơn A03.
+- A02 và A04 cũng nằm trong cùng dải (0,952–0,955, CI chồng lấn với A06 và A03).
 
 ## Sau Test (chỉ ghi nhận, không thay đổi lựa chọn)
 
-- A06 đạt 0,9638 trên Test, A03 đạt 0,9539.
+- A06 đạt 0,9638 trên Test, A03 đạt 0,9539. Chênh lệch này cũng nằm trong độ rộng CI và không làm thay đổi lựa chọn.
 - Notebook A09 kiểm tra lại mỗi lần chạy rằng report vẫn khớp với kết quả Dev hiện tại. Lần chạy sau Test
   (`20261225T111717Z-nos-374a1980-full`) cho kết quả khớp: True.

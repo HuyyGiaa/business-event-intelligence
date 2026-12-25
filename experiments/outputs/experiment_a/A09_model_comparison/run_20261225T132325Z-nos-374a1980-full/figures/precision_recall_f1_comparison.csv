@@ -1,0 +1,28 @@
+experiment,metric,value
+Qwen3-4B zero-shot,strict_micro_p,0.6446
+BiLSTM-CRF,strict_micro_p,0.9012
+PhoBERT-softmax,strict_micro_p,0.9502
+PhoBERT-CRF,strict_micro_p,0.9527
+XLM-R-softmax,strict_micro_p,0.9372
+GLiNER zero-shot,strict_micro_p,0.6062
+GLiNER fine-tuned,strict_micro_p,0.9588
+Qwen3-4B few-shot,strict_micro_p,0.6301
+Qwen3-4B QLoRA,strict_micro_p,0.9195
+Qwen3-4B zero-shot,strict_micro_r,0.4089
+BiLSTM-CRF,strict_micro_r,0.8425
+PhoBERT-softmax,strict_micro_r,0.9608
+PhoBERT-CRF,strict_micro_r,0.9734
+XLM-R-softmax,strict_micro_r,0.9677
+GLiNER zero-shot,strict_micro_r,0.7028
+GLiNER fine-tuned,strict_micro_r,0.9686
+Qwen3-4B few-shot,strict_micro_r,0.4867
+Qwen3-4B QLoRA,strict_micro_r,0.71
+Qwen3-4B zero-shot,strict_micro_f1,0.5004
+BiLSTM-CRF,strict_micro_f1,0.8709
+PhoBERT-softmax,strict_micro_f1,0.9554
+PhoBERT-CRF,strict_micro_f1,0.963
+XLM-R-softmax,strict_micro_f1,0.9522
+GLiNER zero-shot,strict_micro_f1,0.6509
+GLiNER fine-tuned,strict_micro_f1,0.9637
+Qwen3-4B few-shot,strict_micro_f1,0.5492
+Qwen3-4B QLoRA,strict_micro_f1,0.8013

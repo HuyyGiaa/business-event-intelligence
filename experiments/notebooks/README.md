@@ -3,7 +3,7 @@
 | Thư mục | Nội dung | Môi trường uv |
 |---|---|---|
 | `eda_error_analysis/` | Phase 3.16 Silver EDA (`01_…`) và Phase 3.19 Advanced EDA & Error Analysis (`advanced/02–05`, `advanced/reviews/`) | `experiments/eda` |
-| `experiment_a/` | Experiment A — Business NER, `A00`–`A09` | `experiments/experiment_a` |
+| `experiment_a/` | Experiment A — Business NER, `A00`–`A09`. **COMPLETE** (2026-12-25): xem `experiments/experiment_a/README.md` | `experiments/experiment_a` |
 | `experiment_b/` | Experiment B — chưa triển khai (placeholder) | — |
 
 Notebook tìm thư mục gốc repo bằng cách đi ngược lên tới `.git` (hoặc biến `SE363_REPO_ROOT`), nên mọi

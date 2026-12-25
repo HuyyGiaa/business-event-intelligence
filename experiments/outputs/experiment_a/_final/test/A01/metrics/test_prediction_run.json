@@ -1,0 +1,12 @@
+{
+  "articles": 115,
+  "data_source": "repo",
+  "device": "cpu",
+  "ended_at": "2026-12-25T10:33:38Z",
+  "experiment_id": "A01",
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "predictions_sha256": "e84abebf23934ed604159f8e4becbfdc98f0713f0a2c869e97b727f8dcc6f61e",
+  "reference_labels_loaded": false,
+  "seconds": 13.3,
+  "started_at": "2026-12-25T10:33:24Z"
+}

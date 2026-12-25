@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://se363.local/experiments/annotation/article_annotation_v0.4.schema.json",
+  "title": "Experimental article annotation target v0.4-pilot (A: Business NER with 4 labels, B: simplified multi-event extraction)",
+  "description": "Annotation target only. Operational metadata (article_version, content_hash, run provenance, review status, flags) lives in a separate record manifest and is never a prediction target. Semantic invariants (offsets, exact text, overlaps, participants backed by COMPANY mentions, verbatim evidence) are checked by annotation_tools.v04.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["article_id", "entities", "events"],
+  "properties": {
+    "article_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}}
+  },
+  "$defs": {
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "start", "end", "text", "label"],
+      "properties": {
+        "field": {"enum": ["title", "clean_content"]},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "text": {"type": "string", "minLength": 1},
+        "label": {"enum": ["COMPANY", "PERSON", "LOCATION", "MONEY"]}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_type", "participants", "evidence"],
+      "properties": {
+        "event_type": {"enum": ["earnings", "business_deal", "legal_regulatory", "product_operations", "corporate_change", "other"]},
+        "participants": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

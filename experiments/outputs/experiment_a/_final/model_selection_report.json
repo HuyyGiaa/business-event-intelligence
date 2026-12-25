@@ -1,0 +1,132 @@
+{
+  "decided_on": "dev",
+  "test_seen": false,
+  "rule": "Pre-registered on 2026-12-25 before the seed-2 results were seen: the champion is the official run with the highest Dev strict micro F1 (eval-v3, 115 Dev articles); the runner-up is the second highest. Ties at 4 decimals go to the higher Dev strict macro F1. Bootstrap CIs are reported; overlapping CIs are stated as 'not separable on Dev'. Test is not used and the choice is not revisited after Test.",
+  "champion": {
+    "experiment_id": "A06",
+    "experiment": "GLiNER fine-tuned",
+    "run_id": "20261225T091335Z-s2-7a45f4f5-full",
+    "dev_strict_micro_f1": 0.9637,
+    "dev_strict_micro_f1_ci": [
+      0.9534,
+      0.973
+    ],
+    "dev_strict_macro_f1": 0.9696
+  },
+  "runner_up": {
+    "experiment_id": "A03",
+    "experiment": "PhoBERT-CRF",
+    "run_id": "20261225T091332Z-s2-0767f0e9-full",
+    "dev_strict_micro_f1": 0.963,
+    "dev_strict_micro_f1_ci": [
+      0.9509,
+      0.9731
+    ],
+    "dev_strict_macro_f1": 0.9683
+  },
+  "champion_minus_runner_up_f1": 0.0007,
+  "separable_on_dev_by_bootstrap_ci": false,
+  "ranking": [
+    {
+      "experiment_id": "A06",
+      "experiment": "GLiNER fine-tuned",
+      "run_id": "20261225T091335Z-s2-7a45f4f5-full",
+      "dev_strict_micro_f1": 0.9637,
+      "dev_strict_micro_f1_ci": [
+        0.9534,
+        0.973
+      ],
+      "dev_strict_macro_f1": 0.9696
+    },
+    {
+      "experiment_id": "A03",
+      "experiment": "PhoBERT-CRF",
+      "run_id": "20261225T091332Z-s2-0767f0e9-full",
+      "dev_strict_micro_f1": 0.963,
+      "dev_strict_micro_f1_ci": [
+        0.9509,
+        0.9731
+      ],
+      "dev_strict_macro_f1": 0.9683
+    },
+    {
+      "experiment_id": "A02",
+      "experiment": "PhoBERT-softmax",
+      "run_id": "20261225T093246Z-s2-bcee54f3-full",
+      "dev_strict_micro_f1": 0.9554,
+      "dev_strict_micro_f1_ci": [
+        0.9438,
+        0.9651
+      ],
+      "dev_strict_macro_f1": 0.9606
+    },
+    {
+      "experiment_id": "A04",
+      "experiment": "XLM-R-softmax",
+      "run_id": "20261225T093735Z-s2-5e167ff9-full",
+      "dev_strict_micro_f1": 0.9522,
+      "dev_strict_micro_f1_ci": [
+        0.9385,
+        0.9644
+      ],
+      "dev_strict_macro_f1": 0.9625
+    },
+    {
+      "experiment_id": "A01",
+      "experiment": "BiLSTM-CRF",
+      "run_id": "20261225T091654Z-s2-8074e52c-full",
+      "dev_strict_micro_f1": 0.8709,
+      "dev_strict_micro_f1_ci": [
+        0.8459,
+        0.8923
+      ],
+      "dev_strict_macro_f1": 0.8848
+    },
+    {
+      "experiment_id": "A08",
+      "experiment": "Qwen3-4B QLoRA",
+      "run_id": "20261224T143632Z-s319-24767fe6-full",
+      "dev_strict_micro_f1": 0.8013,
+      "dev_strict_micro_f1_ci": [
+        0.7723,
+        0.8273
+      ],
+      "dev_strict_macro_f1": 0.8235
+    },
+    {
+      "experiment_id": "A05",
+      "experiment": "GLiNER zero-shot",
+      "run_id": "20261224T150523Z-nos-e07fc212-full",
+      "dev_strict_micro_f1": 0.6509,
+      "dev_strict_micro_f1_ci": [
+        0.5889,
+        0.702
+      ],
+      "dev_strict_macro_f1": 0.613
+    },
+    {
+      "experiment_id": "A07",
+      "experiment": "Qwen3-4B few-shot",
+      "run_id": "20261224T142407Z-s318-48c84cb4-full",
+      "dev_strict_micro_f1": 0.5492,
+      "dev_strict_micro_f1_ci": [
+        0.4817,
+        0.6103
+      ],
+      "dev_strict_macro_f1": 0.4611
+    },
+    {
+      "experiment_id": "A00",
+      "experiment": "Qwen3-4B zero-shot",
+      "run_id": "20261224T110952Z-nos-1427acfc-full",
+      "dev_strict_micro_f1": 0.5004,
+      "dev_strict_micro_f1_ci": [
+        0.4374,
+        0.5566
+      ],
+      "dev_strict_macro_f1": 0.4156
+    }
+  ],
+  "written_at": "2026-12-25T10:30:26Z",
+  "a09_run_id": "20261225T103023Z-nos-374a1980-full"
+}

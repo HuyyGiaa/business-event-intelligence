@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "48c84cb4d56c0ea26d5e8c50c2c3dadd6433adbce70b91967d88163f0679bfba",
+    "source": "experiments/experiment_a/configs/a07_qwen3_few_shot.toml"
+  },
+  "experiment": {
+    "approach": "few-shot generative NER",
+    "architecture": "Qwen3-4B as A00 + k worked Train examples in the system prompt",
+    "display_name": "Qwen3-4B few-shot",
+    "id": "A07",
+    "name": "qwen3_few_shot",
+    "research_question": "Do in-context examples from Train improve the zero-shot LLM (A00), everything else equal?"
+  },
+  "fewshot": {
+    "k": 3,
+    "max_content_chars": 1500,
+    "pool": "train",
+    "selection_seed": 319
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461
+  },
+  "inference": {
+    "backend": "vllm",
+    "keep_a00_chunk_plan": true,
+    "seed": 318
+  },
+  "model": {
+    "license": "apache-2.0",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

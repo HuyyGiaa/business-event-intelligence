@@ -1,0 +1,42 @@
+{
+  "effective_guideline_version": "v0.4-rev1+add1",
+  "effective_prompt_version": "article-annotation-prompt-v0.4.1+add1",
+  "created_at": "2026-12-21",
+  "authority": "Project owner Phase 3.9 instruction in chat (2026-12-21).",
+  "components": [
+    {
+      "role": "frozen guideline (unchanged)",
+      "path": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.4.md",
+      "version": "v0.4-rev1",
+      "sha256": "6a083f04b2ed070344fef869d472bcf51db12055ba58fc439b6250c9ac0bd0fb"
+    },
+    {
+      "role": "freeze record (unchanged)",
+      "path": "experiments/annotation/guidelines/FREEZE_v0.4-rev1.json",
+      "sha256": "4743e28ae5b16f0e1b2dda99c161cc426e4bfb93376219cd83af398a7180e3fc"
+    },
+    {
+      "role": "interpretation addendum",
+      "path": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.4-rev1_ADDENDUM_1.md",
+      "version": "v0.4-rev1-add1",
+      "sha256": "92396826ac7a8cbc3fa2385a533142a375d09647aab58b05c3e9badd4681f390"
+    },
+    {
+      "role": "frozen prompt (unchanged)",
+      "path": "experiments/annotation/prompts/article_annotation_v0.4.md",
+      "version": "article-annotation-prompt-v0.4.1",
+      "sha256": "e1847fceaacd8c3bec6c94c98a108e88b4ffe4cbf5f9569f1a92ebbc03e5d745"
+    },
+    {
+      "role": "schema (unchanged)",
+      "path": "experiments/annotation/schemas/article_annotation_v0.4.schema.json",
+      "sha256": "3c4ff7a6026556d0e725a95738532d895b929df1c1291ad214b120a9fc7cc49d"
+    }
+  ],
+  "prompt_configuration": "The v0.4.1 prompt is used verbatim; the addendum text is supplied with it as binding interpretation notes. Where they differ, the addendum wins. Schema, labels and event types are unchanged.",
+  "applies_to": [
+    "corrected records of data/phase3/annotations/v0.4-cumulative-300-rev1 (records whose manifest entry carries a revision block)",
+    "data/phase3/annotations/v0.4-batch-301-400 and later batches"
+  ],
+  "does_not_apply_to": "Records of the 300-article dataset left unchanged by the revision; they were annotated under v0.4-rev1 and the conventions of 2026-12-21."
+}

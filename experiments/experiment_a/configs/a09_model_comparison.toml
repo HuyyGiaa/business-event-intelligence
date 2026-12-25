@@ -1,0 +1,14 @@
+[experiment]
+id = "A09"
+name = "model_comparison"
+display_name = "Experiment A comparison"
+approach = "comparison of completed runs (no training, no inference)"
+architecture = "n/a"
+research_question = "Which approach gives the best strict entity-level micro F1 on Dev, at what training and inference cost?"
+
+[hardware]
+device = "cpu"
+requires_gpu = false   # reads finished runs only
+
+[profiles.smoke]
+[profiles.full]

@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "1427acfc9faf6c2045a544860f517697952b56a42646bb23eab93441adc90f28",
+    "source": "experiments/experiment_a/configs/a00_qwen3_zero_shot.toml"
+  },
+  "experiment": {
+    "approach": "zero-shot generative NER",
+    "architecture": "Qwen3-4B (decoder-only LLM), BF16, vLLM 0.35.0; JSON list of (text, label, field) -> every occurrence aligned",
+    "display_name": "Qwen3-4B zero-shot (Initial Baseline A0)",
+    "id": "A00",
+    "name": "qwen3_zero_shot",
+    "research_question": "How well does an instruction-tuned 4B LLM extract business entities without any task-specific training?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461
+  },
+  "model": {
+    "license": "apache-2.0",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "source": {
+    "baseline_config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+    "baseline_dir": "data/phase3/initial_baseline/dev_vllm_bf16",
+    "gpu": "RTX 4090 24 GB (Vast.ai), 0.461 USD/h, Phase 3.18"
+  }
+}

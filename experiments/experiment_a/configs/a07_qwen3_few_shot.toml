@@ -1,0 +1,41 @@
+[experiment]
+id = "A07"
+name = "qwen3_few_shot"
+display_name = "Qwen3-4B few-shot"
+approach = "few-shot generative NER"
+architecture = "Qwen3-4B as A00 + k worked Train examples in the system prompt"
+research_question = "Do in-context examples from Train improve the zero-shot LLM (A00), everything else equal?"
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+
+[fewshot]
+k = 3
+max_content_chars = 1500   # short complete Train articles
+selection_seed = 319
+pool = "train"
+
+[inference]
+backend = "vllm"          # "scripted" only in the CPU smoke profile (no model)
+# Everything else (sampling, constrained JSON, max_tokens, chunking, vLLM settings) is A00's
+# configs/baseline_v1_vllm.toml. n_ctx is raised by exactly the few-shot prompt tokens so that every article
+# gets the same chunk plan as A00 (verified against A00's raw outputs before generation).
+keep_a00_chunk_plan = true
+seed = 318
+
+[hardware]
+device = "cuda"
+gpu_hourly_usd = 0.461
+
+[profiles.smoke]
+# No LLM is run locally: the smoke test builds the prompt, the config and the chunk plans, and runs the
+# baseline pipeline end to end with a scripted backend (no model).
+data = { limit_train = 920, limit_dev = 4 }
+hardware = { device = "cpu", allow_cpu = true }
+inference = { backend = "scripted" }
+
+[profiles.gpu_smoke]
+# Real Qwen3-4B through vLLM (.venv-vllm) on 4 Dev articles; examples still from all 920 Train articles.
+data = { limit_train = 920, limit_dev = 4 }

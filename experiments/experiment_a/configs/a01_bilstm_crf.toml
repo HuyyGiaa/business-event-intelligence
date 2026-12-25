@@ -1,0 +1,45 @@
+[experiment]
+id = "A01"
+name = "bilstm_crf"
+display_name = "BiLSTM-CRF"
+approach = "supervised token-based NER (no pretrained Transformer)"
+architecture = "word embedding (Train vocabulary, random init) -> BiLSTM -> linear -> CRF"
+research_question = "What does a traditional sequence-labelling network trained only on our 920 Train articles reach?"
+
+[adapter]
+segmenter = "regex"     # GLiNER word splitter, same words as XLM-R and GLiNER
+
+[model]
+embedding_dim = 200
+hidden_size = 256       # per direction
+num_layers = 1
+dropout = 0.5
+word_dropout = 0.05     # known word -> <unk> during training, so <unk> is learned
+min_freq = 2            # Train frequency below this -> <unk>
+
+[training]
+epochs = 50
+batch_size = 16         # fields (title or full clean_content), padded and packed
+grad_accum = 1
+lr = 1e-3
+weight_decay = 0.0
+warmup_ratio = 0.0
+max_grad_norm = 5.0
+bf16 = false            # cuDNN LSTM + CRF in FP32 (small model)
+patience = 8
+seed = 319
+
+[hardware]
+device = "cuda"
+gpu_memory_budget_gib = 22.0
+gpu_hourly_usd = 0.461   # price used for the cost of measured time (update to the rented offer)
+
+[profiles.smoke]
+data = { limit_train = 24, limit_dev = 6 }
+hardware = { device = "cpu", allow_cpu = true }
+training = { epochs = 2, max_steps = 4, batch_size = 8, log_every_steps = 1 }
+
+[profiles.gpu_smoke]
+# On the rented GPU, before the full run: same model, CUDA, small subset, a few optimiser steps.
+data = { limit_train = 32, limit_dev = 8 }
+training = { epochs = 1, max_steps = 10, log_every_steps = 1 }

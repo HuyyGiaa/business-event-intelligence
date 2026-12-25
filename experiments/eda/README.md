@@ -19,7 +19,7 @@ Từ thư mục gốc của repo:
 ```bash
 uv sync --locked --project experiments/eda
 uv run --locked --project experiments/eda jupyter nbconvert --to notebook --execute \
-  --inplace experiments/eda/notebooks/01_silver_dataset_eda.ipynb
+  --inplace experiments/notebooks/eda_error_analysis/01_silver_dataset_eda.ipynb
 uv run --locked --project experiments/eda pytest -q experiments/eda/tests
 ```
 

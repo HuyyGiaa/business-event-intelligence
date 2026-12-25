@@ -1,0 +1,113 @@
+{
+  "artifacts": {},
+  "checkpoints": {},
+  "comparable": true,
+  "config": {
+    "_meta": {
+      "profile": "full",
+      "resolved_sha256": "374a198050b0d0dbea9aecef97e04f54081ea9470c3b51f9c7447242ec5be7e8",
+      "source": "experiments/experiment_a/configs/a09_model_comparison.toml"
+    },
+    "experiment": {
+      "approach": "comparison of completed runs (no training, no inference)",
+      "architecture": "n/a",
+      "display_name": "Experiment A comparison",
+      "id": "A09",
+      "name": "model_comparison",
+      "research_question": "Which approach gives the best strict entity-level micro F1 on Dev, at what training and inference cost?"
+    },
+    "hardware": {
+      "device": "cpu",
+      "requires_gpu": false
+    }
+  },
+  "dataset": {
+    "dev_articles": 115,
+    "dev_ids_sha256": "320ef31181daa45bc0b08b1462e6eb8a70eda9a5d0c4369236e1c2717e409f1a",
+    "dev_used": 115,
+    "evaluation_version": "phase3.18-eval-v3",
+    "file_sha256": {
+      "annotations.jsonl": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8",
+      "article_group_mapping.jsonl": "fbf683bedad9d45211872ee9bac192e3098efabd4bfe93726dfc29c5a44cccc2",
+      "articles.jsonl": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b",
+      "dev.jsonl": "7b38b4465a8b90f03e9796f3c161538f2d28c71e3622ca18cf5025d3e7375fe9",
+      "split_manifest.json": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764",
+      "test.jsonl": "67b463b802333d6cefecfdd21b3d79361a7f3da55abb450c4dbffea8e4d270d3",
+      "train.jsonl": "d0c5354fdb9f690fd53fd9925e93209776a60fbc5b9681b41b4bd7d5daf2ec8d"
+    },
+    "location": ".",
+    "notes": [],
+    "source": "repo",
+    "split_version": "v1",
+    "test_articles_loaded": 0,
+    "train_articles": 920,
+    "train_ids_sha256": "fad287a35db136120ba6b974821b8bccd7511ec602192dab42b04a17913249ea",
+    "train_used": 920
+  },
+  "ended_at": "2026-12-24T16:38:42Z",
+  "environment": {
+    "env": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "HF_HOME": null,
+      "SE363_DATA_BUNDLE": null,
+      "SE363_PROFILE": "full"
+    },
+    "packages": {
+      "accelerate": "1.16.0",
+      "bitsandbytes": null,
+      "gliner": "0.2.30",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pytorch-crf": "0.7.2",
+      "se363-experiment-a": "0.1.0",
+      "se363-initial-baseline": "0.1.0",
+      "se363-nlp-core": "0.1.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.22.2",
+      "vllm": null
+    },
+    "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+    "python": "3.12.15"
+  },
+  "experiment_id": "A09",
+  "experiment_name": "model_comparison",
+  "git": {
+    "dirty_paths": 23,
+    "note": null,
+    "revision": "7ad63aa79fa24c578889b2b8a0379cedf5ff2fa7"
+  },
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 185H",
+    "cuda_device_visible": false,
+    "llama_cpp_gpu_offload_supported": false,
+    "llama_cpp_system_info": "",
+    "logical_cpus": 22,
+    "nvidia_driver_loaded": false,
+    "nvidia_smi": null,
+    "os": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+    "pci_display_devices": [
+      "0000:00:02.0 VGA compatible controller: Intel Corporation Meteor Lake-P [Intel Arc Graphics] (rev 08)"
+    ],
+    "python": "3.12.15",
+    "ram_gib": 30.2,
+    "target_accelerator_visible": false,
+    "target_accelerators": "NVIDIA RTX 3090 or RTX 4090, 24 GB (Vast.ai)"
+  },
+  "kind": "import",
+  "model": {},
+  "not_applicable": {
+    "checkpoints": "N/A",
+    "model": "N/A",
+    "predictions": "N/A: none produced",
+    "training": "N/A: comparison only"
+  },
+  "profile": "full",
+  "run_id": "20261224T163839Z-nos-374a1980-full",
+  "seed": null,
+  "source_tree_sha256": "c3a0f0eb124b450d2c1f24bb7d2b4e04255c98ef3c8afe63d7187068e5615941",
+  "started_at": "2026-12-24T16:38:39Z",
+  "status": "imported"
+}

@@ -1,0 +1,54 @@
+{
+  "articles": 115,
+  "evaluation": {
+    "config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+    "config_sha256": "77b51023f099256a1e7b11549d90a8da2a946913b7838722f1a6b4ec118a2c27",
+    "version": "phase3.18-eval-v3"
+  },
+  "experiment_id": "A03",
+  "frozen_entry": {
+    "artifact": {
+      "artifact_dir": "experiments/model_artifacts/experiment_a/A03_phobert_crf/20261225T091332Z-s2-0767f0e9-full",
+      "sha256sums": "d8d97a1b19f1475ad7d07f731f53a5f33df2b3765f93e834e75fbd9586ef352e",
+      "verifications_passed": [
+        "reload_cpu_20261225T164059.json",
+        "reload_cuda_20261225T093123.json"
+      ],
+      "weights_sha256": "fa347acf211c5b3383163e6eb165fa429f1b668baf1a4aec1e69f275a44358e4"
+    },
+    "run": {
+      "config_resolved_sha256": "0767f0e9c961cc5c2bd8ce1d4ed380823a45405ff8f7b399ed8d083ca1a35c64",
+      "dev_strict_micro_f1": 0.963,
+      "model": {
+        "dropout": 0.1,
+        "head": "crf",
+        "license": "mit (model card); repository gated on Hugging Face: accept the terms and log in",
+        "pretrained": true,
+        "repo": "vinai/phobert-base",
+        "revision": "ce23bbd954438fd5299906435183a8f9c93d009a"
+      },
+      "run_dir": "experiments/outputs/experiment_a/A03_phobert_crf/run_20261225T091332Z-s2-0767f0e9-full",
+      "run_id": "20261225T091332Z-s2-0767f0e9-full",
+      "run_sha256sums": "57cb48f85af82a0798c67dac76ecc4c757ae3e30edfd0882f87e5bdf41a44c8f",
+      "seed": 2,
+      "status": "completed"
+    }
+  },
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "note": "predictions/ quote article text and stay local; metrics/ are shareable",
+  "prediction_run": {
+    "articles": 115,
+    "data_source": "repo",
+    "device": "cpu",
+    "ended_at": "2026-12-25T10:39:21Z",
+    "experiment_id": "A03",
+    "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+    "predictions_sha256": "5462d6cb64d6658a0369a4beb22afd8c5b24dc43fb09aca937e416105147e7dc",
+    "reference_labels_loaded": false,
+    "seconds": 193.2,
+    "segmentation_cache_sha256": "fef3c82d36f0903a437aa5d491d60109180667360457adbe23ea8939b7a3d4b7",
+    "started_at": "2026-12-25T10:36:07Z"
+  },
+  "scored_at": "2026-12-25T10:45:29Z",
+  "split": "test"
+}

@@ -1,0 +1,30 @@
+{
+  "champion": "A06",
+  "compared": [
+    "A00",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+  ],
+  "experiment_id": "A09",
+  "frozen_manifest": true,
+  "kind": "import",
+  "runner_up": "A03",
+  "status": "imported",
+  "test_compared": [
+    "A00",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "dev": {
+    "answer_tokens_total": 43973,
+    "articles": 115,
+    "examples": 134,
+    "tokens_max": 6007,
+    "tokens_median": 4633,
+    "tokens_total": 624628
+  },
+  "train": {
+    "answer_tokens_total": 348518,
+    "articles": 920,
+    "examples": 1026,
+    "tokens_max": 6525,
+    "tokens_median": 4621,
+    "tokens_total": 4776420
+  }
+}

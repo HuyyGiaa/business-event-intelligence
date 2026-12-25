@@ -1,0 +1,83 @@
+{
+  "approach": "supervised sequence labelling",
+  "architecture": "PhoBERT-base -> dropout -> linear (emissions) -> linear-chain CRF over the first subword of each word",
+  "comparable": true,
+  "cost": {
+    "per_1000_articles_usd": 0.0053,
+    "per_1000_basis": "mean measured per-article wall time (one article at a time) x hourly price"
+  },
+  "dev": {
+    "COMPANY_f1": 0.9346,
+    "LOCATION_f1": 0.9736,
+    "MONEY_f1": 0.992,
+    "PERSON_f1": 0.973,
+    "fn": 88,
+    "fp": 160,
+    "overlap_macro_f1": 0.9774,
+    "overlap_micro_f1": 0.9722,
+    "strict_macro_f1": 0.9683,
+    "strict_macro_precision": 0.9604,
+    "strict_macro_recall": 0.9765,
+    "strict_micro_f1": 0.963,
+    "strict_micro_f1_ci_high": 0.9731,
+    "strict_micro_f1_ci_low": 0.9509,
+    "strict_micro_precision": 0.9527,
+    "strict_micro_recall": 0.9734,
+    "tp": 3226
+  },
+  "dev_articles": 115,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "A03",
+  "experiment_name": "phobert_crf",
+  "kind": "full",
+  "latency": {
+    "definition": "per-article wall time, one article at a time",
+    "max_s": 0.08142,
+    "mean_s": 0.04128,
+    "measured": true,
+    "n": 115,
+    "p50_s": 0.03906,
+    "p95_s": 0.05704,
+    "throughput_per_s": 24.2258,
+    "total_s": 4.747,
+    "unit": "article"
+  },
+  "measured_vs_estimated": "every number in this file is measured in this run",
+  "model": {
+    "backbone_layers": 12,
+    "head": "crf",
+    "hidden_size": 768,
+    "max_length": 256,
+    "pretrained": true,
+    "repo": "vinai/phobert-base",
+    "revision": "ce23bbd954438fd5299906435183a8f9c93d009a",
+    "total_parameters": 134414700,
+    "trainable_parameters": 134414700
+  },
+  "run_id": "20261225T091332Z-s2-0767f0e9-full",
+  "split": "dev",
+  "status": "completed",
+  "train_articles": 920,
+  "training": {
+    "best_checkpoint": "checkpoints/best.pt",
+    "best_dev_score": 0.963,
+    "best_epoch": 11,
+    "early_stopping": {
+      "bad_epochs": 4,
+      "patience": 4,
+      "stopped_early": true
+    },
+    "epochs_run": 15,
+    "global_steps": 4125,
+    "max_steps_cap": null,
+    "peak_gpu_allocated_gib": 3.345,
+    "peak_gpu_reserved_gib": 3.979,
+    "resumed": false,
+    "selection_metric": "strict_micro_f1",
+    "total_parameters": 134414700,
+    "trainable_parameters": 134414700,
+    "training_cost_note": "measured training time x configured hourly price",
+    "training_cost_usd": 0.1248,
+    "training_seconds_measured": 974.789
+  }
+}

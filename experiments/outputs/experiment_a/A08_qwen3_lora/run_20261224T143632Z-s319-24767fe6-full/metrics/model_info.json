@@ -1,0 +1,23 @@
+{
+  "lora": {
+    "alpha": 32,
+    "dropout": 0.05,
+    "r": 16,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "note": "total counts 4-bit packed weights as stored (2 values per uint8) under NF4",
+  "quantization": "nf4",
+  "random_init_smoke_model": false,
+  "repo": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "total_parameters": 2238840320,
+  "trainable_parameters": 33030144
+}

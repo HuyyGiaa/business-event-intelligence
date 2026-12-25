@@ -1,0 +1,37 @@
+case_id,judgment,note
+ANN-unl-e4b67654-clean_content-2407-COMPANY,consistent_exclusion,Company name inside a resort/product name (Meliá Vinpearl Phú Quốc); excluded as venue/product identifier unless the enterprise is meant
+ANN-unl-a46438c8-clean_content-7385-COMPANY,consistent_exclusion,“vàng miếng SJC” is a gold-bar product brand
+ANN-unl-29cd832b-clean_content-1188-COMPANY,consistent_exclusion,Stadium name (venue)
+ANN-unl-7719116b-clean_content-572-COMPANY,suspected_missed_label,“Vikki Xin Chào” campaign name contains the bank short name; borderline
+ANN-unl-a46438c8-clean_content-577-COMPANY,consistent_exclusion,Gold-bar product brand
+ANN-unl-64173c5b-clean_content-819-COMPANY,suspected_missed_label,“Thương hiệu bao bì Phúc Hảo” refers to the packaging business; may be a missed COMPANY
+ANN-unl-056d6053-clean_content-52-COMPANY,consistent_exclusion,Co-branded card product name
+ANN-unl-1e8e8155-clean_content-705-COMPANY,consistent_exclusion,"App/card product names (App Petrolimex, Petrolimex Pay)"
+ANN-unl-47ccbaa5-clean_content-385-COMPANY,consistent_exclusion,Milk product name
+ANN-unl-b93c7ff7-clean_content-2833-COMPANY,consistent_exclusion,Building/venue name (Suối Tiên Plaza)
+ANN-unl-e4b67654-clean_content-2739-COMPANY,consistent_exclusion,Resort name (venue)
+ANN-unl-d85d3205-clean_content-638-COMPANY,consistent_exclusion,Aircraft model (Boeing 737 MAX) as product identifier
+ANN-unl-62ae5b87-clean_content-201-LOCATION,suspected_missed_label,“Mỹ” in “Tổng thống Mỹ”; LOCATION convention for country modifiers of titles is not written in v0.3
+ANN-unl-9cbe1b51-clean_content-80-LOCATION,uncertain,Currency name “đôla Singapore”
+ANN-unl-4675da7d-clean_content-1377-LOCATION,consistent_exclusion,Inside a commercial project name (Cát Bà Amatina)
+ANN-unl-e5ed09fd-clean_content-197-LOCATION,consistent_exclusion,Product name “bưởi Luận Văn” (the village mention nearby may be labelled)
+ANN-unl-81cd156d-clean_content-839-LOCATION,suspected_missed_label,“Tổng thống Mỹ” (same convention question)
+ANN-unl-e8b88031-clean_content-1867-LOCATION,suspected_missed_label,“Ở Napoli (Ý)” — plain place mention; likely a missed LOCATION
+ANN-unl-42bfa9ad-clean_content-105-LOCATION,suspected_missed_label,“Tổng thống Mỹ” (same convention question)
+ANN-unl-e8b88031-clean_content-2165-LOCATION,consistent_exclusion,Product “pizza Napoli”
+ANN-unl-e1cfe6b0-clean_content-2045-LOCATION,suspected_missed_label,“Bộ trưởng Thương mại Mỹ” (same convention question)
+ANN-unl-9ba608dd-clean_content-47-LOCATION,suspected_missed_label,“Tổng thống Mỹ” (same convention question)
+ANN-unl-47ccbaa5-clean_content-1364-LOCATION,consistent_exclusion,Inside a certification name (“chuẩn Mỹ Clean Label Project”)
+ANN-unl-4d0dd61c-clean_content-242-LOCATION,uncertain,“thương hiệu mỹ phẩm Ba Lan” — country of origin modifier
+ANN-unl-5629bd37-clean_content-56-PERSON,consistent_exclusion,Institute named after a person
+ANN-unl-5629bd37-clean_content-994-PERSON,consistent_exclusion,Institute named after a person
+ANN-unl-7b9dfb5f-clean_content-1197-PERSON,consistent_exclusion,Shop name “Mi Mi”
+ANN-unl-5629bd37-clean_content-1251-PERSON,consistent_exclusion,Institute named after a person
+ANN-unl-8bdb54f5-clean_content-2443-PERSON,consistent_exclusion,Common word “Sáng” (morning) at sentence start
+ANN-unl-b9a645d2-clean_content-1416-PERSON,consistent_exclusion,Café name
+ANN-unl-3e165f85-clean_content-243-PERSON,consistent_exclusion,Café name
+ANN-unl-5629bd37-clean_content-2585-PERSON,consistent_exclusion,Institute named after a person
+ANN-unl-486cef6d-clean_content-1285-PERSON,consistent_exclusion,Orchard name “vườn bưởi Dũng Thu”
+ANN-unl-486cef6d-clean_content-1280-PERSON,consistent_exclusion,Orchard name
+ANN-unl-f654d5da-clean_content-126-PERSON,consistent_exclusion,Shop name “Đức Bun”
+ANN-unl-5629bd37-clean_content-233-PERSON,consistent_exclusion,Institute named after a person

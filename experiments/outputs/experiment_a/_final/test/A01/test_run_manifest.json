@@ -1,0 +1,53 @@
+{
+  "articles": 115,
+  "evaluation": {
+    "config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+    "config_sha256": "77b51023f099256a1e7b11549d90a8da2a946913b7838722f1a6b4ec118a2c27",
+    "version": "phase3.18-eval-v3"
+  },
+  "experiment_id": "A01",
+  "frozen_entry": {
+    "artifact": {
+      "artifact_dir": "experiments/model_artifacts/experiment_a/A01_bilstm_crf/20261225T091654Z-s2-8074e52c-full",
+      "sha256sums": "03b395e8600ef6a0e0b4a5950d8d0388f7006ba6ff81a7578b589dcb71cbdba2",
+      "verifications_passed": [
+        "reload_cpu_20261225T164933.json",
+        "reload_cuda_20261225T094725.json"
+      ],
+      "weights_sha256": "e4dca687c7b44a9048dc1a2af71ba524a17a53cd602e693b08c6ea9acee741c7"
+    },
+    "run": {
+      "config_resolved_sha256": "8074e52cfa5e7ff8670298389a3f8793628fa887e9289cccae0e190559a8b44d",
+      "dev_strict_micro_f1": 0.8709,
+      "model": {
+        "dropout": 0.5,
+        "embedding_dim": 200,
+        "hidden_size": 256,
+        "min_freq": 2,
+        "num_layers": 1,
+        "word_dropout": 0.05
+      },
+      "run_dir": "experiments/outputs/experiment_a/A01_bilstm_crf/run_20261225T091654Z-s2-8074e52c-full",
+      "run_id": "20261225T091654Z-s2-8074e52c-full",
+      "run_sha256sums": "2085c2ab0c433b5f09e560d9f792ea259f929fa9128027ac07da8fd5e17f4c6f",
+      "seed": 2,
+      "status": "completed"
+    }
+  },
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "note": "predictions/ quote article text and stay local; metrics/ are shareable",
+  "prediction_run": {
+    "articles": 115,
+    "data_source": "repo",
+    "device": "cpu",
+    "ended_at": "2026-12-25T10:33:38Z",
+    "experiment_id": "A01",
+    "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+    "predictions_sha256": "e84abebf23934ed604159f8e4becbfdc98f0713f0a2c869e97b727f8dcc6f61e",
+    "reference_labels_loaded": false,
+    "seconds": 13.3,
+    "started_at": "2026-12-25T10:33:24Z"
+  },
+  "scored_at": "2026-12-25T10:45:23Z",
+  "split": "test"
+}

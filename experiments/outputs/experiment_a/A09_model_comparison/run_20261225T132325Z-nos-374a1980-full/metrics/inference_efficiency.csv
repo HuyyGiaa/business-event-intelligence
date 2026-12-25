@@ -1,0 +1,10 @@
+experiment,latency_p50_s,latency_mean_s,articles_per_second,latency_definition,cost_per_1000_articles_usd
+Qwen3-4B zero-shot,12.9722,14.1311,0.0708,"per-article sum of vLLM request latencies (queue-inclusive, batched)",0.0942
+BiLSTM-CRF,0.08108,0.09009,11.1001,"per-article wall time, one article at a time",0.0115
+PhoBERT-softmax,0.01306,0.01427,70.0826,"per-article wall time, one article at a time",0.0018
+PhoBERT-CRF,0.03906,0.04128,24.2258,"per-article wall time, one article at a time",0.0053
+XLM-R-softmax,0.01915,0.0207,48.3007,"per-article wall time, one article at a time",0.0027
+GLiNER zero-shot,0.07336,0.09073,11.0213,"per-article wall time, one article at a time",0.0116
+GLiNER fine-tuned,0.0664,0.07199,13.8917,"per-article wall time, one article at a time",0.0092
+Qwen3-4B few-shot,19.0148,20.37237,0.0491,"per-article sum of vLLM request latencies (queue-inclusive, batched)",0.1616
+Qwen3-4B QLoRA,13.5615,14.4761,0.0691,"per-article sum of vLLM request latencies (queue-inclusive, batched)",0.1559

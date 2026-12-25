@@ -1,0 +1,25 @@
+# A00: Initial Baseline A0 imported (no inference). Profile "full" = import of the existing Dev run.
+[experiment]
+id = "A00"
+name = "qwen3_zero_shot"
+display_name = "Qwen3-4B zero-shot (Initial Baseline A0)"
+approach = "zero-shot generative NER"
+architecture = "Qwen3-4B (decoder-only LLM), BF16, vLLM 0.35.0; JSON list of (text, label, field) -> every occurrence aligned"
+research_question = "How well does an instruction-tuned 4B LLM extract business entities without any task-specific training?"
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+
+[source]
+baseline_dir = "data/phase3/initial_baseline/dev_vllm_bf16"
+baseline_config = "experiments/initial_baseline/configs/baseline_v1_vllm.toml"
+gpu = "RTX 4090 24 GB (Vast.ai), 0.461 USD/h, Phase 3.18"
+
+[hardware]
+device = "cuda"   # informational: no computation runs here
+gpu_hourly_usd = 0.461   # Phase 3.18 rental price (runtime_metrics.json)
+
+[profiles.smoke]
+[profiles.full]

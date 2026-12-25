@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "81f81da79c649557c194d4e7412c6a0c35168fc8b27820abec7a409ede86bfa4",
+    "source": "experiments/experiment_a/configs/a01_bilstm_crf.toml"
+  },
+  "adapter": {
+    "segmenter": "regex"
+  },
+  "experiment": {
+    "approach": "supervised token-based NER (no pretrained Transformer)",
+    "architecture": "word embedding (Train vocabulary, random init) -> BiLSTM -> linear -> CRF",
+    "display_name": "BiLSTM-CRF",
+    "id": "A01",
+    "name": "bilstm_crf",
+    "research_question": "What does a traditional sequence-labelling network trained only on our 920 Train articles reach?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "model": {
+    "dropout": 0.5,
+    "embedding_dim": 200,
+    "hidden_size": 256,
+    "min_freq": 2,
+    "num_layers": 1,
+    "word_dropout": 0.05
+  },
+  "training": {
+    "batch_size": 16,
+    "bf16": false,
+    "epochs": 50,
+    "grad_accum": 1,
+    "lr": 0.001,
+    "max_grad_norm": 5.0,
+    "patience": 8,
+    "seed": 319,
+    "warmup_ratio": 0.0,
+    "weight_decay": 0.0
+  }
+}

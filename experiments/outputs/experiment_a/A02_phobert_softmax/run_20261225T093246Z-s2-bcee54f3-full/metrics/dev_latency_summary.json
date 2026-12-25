@@ -1,0 +1,12 @@
+{
+  "definition": "per-article wall time, one article at a time",
+  "max_s": 0.02607,
+  "mean_s": 0.01427,
+  "measured": true,
+  "n": 115,
+  "p50_s": 0.01306,
+  "p95_s": 0.02146,
+  "throughput_per_s": 70.0826,
+  "total_s": 1.641,
+  "unit": "article"
+}

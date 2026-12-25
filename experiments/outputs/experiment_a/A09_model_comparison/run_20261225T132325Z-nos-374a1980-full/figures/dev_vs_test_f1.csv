@@ -1,0 +1,10 @@
+experiment_id,experiment,strict_micro_f1,test_strict_micro_f1,gap_test_minus_dev
+A00,Qwen3-4B zero-shot,0.5004,0.5282,0.0278
+A01,BiLSTM-CRF,0.8709,0.866,-0.0049
+A02,PhoBERT-softmax,0.9554,0.9524,-0.003
+A03,PhoBERT-CRF,0.963,0.9539,-0.0091
+A04,XLM-R-softmax,0.9522,0.9566,0.0044
+A05,GLiNER zero-shot,0.6509,0.6524,0.0015
+A06,GLiNER fine-tuned,0.9637,0.9638,0.0001
+A07,Qwen3-4B few-shot,0.5492,0.5308,-0.0184
+A08,Qwen3-4B QLoRA,0.8013,0.7934,-0.0079

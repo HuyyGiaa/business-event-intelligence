@@ -1,0 +1,85 @@
+{
+  "approach": "supervised token-based NER (no pretrained Transformer)",
+  "architecture": "word embedding (Train vocabulary, random init) -> BiLSTM -> linear -> CRF",
+  "comparable": true,
+  "cost": {
+    "per_1000_articles_usd": 0.0098,
+    "per_1000_basis": "mean measured per-article wall time (one article at a time) x hourly price"
+  },
+  "dev": {
+    "COMPANY_f1": 0.7454,
+    "LOCATION_f1": 0.9234,
+    "MONEY_f1": 0.9838,
+    "PERSON_f1": 0.8986,
+    "fn": 508,
+    "fp": 302,
+    "overlap_macro_f1": 0.9141,
+    "overlap_micro_f1": 0.9044,
+    "strict_macro_f1": 0.8878,
+    "strict_macro_precision": 0.9139,
+    "strict_macro_recall": 0.8664,
+    "strict_micro_f1": 0.8739,
+    "strict_micro_f1_ci_high": 0.8956,
+    "strict_micro_f1_ci_low": 0.8496,
+    "strict_micro_precision": 0.9028,
+    "strict_micro_recall": 0.8467,
+    "tp": 2806
+  },
+  "dev_articles": 115,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "A01",
+  "experiment_name": "bilstm_crf",
+  "kind": "full",
+  "latency": {
+    "definition": "per-article wall time, one article at a time",
+    "max_s": 0.23977,
+    "mean_s": 0.07661,
+    "measured": true,
+    "n": 115,
+    "p50_s": 0.06838,
+    "p95_s": 0.14218,
+    "throughput_per_s": 13.0533,
+    "total_s": 8.81,
+    "unit": "article"
+  },
+  "measured_vs_estimated": "every number in this file is measured in this run",
+  "model": {
+    "device": "cuda",
+    "total_parameters": 2202900,
+    "trainable_parameters": 2202900,
+    "vocabulary": {
+      "dev_oov_rate": 0.011016,
+      "min_freq": 2,
+      "train_token_coverage": 0.996597,
+      "train_tokens": 947321,
+      "train_types": 9523,
+      "vocab_size": 6301
+    }
+  },
+  "run_id": "20261224T134124Z-s319-81f81da7-full",
+  "split": "dev",
+  "status": "completed",
+  "train_articles": 920,
+  "training": {
+    "best_checkpoint": "checkpoints/best.pt",
+    "best_dev_score": 0.8739,
+    "best_epoch": 24,
+    "early_stopping": {
+      "bad_epochs": 8,
+      "patience": 8,
+      "stopped_early": true
+    },
+    "epochs_run": 32,
+    "global_steps": 3680,
+    "max_steps_cap": null,
+    "peak_gpu_allocated_gib": 1.105,
+    "peak_gpu_reserved_gib": 1.631,
+    "resumed": false,
+    "selection_metric": "strict_micro_f1",
+    "total_parameters": 2202900,
+    "trainable_parameters": 2202900,
+    "training_cost_note": "measured training time x configured hourly price",
+    "training_cost_usd": 0.2085,
+    "training_seconds_measured": 1628.582
+  }
+}

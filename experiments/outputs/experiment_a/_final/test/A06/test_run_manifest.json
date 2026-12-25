@@ -1,0 +1,49 @@
+{
+  "articles": 115,
+  "evaluation": {
+    "config": "experiments/initial_baseline/configs/baseline_v1_vllm.toml",
+    "config_sha256": "77b51023f099256a1e7b11549d90a8da2a946913b7838722f1a6b4ec118a2c27",
+    "version": "phase3.18-eval-v3"
+  },
+  "experiment_id": "A06",
+  "frozen_entry": {
+    "artifact": {
+      "artifact_dir": "experiments/model_artifacts/experiment_a/A06_gliner_finetuned/20261225T091335Z-s2-7a45f4f5-full",
+      "sha256sums": "101f9e6edfe95007141a319779c3caa8e2a26e2199ec5ab1043169392064f8d3",
+      "verifications_passed": [
+        "reload_cpu_20261225T172932.json"
+      ],
+      "weights_sha256": "b2842e907edb97e7e7252578a86148a71c8f825663f266eef54f6ca68b4b588f"
+    },
+    "run": {
+      "config_resolved_sha256": "7a45f4f54bf65443e94a10e252c8506ca84edf9e4d104eb946b4464a04fd5c61",
+      "dev_strict_micro_f1": 0.9637,
+      "model": {
+        "license": "apache-2.0",
+        "repo": "urchade/gliner_multi-v2.1",
+        "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6"
+      },
+      "run_dir": "experiments/outputs/experiment_a/A06_gliner_finetuned/run_20261225T091335Z-s2-7a45f4f5-full",
+      "run_id": "20261225T091335Z-s2-7a45f4f5-full",
+      "run_sha256sums": "88b6f0bdfaa91abcf14ccabbb9cf969910346a08f23299d926b5cc6d2ff121a7",
+      "seed": 2,
+      "status": "completed"
+    }
+  },
+  "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+  "note": "predictions/ quote article text and stay local; metrics/ are shareable",
+  "prediction_run": {
+    "articles": 115,
+    "data_source": "repo",
+    "device": "cpu",
+    "ended_at": "2026-12-25T11:16:54Z",
+    "experiment_id": "A06",
+    "frozen_manifest_sha256": "a41fb0dba3d17922b7cedbb8ca1348816698e3919d6e93f69f1b6437b9db0dba",
+    "predictions_sha256": "164e4e6961e87f3de5221b8a612b981272866d708748c50e6c11cd7b983606ed",
+    "reference_labels_loaded": false,
+    "seconds": 960.7,
+    "started_at": "2026-12-25T11:00:53Z"
+  },
+  "scored_at": "2026-12-25T11:17:05Z",
+  "split": "test"
+}

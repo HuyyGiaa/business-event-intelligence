@@ -1,0 +1,9 @@
+label,source,mentions
+COMPANY,gold,1110
+COMPANY,predicted,1155
+PERSON,gold,426
+PERSON,predicted,87
+LOCATION,gold,1284
+LOCATION,predicted,867
+MONEY,gold,494
+MONEY,predicted,451

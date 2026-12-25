@@ -1,0 +1,35 @@
+{
+  "A00": {
+    "run_dir": "experiments/outputs/experiment_a/A00_qwen3_zero_shot/run_20261224T110952Z-nos-1427acfc-full"
+  },
+  "A01": {
+    "run_dir": "experiments/outputs/experiment_a/A01_bilstm_crf/run_20261225T091654Z-s2-8074e52c-full",
+    "artifact_dir": "experiments/model_artifacts/experiment_a/A01_bilstm_crf/20261225T091654Z-s2-8074e52c-full"
+  },
+  "A02": {
+    "run_dir": "experiments/outputs/experiment_a/A02_phobert_softmax/run_20261225T093246Z-s2-bcee54f3-full",
+    "artifact_dir": "experiments/model_artifacts/experiment_a/A02_phobert_softmax/20261225T093246Z-s2-bcee54f3-full"
+  },
+  "A03": {
+    "run_dir": "experiments/outputs/experiment_a/A03_phobert_crf/run_20261225T091332Z-s2-0767f0e9-full",
+    "artifact_dir": "experiments/model_artifacts/experiment_a/A03_phobert_crf/20261225T091332Z-s2-0767f0e9-full"
+  },
+  "A04": {
+    "run_dir": "experiments/outputs/experiment_a/A04_xlmr_softmax/run_20261225T093735Z-s2-5e167ff9-full",
+    "artifact_dir": "experiments/model_artifacts/experiment_a/A04_xlmr_softmax/20261225T093735Z-s2-5e167ff9-full"
+  },
+  "A05": {
+    "run_dir": "experiments/outputs/experiment_a/A05_gliner_zero_shot/run_20261224T150523Z-nos-e07fc212-full"
+  },
+  "A06": {
+    "run_dir": "experiments/outputs/experiment_a/A06_gliner_finetuned/run_20261225T091335Z-s2-7a45f4f5-full",
+    "artifact_dir": "experiments/model_artifacts/experiment_a/A06_gliner_finetuned/20261225T091335Z-s2-7a45f4f5-full"
+  },
+  "A07": {
+    "run_dir": "experiments/outputs/experiment_a/A07_qwen3_few_shot/run_20261224T142407Z-s318-48c84cb4-full"
+  },
+  "A08": {
+    "run_dir": "experiments/outputs/experiment_a/A08_qwen3_lora/run_20261224T143632Z-s319-24767fe6-full",
+    "artifact_dir": "experiments/model_artifacts/experiment_a/A08_qwen3_lora/20261224T143632Z-s319-24767fe6-full"
+  }
+}

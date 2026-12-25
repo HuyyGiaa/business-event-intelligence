@@ -1,0 +1,10 @@
+experiment,total_parameters
+Qwen3-4B zero-shot,4022468096
+BiLSTM-CRF,2202900
+PhoBERT-softmax,134414601
+PhoBERT-CRF,134414700
+XLM-R-softmax,277459977
+GLiNER zero-shot,288949504
+GLiNER fine-tuned,288949504
+Qwen3-4B few-shot,4022468096
+Qwen3-4B QLoRA,2238840320

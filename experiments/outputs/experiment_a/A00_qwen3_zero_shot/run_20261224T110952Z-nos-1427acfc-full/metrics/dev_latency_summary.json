@@ -1,0 +1,12 @@
+{
+  "definition": "per-article sum of vLLM request latencies (queue-inclusive, batched)",
+  "max_s": 50.5015,
+  "mean_s": 14.1311,
+  "measured": true,
+  "n": 115,
+  "p50_s": 12.9722,
+  "p95_s": 26.1627,
+  "throughput_per_s": 0.0708,
+  "total_s": 1625.076,
+  "unit": "article"
+}

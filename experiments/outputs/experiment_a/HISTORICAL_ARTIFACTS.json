@@ -1,0 +1,96 @@
+{
+  "purpose": "Initial Baseline (Phase 3.18) Dev artifacts imported by A00 without copying or new inference.",
+  "canonical_root": "data/phase3/initial_baseline/dev_vllm_bf16",
+  "files": [
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/SHA256SUMS",
+      "bytes": 1479,
+      "sha256": "bedbbbc38cc8c17c561507203a41821e6171c95366530d17c551efc20598974f"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/a0_article_metrics.jsonl",
+      "bytes": 62171,
+      "sha256": "457bd7e1c3b62117a1261b9cccc25fe5f3f9317cc053624a75dc5e6577b69650"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/a0_error_records.jsonl",
+      "bytes": 639250,
+      "sha256": "24b3f62ee9d40c1a54a25336aad4a1bb1460f0f03642d34e9af86113c266a606"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/a0_metrics.json",
+      "bytes": 4545,
+      "sha256": "3fe9b2f41ae15005d61c78af748187357904a9a9eeaa6ccff71217dd9506963a"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/a0_predictions.jsonl",
+      "bytes": 264231,
+      "sha256": "af822ed9a776d753eb8b76ea1a3bdac59fcc8552dc9dc6197e876565d069180e"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/a0_raw_outputs.jsonl",
+      "bytes": 266555,
+      "sha256": "055384c538455dad34b9c9d412bd0f3bd24c6ae0ce5aee6b8a1ad0ac8972256b"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_article_metrics.jsonl",
+      "bytes": 56460,
+      "sha256": "e212ef6f3244465229f3a1b8e4a3df17f23c42a2f1b267855d179eb114460edf"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_error_records.jsonl",
+      "bytes": 107386,
+      "sha256": "1e276a10e4f654b61a3e9e9880bd560d86a141f2af84bab4e9059a5c4c8e652d"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_metrics.json",
+      "bytes": 6139,
+      "sha256": "8673c0c3e591e39b0bc032a91a1bfc55c755aa5fefa4985bbe5b4e3fbd052fe3"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_predictions.jsonl",
+      "bytes": 98226,
+      "sha256": "b9868fd353193c93f6cb7d94eda8e5910ca2adec987c9920b1ad822faf5ecc93"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_raw_outputs.jsonl",
+      "bytes": 183562,
+      "sha256": "e50dac634f5584b8651595fd0b06f746b02dcd1d8ee6bc36790f7a70dd939033"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/context_preflight_dev.json",
+      "bytes": 755,
+      "sha256": "d2886831a5f45264cb46575de39deddb77f719ba4c90724fd7e7cc8abcd3b2fa"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/hardware_report.json",
+      "bytes": 3497,
+      "sha256": "bcf1ab749e325008785e51a4645b7d4cc9254cf0008adb7ba1aeb6ce067dca12"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/inference_failures.jsonl",
+      "bytes": 180,
+      "sha256": "1bcbaa7dcc717b785c820c4d9112590e7c592c796c694feda529c580f2298c5b"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/model_config.json",
+      "bytes": 2515,
+      "sha256": "7ac579d86d5847fb81d21946277d264cd8fd43cd1a90f6baae0f092c63d95f00"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/run_manifest.json",
+      "bytes": 8257,
+      "sha256": "d5fb8bc6f8df7c1055c3e410fb8d78c0f8446fb9248008e08fee3669347adda3"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/runtime_metrics.json",
+      "bytes": 4377,
+      "sha256": "ba26db2b33854888711133a9e85450a4252aecfe5eadf3d14617fe38bbc7be9b"
+    },
+    {
+      "path": "data/phase3/initial_baseline/dev_vllm_bf16/sessions.jsonl",
+      "bytes": 3162,
+      "sha256": "4f18cb31aa8deaf8091e13616e12470fdcd1fe5d11d22ab14acdb154914e1cc3"
+    }
+  ]
+}

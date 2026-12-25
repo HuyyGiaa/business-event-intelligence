@@ -47,3 +47,46 @@ derby.log
 .idea/
 .vscode/
 .ipynb_checkpoints/
+
+# Experiment A / centralized experiment outputs (keep configs, manifests, metrics, figures, notebooks).
+# Model weights and large checkpoints.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+experiments/outputs/**/merged_model/
+# Predictions, error records and lost-span lists hold article excerpts; few-shot prompts hold Train articles.
+experiments/outputs/**/predictions/
+experiments/outputs/**/inputs/
+experiments/outputs/**/lost_spans/
+# Packaged runs and executed-notebook scratch copies.
+experiments/outputs/**/_packages/
+experiments/outputs/experiment_a/_executed/
+# Caches and temporary training files.
+.cache/
+.hf_cache/
+.uv-cache/
+wandb/
+**/runs/tensorboard/
+*.tmp
+.venv-*/
+# Review packages are shared outside git.
+/*.zip
+/*.zip.sha256
+# Experiment runs: only configs, manifests, SHA256SUMS, metrics and figures of reported runs go into git.
+# Executed notebooks and logs can echo article excerpts; smoke runs are not results; alignment reports list
+# lost gold spans with surrounding words.
+experiments/outputs/**/executed_notebook.ipynb
+experiments/outputs/**/logs/
+experiments/outputs/**/run_*-smoke/
+experiments/outputs/**/run_*-gpu_smoke/
+experiments/outputs/**/metrics/alignment_*.json
+experiments/outputs/experiment_a/_downloads/
+experiments/outputs/experiment_a/_alignment/
+experiments/outputs/experiment_a/_instance_logs/
+
+# Exported model artifacts (weights): never versioned, never pushed (public repository)
+/experiments/model_artifacts/

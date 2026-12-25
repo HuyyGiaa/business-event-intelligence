@@ -1,0 +1,6 @@
+question,dev_f1,test_f1
+Encoder Transformer vs DL truyền thống (A02/A03/A04 vs A01),"A01 0.8709, A02 0.9554, A03 0.963, A04 0.9522","A01 0.866, A02 0.9524, A03 0.9539, A04 0.9566"
+CRF head vs softmax trên PhoBERT (A03 vs A02),"A02 0.9554, A03 0.963","A02 0.9524, A03 0.9539"
+PhoBERT vs XLM-R cùng head softmax (A02 vs A04),"A02 0.9554, A04 0.9522","A02 0.9524, A04 0.9566"
+Fine-tune span-based GLiNER (A06 vs A05),"A05 0.6509, A06 0.9637","A05 0.6524, A06 0.9638"
+"LLM: zero-shot → few-shot → QLoRA (A00, A07, A08)","A00 0.5004, A07 0.5492, A08 0.8013","A00 0.5282, A07 0.5308, A08 0.7934"

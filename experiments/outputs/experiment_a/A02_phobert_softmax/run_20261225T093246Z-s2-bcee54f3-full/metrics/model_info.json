@@ -1,0 +1,11 @@
+{
+  "backbone_layers": 12,
+  "head": "softmax",
+  "hidden_size": 768,
+  "max_length": 256,
+  "pretrained": true,
+  "repo": "vinai/phobert-base",
+  "revision": "ce23bbd954438fd5299906435183a8f9c93d009a",
+  "total_parameters": 134414601,
+  "trainable_parameters": 134414601
+}

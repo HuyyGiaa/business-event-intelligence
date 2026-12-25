@@ -1,0 +1,10 @@
+experiment_id,experiment,approach,architecture,total_parameters,trainable_parameters
+A00,Qwen3-4B zero-shot,zero-shot generative NER,"Qwen3-4B (decoder-only LLM), BF16, vLLM 0.35.0; JSON list of (text, label, field) -> every occurrence aligned",4022468096,0
+A01,BiLSTM-CRF,supervised token-based NER (no pretrained Transformer),"word embedding (Train vocabulary, random init) -> BiLSTM -> linear -> CRF",2202900,2202900
+A02,PhoBERT-softmax,supervised token classification,PhoBERT-base -> dropout -> linear -> softmax over BIO tags of the first subword of each word,134414601,134414601
+A03,PhoBERT-CRF,supervised sequence labelling,PhoBERT-base -> dropout -> linear (emissions) -> linear-chain CRF over the first subword of each word,134414700,134414700
+A04,XLM-R-softmax,supervised token classification,XLM-RoBERTa-base -> dropout -> linear -> softmax over BIO tags of the first subword of each word,277459977,277459977
+A05,GLiNER zero-shot,zero-shot span-based NER,"GLiNER multi v2.1 (mDeBERTa-v3-base encoder, span representations scored against entity-type prompts)",288949504,288949504
+A06,GLiNER fine-tuned,supervised span-based NER,GLiNER multi v2.1 fine-tuned on Train (same checkpoint and prompts as A05),288949504,288949504
+A07,Qwen3-4B few-shot,few-shot generative NER,Qwen3-4B as A00 + k worked Train examples in the system prompt,4022468096,0
+A08,Qwen3-4B QLoRA,supervised generative NER (optional experiment),"Qwen3-4B, 4-bit NF4 frozen base + LoRA adapters on all attention/MLP projections, A0 task format",2238840320,33030144

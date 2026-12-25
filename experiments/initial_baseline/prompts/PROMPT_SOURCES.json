@@ -1,0 +1,12 @@
+{
+ "guideline": {
+  "path": "ANNOTATION_GUIDELINES_v0.4.md",
+  "sha256": "6a083f04b2ed070344fef869d472bcf51db12055ba58fc439b6250c9ac0bd0fb"
+ },
+ "addendum": {
+  "path": "ANNOTATION_GUIDELINES_v0.4-rev1_ADDENDUM_1.md",
+  "sha256": "92396826ac7a8cbc3fa2385a533142a375d09647aab58b05c3e9badd4681f390"
+ },
+ "a0_ner_v1.md": "66a8e671d144d55c08ef3a04845ca71fab533325c180c99fb2ea05e69094f701",
+ "b0_events_v1.md": "70c576eea2b01cedf86c21f1fca94ad9c52243bdd1f3619ff1794267a9b29fe1"
+}

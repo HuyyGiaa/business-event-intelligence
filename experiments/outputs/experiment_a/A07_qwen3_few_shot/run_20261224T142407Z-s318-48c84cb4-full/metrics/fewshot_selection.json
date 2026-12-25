@@ -1,0 +1,31 @@
+{
+  "article_ids": [
+    "0f947ed226a2213e36f0f608924f3b6358602e691239f639898293491bc2cef3",
+    "def17ee08bd0b33ad79b334ba80aa93b706a68d6ab7515845c1735beba637e90",
+    "993c80969af5034493f3349d386d69fd6bea6034086ad8b55613fc801e200b8a"
+  ],
+  "candidates": 29,
+  "chunk_plan_check": {
+    "articles": 115,
+    "chunks": 134,
+    "different": [],
+    "identical": 115
+  },
+  "example_ids": [
+    "0f947ed226a2213e36f0f608924f3b6358602e691239f639898293491bc2cef3",
+    "def17ee08bd0b33ad79b334ba80aa93b706a68d6ab7515845c1735beba637e90",
+    "993c80969af5034493f3349d386d69fd6bea6034086ad8b55613fc801e200b8a"
+  ],
+  "extra_prompt_tokens": 2211,
+  "k": 3,
+  "labels_covered": [
+    "COMPANY",
+    "LOCATION",
+    "MONEY",
+    "PERSON"
+  ],
+  "max_content_chars": 1500,
+  "n_ctx": 10403,
+  "pool": "train",
+  "seed": 319
+}

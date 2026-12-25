@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "9f240e7ea13f278302867fe5b59a1fdf3c1b56b3d8267a95fad60102379159ee",
+    "source": "experiments/experiment_a/configs/a02_phobert_softmax.toml"
+  },
+  "adapter": {
+    "max_length": 256,
+    "overlap_words": 32,
+    "segmenter": "vncorenlp"
+  },
+  "experiment": {
+    "approach": "supervised token classification",
+    "architecture": "PhoBERT-base -> dropout -> linear -> softmax over BIO tags of the first subword of each word",
+    "display_name": "PhoBERT-softmax",
+    "id": "A02",
+    "name": "phobert_softmax",
+    "research_question": "How much does a Vietnamese pretrained encoder gain over training from scratch? (CRF ablation baseline)"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "inference": {
+    "eval_batch_size": 64
+  },
+  "model": {
+    "dropout": 0.1,
+    "head": "softmax",
+    "license": "mit (model card); repository gated on Hugging Face: accept the terms and log in",
+    "pretrained": true,
+    "repo": "vinai/phobert-base",
+    "revision": "ce23bbd954438fd5299906435183a8f9c93d009a"
+  },
+  "training": {
+    "batch_size": 16,
+    "bf16": true,
+    "epochs": 20,
+    "grad_accum": 1,
+    "gradient_checkpointing": false,
+    "head_lr": 0.001,
+    "lr": 3e-05,
+    "max_grad_norm": 1.0,
+    "patience": 4,
+    "seed": 319,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01
+  }
+}

@@ -1,0 +1,795 @@
+{
+  "purpose": "Index of the canonical EDA / error-analysis artifacts. Files are not copied.",
+  "canonical_roots": [
+    "data/phase3/eda",
+    "data/phase3/eda/advanced"
+  ],
+  "notebook_moves": [
+    {
+      "old": "experiments/eda/notebooks/01_silver_dataset_eda.ipynb",
+      "new": "experiments/notebooks/eda_error_analysis/01_silver_dataset_eda.ipynb",
+      "sha256_before": "02e05a880ed8e4988c1e60d1e8d98fd67cfc8a7f2cdf0a4812faaf4c74f5b4e0",
+      "sha256_after": "02e05a880ed8e4988c1e60d1e8d98fd67cfc8a7f2cdf0a4812faaf4c74f5b4e0",
+      "content_changed": false
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/02_annotated_dataset_eda.ipynb",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/02_annotated_dataset_eda.ipynb",
+      "sha256_before": "8b78536d2c8b789a55290b10893ef9b05437d2870e895b82002746dfbf884d85",
+      "sha256_after": "f48b518d5b891d3cf54349fc60c566db9069905a4b50f91072e9ae5a37d85b2c",
+      "content_changed": true
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/03_ner_baseline_error_analysis.ipynb",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/03_ner_baseline_error_analysis.ipynb",
+      "sha256_before": "17dde44c142fa66eeff4990997da19d10251ff01214efaaaabffb95f19cf01f7",
+      "sha256_after": "b6f561d2db3089a89b175a169bc653182479927a50a77b54e04c1139c1e7417e",
+      "content_changed": true
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/04_event_baseline_error_analysis.ipynb",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/04_event_baseline_error_analysis.ipynb",
+      "sha256_before": "073fa88beef911dcd3ced7a835790310807bc8bb816a9c34b4d7b1fb2a074047",
+      "sha256_after": "a487383642b50ef1944162cfb08c104d75914a32660dad13f0ff71256b9ecbc3",
+      "content_changed": true
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/05_baseline_system_analysis.ipynb",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/05_baseline_system_analysis.ipynb",
+      "sha256_before": "03737d8a0f2d0cfbbc8b5e8e01dcd5b5a817fad07247a0c8c7eb3e630bc0d286",
+      "sha256_after": "03737d8a0f2d0cfbbc8b5e8e01dcd5b5a817fad07247a0c8c7eb3e630bc0d286",
+      "content_changed": false
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/reviews/event_case_review.csv",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/event_case_review.csv",
+      "sha256_before": "861f147a08245c2afe3837596a45f17c1a59df2f2822a391d423245d2a6d3802",
+      "sha256_after": "861f147a08245c2afe3837596a45f17c1a59df2f2822a391d423245d2a6d3802",
+      "content_changed": false
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/reviews/ner_case_review.csv",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/ner_case_review.csv",
+      "sha256_before": "83879d542cc0fd6af7f194b32e3231a9b49942a925537fda7093f6387b8e5b0f",
+      "sha256_after": "83879d542cc0fd6af7f194b32e3231a9b49942a925537fda7093f6387b8e5b0f",
+      "content_changed": false
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/reviews/same_event_review.csv",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/same_event_review.csv",
+      "sha256_before": "49cc612eb27336ed266ca9c3bcbd7980ef8f67636d9ecd516886d3254f3ddbf5",
+      "sha256_after": "49cc612eb27336ed266ca9c3bcbd7980ef8f67636d9ecd516886d3254f3ddbf5",
+      "content_changed": false
+    },
+    {
+      "old": "experiments/eda/notebooks/advanced/reviews/unlabeled_occurrence_review.csv",
+      "new": "experiments/notebooks/eda_error_analysis/advanced/reviews/unlabeled_occurrence_review.csv",
+      "sha256_before": "334c4fb4ffb43e99f707697120c5aae0bc50b4aa30d5a607bd70d53b2ab0f645",
+      "sha256_after": "334c4fb4ffb43e99f707697120c5aae0bc50b4aa30d5a607bd70d53b2ab0f645",
+      "content_changed": false
+    }
+  ],
+  "note": "Moved notebooks were not re-executed; executed copies under data/phase3/eda keep the old paths in their recorded commands. Notebooks 02-04 differ only in the root-relative path of their reviews/ CSV inputs.",
+  "files": [
+    {
+      "path": "data/phase3/eda/01_silver_dataset_eda.full-output.ipynb",
+      "bytes": 1119082,
+      "sha256": "6b3c84c6e3001b8e6fd6a1a0a3299aabd7bab45d25c12322618d8c68492c4e88"
+    },
+    {
+      "path": "data/phase3/eda/advanced/ADVANCED_EDA_AND_ERROR_ANALYSIS_REPORT_vi.md",
+      "bytes": 13232,
+      "sha256": "ab3e1b51a1e22b71851b7d1b740602cc95adc0062258e15e62be744e5124ddc0"
+    },
+    {
+      "path": "data/phase3/eda/advanced/SHA256SUMS",
+      "bytes": 12926,
+      "sha256": "5c3c1e707c9725b6345678c6bc18095e68cd64a47bcf56eef47e41ac1a389700"
+    },
+    {
+      "path": "data/phase3/eda/advanced/annotation_issue_candidates.csv",
+      "bytes": 1509,
+      "sha256": "2117be326e8f08ff7710202d165019a1baa3d0ba9efc0a4e3084fc455106e502"
+    },
+    {
+      "path": "data/phase3/eda/advanced/cases/annotation_boundary_rule_hits.csv",
+      "bytes": 1662,
+      "sha256": "b916195bd446f148f01470215b7e6adde9671fac6bb22f643e990dc9e0676efc"
+    },
+    {
+      "path": "data/phase3/eda/advanced/cases/annotation_unlabeled_occurrence_review.csv",
+      "bytes": 13879,
+      "sha256": "d20f1acf55fe8edd1928f9ce58d6afcc0d7f8178aa3fab8225c2205accd4aed6"
+    },
+    {
+      "path": "data/phase3/eda/advanced/cases/event_error_cases_reviewed.csv",
+      "bytes": 30261,
+      "sha256": "a8cef55ca07d6f0c9dba1bfdbb9ed4593ab7ef12b4f7a923f266750b3dea92c8"
+    },
+    {
+      "path": "data/phase3/eda/advanced/cases/event_evaluator_issue_candidates.csv",
+      "bytes": 1411,
+      "sha256": "c640b02dc767147039f38c671ec07ecdf3d76c9ebae0199e4b839b501cc612a1"
+    },
+    {
+      "path": "data/phase3/eda/advanced/cases/event_same_event_candidates_reviewed.csv",
+      "bytes": 14752,
+      "sha256": "fd84b2b8e48e1567e0ee9751c8707d4760e11d04e8c77f0fb11d08c293b60d54"
+    },
+    {
+      "path": "data/phase3/eda/advanced/cases/ner_error_cases_reviewed.csv",
+      "bytes": 19823,
+      "sha256": "df8e8566f0bf0381a35692bbc4539604117db4ffd49d72df6561c65b84f37324"
+    },
+    {
+      "path": "data/phase3/eda/advanced/cases/ner_evaluator_pipeline_issue_candidates.csv",
+      "bytes": 938,
+      "sha256": "a512fa3868d5b9cba537752a7c7d26da09e100376909ff974e296cae5190cdc8"
+    },
+    {
+      "path": "data/phase3/eda/advanced/evaluator_issue_candidates.csv",
+      "bytes": 2318,
+      "sha256": "0936b2f64c772e55a37c1fcc9a8ba068b270edf5a0b93b6cb39a41564a7a968b"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/A1_source_month_tokens_by_split.png",
+      "bytes": 167805,
+      "sha256": "98f5a460e3d039819e40e3b6bf08b7c81352dfe16706f7c4a4caa793b1c13aed"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/A2_length_density_by_source.png",
+      "bytes": 114082,
+      "sha256": "65a669983051e53c534f485c0ed8f948c0899d8c63004bcc75f227da764e5298"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/B1_labels_per_article_span_length.png",
+      "bytes": 120462,
+      "sha256": "3a62651782e27860f0a90988bf37b20402eb729d05586e08296366c0787d9cc0"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/B2_rank_frequency_forms.png",
+      "bytes": 88900,
+      "sha256": "75b662be63acdf01b2494da0d1d7e4676891c39e2447d4f486af8355623d8681"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/B3_label_cooccurrence_and_source_mix.png",
+      "bytes": 105145,
+      "sha256": "c9ba3f9cc67ea6600681478509ef0852f660d9d6c1e1bc4e46fff2e1eeb6a4a9"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/B4_train_dev_surface_overlap.png",
+      "bytes": 53123,
+      "sha256": "7cf7e5b136378349d3a490bd610322306ecd212f17411538266448752fb68f69"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/C1_event_types_counts_cooccurrence.png",
+      "bytes": 247550,
+      "sha256": "4ebc2fc62fa2651dbd24e218f7bc06646070e3940009aab7b1cba6f49b5d1c53"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/C2_participants_evidence.png",
+      "bytes": 152812,
+      "sha256": "173c50188a7790b580b4de0a89e181ef14b558fb12c20e16caa235d459b53551"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/02_annotated_dataset_eda/C3_entity_event_density.png",
+      "bytes": 186114,
+      "sha256": "64efa6e095fd5649dd9025f09b65918d70734101b2d902f229c949a4dcf39dce"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/03_ner_baseline_error_analysis/1_per_label_per_source.png",
+      "bytes": 92606,
+      "sha256": "d72c890007ff870101a72635c4568e7282ac4cbbece07112ddaaad8492d2f84f"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/03_ner_baseline_error_analysis/2_error_taxonomy.png",
+      "bytes": 90330,
+      "sha256": "49d9e40c488327c696a2ba7d9752ca20f8a7701e40598abccca01936b6638f26"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/03_ner_baseline_error_analysis/4_slices.png",
+      "bytes": 250665,
+      "sha256": "c76ddbc65b0ab36757d81855d9aa278b1acb8d0fc0c4eb308f9464005c722a01"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/03_ner_baseline_error_analysis/5_label_deep_dive.png",
+      "bytes": 97456,
+      "sha256": "ba806cb4db01132a2e9a49a4597b50087805ea831d4649d1f59f49116b4f192b"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/04_event_baseline_error_analysis/1_per_type_per_source.png",
+      "bytes": 97624,
+      "sha256": "8348e2e562ac7a5e813c8cce35061cfc592989dec8dff6c474ceb2cbda92e8a8"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/04_event_baseline_error_analysis/2_event_error_taxonomy.png",
+      "bytes": 156624,
+      "sha256": "c9f86ba74da8e7b0272b598fadb0ee4666f9dfa997f1de8be1c2034d6826d352"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/04_event_baseline_error_analysis/3_slices.png",
+      "bytes": 171843,
+      "sha256": "3ff7fa5f9d6031ddd9af0b84c4b539824207fee8f844a0bb0ec8275736dc53a3"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/04_event_baseline_error_analysis/4_matching_score_distributions.png",
+      "bytes": 77890,
+      "sha256": "2fd5c69ba4e4e9712feda238894dd56e2a6ca4d645ba59e3a24d085c3c7a2c81"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/05_baseline_system_analysis/1_latency_ecdf.png",
+      "bytes": 115981,
+      "sha256": "8eda5e5f5f2dbfd21bb53db8ae857b79ae1c0d65e139b4c68d1dffd386a9c036"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/05_baseline_system_analysis/2_tokens_vs_latency.png",
+      "bytes": 153110,
+      "sha256": "86467bbd5e2408941e290afc29ea8b11e2d17afcfb1f7c112a5f2aefed1fb710"
+    },
+    {
+      "path": "data/phase3/eda/advanced/figures/05_baseline_system_analysis/3_length_chunks_latency_quality.png",
+      "bytes": 122189,
+      "sha256": "a0c8698809cc43cf771c0282ac402652c24c45caa41c3ddf97e6961b48cec97a"
+    },
+    {
+      "path": "data/phase3/eda/advanced/notebooks/02_annotated_dataset_eda.ipynb",
+      "bytes": 1032573,
+      "sha256": "85f9f2124b1278b0bd66ccb09000b3e08da18c02af8ab2d6a82aaa7e0ac8ed97"
+    },
+    {
+      "path": "data/phase3/eda/advanced/notebooks/03_ner_baseline_error_analysis.ipynb",
+      "bytes": 477926,
+      "sha256": "c289687dc1160b0abb0e82bf2bb9993ad7e1d7dafb3cb42ea527058e7bf3757c"
+    },
+    {
+      "path": "data/phase3/eda/advanced/notebooks/04_event_baseline_error_analysis.ipynb",
+      "bytes": 501922,
+      "sha256": "289527318ae0cc20a25344e8790b3925a06e5fe26b17b3ddd956db486a008a00"
+    },
+    {
+      "path": "data/phase3/eda/advanced/notebooks/05_baseline_system_analysis.ipynb",
+      "bytes": 337099,
+      "sha256": "b749fc6593018ca2aafdeb6bb4130a2a09c06ad33bc94bb2be20126244223ffc"
+    },
+    {
+      "path": "data/phase3/eda/advanced/reproducibility_manifest.json",
+      "bytes": 4401,
+      "sha256": "702fe0c2c476f886534e26836d194887087807a1015696177b5e8d4526269fc8"
+    },
+    {
+      "path": "data/phase3/eda/advanced/research_hypotheses.csv",
+      "bytes": 7351,
+      "sha256": "f1618d6ecc43e5fa0075b85a71c852031fa1ff4577429dcd57018c534def4dad"
+    },
+    {
+      "path": "data/phase3/eda/advanced/summaries/02_annotated_dataset_eda.json",
+      "bytes": 6667,
+      "sha256": "e1163ddbb8075c148b2042e9aa7bc5b4f54d520c07020a7b30593d0d3f808f77"
+    },
+    {
+      "path": "data/phase3/eda/advanced/summaries/03_ner_baseline_error_analysis.json",
+      "bytes": 4578,
+      "sha256": "186236a5fb69d35b66e3f4e8adbca1f253ca0d7c7c2e75f42ee6a930ed860089"
+    },
+    {
+      "path": "data/phase3/eda/advanced/summaries/04_event_baseline_error_analysis.json",
+      "bytes": 5381,
+      "sha256": "52d59ef10f3f939bd8ae623e2ea3d8281f13cb5c3b2a956e2afa938501c52259"
+    },
+    {
+      "path": "data/phase3/eda/advanced/summaries/05_baseline_system_analysis.json",
+      "bytes": 5616,
+      "sha256": "132d2b7d934cc913936e51bfb63bf29dddff55292a0aac1fd60fb3236b8a84b6"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/A_length_summary_by_split.csv",
+      "bytes": 1118,
+      "sha256": "57eb07ca674e111dea45cb2f1d5c05dab76999c1aedb7d7c819f122771d8069c"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/A_means_by_source.csv",
+      "bytes": 372,
+      "sha256": "7b7db5507b7a7152e84622bc28df975cda26dea5b91474cc670c565f9f39ad6a"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/A_published_month_by_split.csv",
+      "bytes": 131,
+      "sha256": "6ff3e3598871d8fe6dac7d7aa64436ea7fadcf7e3932f5c6e981d2ba69fc313c"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/A_source_by_split.csv",
+      "bytes": 101,
+      "sha256": "c1c112462054cd40b6e927f1cb6b44ed8cad514d1630b050c8087d428ed09c68"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/A_train_dev_shift_tests.csv",
+      "bytes": 361,
+      "sha256": "d9a78ff4b18376021236b64c8a5396f405fc09e5ff405699f6e096a0065274a3"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_density_by_length_quartile.csv",
+      "bytes": 269,
+      "sha256": "2405821b826e8db85212fd703312cd56737d849851b66ff571b3a18fcfba565c"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_entities_per_article.csv",
+      "bytes": 1488,
+      "sha256": "665140353399c48ed0a8d7f0da423dd4f37983b808da0da40f9ca678cb62875b"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_field_share_by_label.csv",
+      "bytes": 112,
+      "sha256": "73d69315333a1422752be3df850f57ba4d26894d79a958876e0e4fac817c8641"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_forms_with_multiple_labels.csv",
+      "bytes": 577,
+      "sha256": "5bfe5a4d9cfd1028e1abe0c521c9ee4b28e7e79583f1206f651d4cb0c94aef43"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_label_cooccurrence_articles.csv",
+      "bytes": 125,
+      "sha256": "c95b0b6644f205279050001091fb6521ecbc2ebfd4f3d4af7136880e35c63c05"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_label_counts.csv",
+      "bytes": 163,
+      "sha256": "e42b83fb28d7ff1259ac57aaff6267df945952503469ab65efbaf7e868faf33c"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_label_share_by_source.csv",
+      "bytes": 226,
+      "sha256": "af1da41f8d39e7914e156d649ff1897fc867106116335137b14d48ec670a5abe"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_long_tail_by_label.csv",
+      "bytes": 266,
+      "sha256": "f4fffe832cf6110180fd7c2c6fab10d54c653fd22d48313fc6c7319ee962ea47"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_span_length_by_label.csv",
+      "bytes": 788,
+      "sha256": "242ef3df63aa7b5661064d6545ef16a689e01bbda5a424c3d7ce01273759d2ac"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_top10_forms_by_label.csv",
+      "bytes": 1037,
+      "sha256": "b7d2958c65b6f35783a098d0fee621c2d15f1cbd8636053e82d98954cf5c702f"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/B_train_dev_surface_overlap.csv",
+      "bytes": 305,
+      "sha256": "c3da14b73366588b346e0d08ff2816350cd76a10b21b5fbdf4e4513fc9571d2c"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/C_event_bucket_share_by_split.csv",
+      "bytes": 67,
+      "sha256": "168afcb4132844612369d3b3081e2390e16d59edcffd74bffe2ffff58a75090e"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/C_event_type_counts.csv",
+      "bytes": 143,
+      "sha256": "415e15897a8e2ed3a8aa942a21155764c58c64891c0debef5a59b084cc1bebdf"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/C_events_by_length_quartile.csv",
+      "bytes": 89,
+      "sha256": "03f590b627b0f230efedf40968cc1aebce31eeee24beef02d3bed363071a47c8"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/C_other_cue_groups.csv",
+      "bytes": 233,
+      "sha256": "2f982f5c1903f535212b3cb61fdb8d82f98e57a53261b9b47151b629a46bf505"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/C_participants_evidence_by_type.csv",
+      "bytes": 464,
+      "sha256": "2342e276df2d996786ed9f8ce8675725fd061785228ee708a0eadc62bdff448a"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/C_type_cooccurrence_articles.csv",
+      "bytes": 273,
+      "sha256": "d8bc4f7279dbe12241efcca22ca2ba11cbeb2fe4dfdbca78b42ae26957416eaf"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/C_type_share_by_source.csv",
+      "bytes": 348,
+      "sha256": "ebc36f897d1ee7c350e4601a6df1a7b6610b70f5d6382944e539d601b843dbd2"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/D_annotation_issue_summary.csv",
+      "bytes": 1509,
+      "sha256": "2117be326e8f08ff7710202d165019a1baa3d0ba9efc0a4e3084fc455106e502"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/D_entity_density_outliers.csv",
+      "bytes": 689,
+      "sha256": "2d724f4399ecd7e0fd544492fc3392bd0f9daeba320ce0cbefc78da0d91e7ac2"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/D_reference_event_pairs_evidence_overlap.csv",
+      "bytes": 494,
+      "sha256": "fade087e7804e22fee6cf590e3428a3572ca669d936a8f85a17eb739d8632c15"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/02_annotated_dataset_eda/D_unlabeled_occurrences_by_label.csv",
+      "bytes": 118,
+      "sha256": "88c103e1179aa0f3f97e30f61b0169205b010608c03a7c3bacbeda8907865823"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/1_overall_with_ci.csv",
+      "bytes": 180,
+      "sha256": "cb5a2cf79f685666ab5f95f59ca0e1d81d7cd934bb1ff55e223aa9258eb38226"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/1_per_label.csv",
+      "bytes": 334,
+      "sha256": "d2fc72d531ac2efbd1c1f04d88742aed63ef027a31fdceff10cfc6109451ad18"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/1_per_source_with_ci.csv",
+      "bytes": 384,
+      "sha256": "dae2624926f3648cadc08c3f4c3161b52c7402b76372f62aa76d18ef67cfc43e"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/2_pipeline_counts.csv",
+      "bytes": 394,
+      "sha256": "3fd5a15f8ad9430af43e2cd0278521818c4ff51601abaad66a1b7b02e677ff74"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/2_taxonomy_by_label.csv",
+      "bytes": 851,
+      "sha256": "410c8658aa3f83c0f316880a61a5e56e2b0b5af74662627a1c229089fa5668ee"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/2_ungrounded_by_label.csv",
+      "bytes": 58,
+      "sha256": "f0edeee8f6aca319aec48264e1d1bcd71f1803ee5a3fc3d1e2d030288fb2b7fe"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/3_form_omission_by_label.csv",
+      "bytes": 121,
+      "sha256": "dc4ada48b2c2fd02c6ac4b76a2c51a21c1bb230610794a053ccc10b66ee86c42"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/3_top_missed_forms.csv",
+      "bytes": 670,
+      "sha256": "5b9563fee556885c019d6d4c5646f4e7b27de9534efbb9ec74e083585d91d747"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/3_top_spurious_forms.csv",
+      "bytes": 683,
+      "sha256": "7f565c39293f3c26dca56a10059d79134d750c9ec8142feffd38d5264431b0b8"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/4_seen_in_train_by_label.csv",
+      "bytes": 401,
+      "sha256": "24a1b4f43ca91a51434a7b83ae2c1732b056cb724e7a7e9bcac0b953f252ffcd"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/4_slices.csv",
+      "bytes": 1676,
+      "sha256": "5ab086045eedab14be5667c066084d6925fa1df1289756d556e28310374a4f5d"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/5_fp_public_body_share.csv",
+      "bytes": 67,
+      "sha256": "87c60410c1ccb4c85ca1bfa77d8df1bdd2bc399fbb650dbf5ed98d662b0452ec"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/5_money_predictions_by_kind.csv",
+      "bytes": 66,
+      "sha256": "64a9ee7475b25dbf3af52b2801b34e78a4c86f2b554daf925f1d57b20dc82c8d"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/5_money_reference_recall_by_kind.csv",
+      "bytes": 72,
+      "sha256": "fb545198efe0c3c43a89200fd013813edb8da26459f004d4ef76d7c6d451c1d6"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/5_person_recall_by_span_words.csv",
+      "bytes": 88,
+      "sha256": "d5e7f27b6ad5ee536cc46b2d6f06c58c986c6246b811b1cf0ec13e463587363c"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/03_ner_baseline_error_analysis/6_label_confusion_exact_span.csv",
+      "bytes": 65,
+      "sha256": "d135b7130db1cc78a37ef40807581e2a63bab9765f446aa1018ac25df85a93b9"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/1_overall_with_ci.csv",
+      "bytes": 394,
+      "sha256": "4afd5f6ebedbe78f1ceef70ebd220bb469f7542728a923f72d8dc146f20d76c5"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/1_per_source_with_ci.csv",
+      "bytes": 385,
+      "sha256": "2a3c807cb51d0001b57c6231898e922471f17cf9245575b9e12902bd0b4ef2d6"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/1_per_type.csv",
+      "bytes": 430,
+      "sha256": "0a53e80cfd44f8f15d5c427a7b8ce6dd4276b4300e6e2dd9c24c2d007729f0d0"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/1_secondary_metrics.csv",
+      "bytes": 326,
+      "sha256": "7787650c301925c2dfaa6fe58998524a1c01b9df70f7383a3b4e96309193ea52"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/2_participant_error_causes.csv",
+      "bytes": 300,
+      "sha256": "8ea2702d7b53fbc5a6b49049d335ae9f89d3a88e4b269937678d1e1a284a5716"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/2_spurious_kinds.csv",
+      "bytes": 123,
+      "sha256": "c36e435b1592f2defeb997305665c58773e1f4b8de07f6dc79d4a132031c94af"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/2_taxonomy.csv",
+      "bytes": 430,
+      "sha256": "3f8317d7a7cee0ae500398f32f716c58679c2919d5263146f325540dcd465a3a"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/3_slices.csv",
+      "bytes": 1854,
+      "sha256": "df678facd5fb7b8d83cd9642cf68b96849e9ccc33b8fcbeaba96197bedf2d7db"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/4_matching_audit.csv",
+      "bytes": 1068,
+      "sha256": "7b18544b4eca65cd0b241c307027fb466ed6f8882acab3eda6994831e374af43"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/4_same_event_candidates_all.csv",
+      "bytes": 6340,
+      "sha256": "24dc09c4403277b3843ffedb976283376bb2fea408c5d722dd873d623e57c9c0"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/4_wrong_type_confusion.csv",
+      "bytes": 198,
+      "sha256": "d7230ba96c416d7b490ccf2323f8bf30fafa7ec41e066fc633ae32d4fb5bc5ee"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/04_event_baseline_error_analysis/5_other_by_cue.csv",
+      "bytes": 493,
+      "sha256": "9587ccd0fae8e060f0fd1d7207795b865a489362baad072cec446a624f372d81"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/1_batches.csv",
+      "bytes": 271,
+      "sha256": "1e4443b750f6493c704929374b51518b8b42c63bfc6c747c66d934b3ac5f4d6b"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/1_latency_percentiles.csv",
+      "bytes": 972,
+      "sha256": "3332da27890dd28ff6d420947f99594ff27a6cc73ab32d4e9d651719b5171c17"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/2_throughput.csv",
+      "bytes": 238,
+      "sha256": "96ebac689e22d5c05c9716cb590c100b5a1a5e126e3a30cd2ae8cb3c7a369f4e"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/2_token_distributions.csv",
+      "bytes": 676,
+      "sha256": "df385fc4405e80235ffde1f6c3270672504b4796286db1e816b3eba6d1896d78"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/3_chunks_latency_quality.csv",
+      "bytes": 321,
+      "sha256": "fb8b044c975590ada1a077675109f712e29f0dd6ab68e8609998219f79a3a7b3"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/4_gpu_sessions.csv",
+      "bytes": 206,
+      "sha256": "f8395df0bc28f6b908b0f2c71a0f33155fe1804806c760147595d41e4413b021"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/4_inference_failures.csv",
+      "bytes": 151,
+      "sha256": "8dd7f9b0c11d42282ee86d5cc348d1eda40f8ded907e259fe6f634bca1b8c771"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/4_reliability.csv",
+      "bytes": 298,
+      "sha256": "d36d42d51ed83cf60f33b35f2e6c04d36672bb0418b13d876d7f1c851f5920db"
+    },
+    {
+      "path": "data/phase3/eda/advanced/tables/05_baseline_system_analysis/5_cost_per_1000_articles.csv",
+      "bytes": 177,
+      "sha256": "abc403d21d2175bb9b23feabf2045d05da8996ad3d478904148aac0dc1df1588"
+    },
+    {
+      "path": "data/phase3/eda/figures/01_articles_by_source.png",
+      "bytes": 55776,
+      "sha256": "2fbee5fa326b0e3bce116ab60ab54b62b33b3eea2963e785993fe5f1f6878554"
+    },
+    {
+      "path": "data/phase3/eda/figures/02_missing_values.png",
+      "bytes": 74411,
+      "sha256": "9d535ff8d3c5f09b0eae8197416c89fa988e40f25f221e8611e8ba4b4c4703f4"
+    },
+    {
+      "path": "data/phase3/eda/figures/03_source_share_and_length.png",
+      "bytes": 117717,
+      "sha256": "c00df113fd048d2f6adced4e12f6b5c691d7ba631cc9f448bfba835ebb1797b9"
+    },
+    {
+      "path": "data/phase3/eda/figures/04_articles_by_month.png",
+      "bytes": 85474,
+      "sha256": "77dc8ab04258156d6689ef0672a1caf6e38d0d5f95c3f03f4070772c41646d9e"
+    },
+    {
+      "path": "data/phase3/eda/figures/05_heatmap_source_month.png",
+      "bytes": 77304,
+      "sha256": "4a598f61477c04bdb5367ffa11fa47960cf683fd464398c95d6f036e59c9f59a"
+    },
+    {
+      "path": "data/phase3/eda/figures/06_daily_last_30_days.png",
+      "bytes": 149579,
+      "sha256": "fb34467a26e3ec535132dfbfc363e03cb863515db8530291407f530e9a2602b5"
+    },
+    {
+      "path": "data/phase3/eda/figures/07_length_histograms.png",
+      "bytes": 77297,
+      "sha256": "abd8842ac2ea1905ba6893bed0f05f07ffe4f89aea96373d5869f42741c081d5"
+    },
+    {
+      "path": "data/phase3/eda/figures/08_length_ecdf_boxplot.png",
+      "bytes": 100005,
+      "sha256": "9ec0b2bd1947866f8847b78347df2b66252b4d1e66f5ca71d3dc0dc2a3b9d727"
+    },
+    {
+      "path": "data/phase3/eda/figures/09_near_duplicate_bands.png",
+      "bytes": 47779,
+      "sha256": "486d6c3ae04690a4bb2f82a5204914f7b5b6426c3deaa66693fe2f6361f8ceca"
+    },
+    {
+      "path": "data/phase3/eda/figures/10_quality_candidates.png",
+      "bytes": 97277,
+      "sha256": "ae3db0ac2348e2f8ed163ed4ff1800d6f698bca06872879af869bc2b33c2c4a2"
+    },
+    {
+      "path": "data/phase3/eda/figures/11_econ_keyword_coverage.png",
+      "bytes": 128026,
+      "sha256": "687fd02343ad08f6b26ac22630a9dad175bf4538d4280636e34cef1bd6398166"
+    },
+    {
+      "path": "data/phase3/eda/figures/12_top_ngrams.png",
+      "bytes": 138926,
+      "sha256": "e825284d391765c65982e1e4226f0d39e7cc69c8c76e253815fb56ef9d92da36"
+    },
+    {
+      "path": "data/phase3/eda/figures/13_econ_density.png",
+      "bytes": 62944,
+      "sha256": "cf81a13bd5f75cf5ab40c92ddae5743b493ad69c9bbdd5edfd1c3397eac57104"
+    },
+    {
+      "path": "data/phase3/eda/summary.json",
+      "bytes": 5819,
+      "sha256": "83ce2949e034c460798aac7b641bd01be7c964323e3180f1a720a2ec32bb0a9a"
+    },
+    {
+      "path": "data/phase3/eda/tables/articles_by_month_source.csv",
+      "bytes": 250,
+      "sha256": "3805265e4b256e1977b69dcf79567ff2c85b7d8708f81a0b3f86af55bb22cb51"
+    },
+    {
+      "path": "data/phase3/eda/tables/articles_by_source.csv",
+      "bytes": 146,
+      "sha256": "a0de2f3cba9427797f7789accd1351b503d1f00103c266a21e51b134974cafb9"
+    },
+    {
+      "path": "data/phase3/eda/tables/articles_by_year_source.csv",
+      "bytes": 115,
+      "sha256": "70fef8444e282dee276d453c7df1ff0db9a99767f7238d95416aeb6598eae5ef"
+    },
+    {
+      "path": "data/phase3/eda/tables/author_missing_by_source.csv",
+      "bytes": 153,
+      "sha256": "2b02856a66c2d2274593a823f39805983cfc185f297a4b5312782417f6bd588a"
+    },
+    {
+      "path": "data/phase3/eda/tables/content_quality_candidates.csv",
+      "bytes": 620,
+      "sha256": "5fe869f82f07d2c5424909ed7615d87faa731cf4497558f3c5452a7c27169e80"
+    },
+    {
+      "path": "data/phase3/eda/tables/content_quality_examples.csv",
+      "bytes": 1568,
+      "sha256": "430e2a7e0c63f5698ac2a63d2e3ce918472f8fcfe9041c67849fcf6b1cc19af1"
+    },
+    {
+      "path": "data/phase3/eda/tables/cross_source_candidate_pairs.csv",
+      "bytes": 3480,
+      "sha256": "08e0c79f32e0e86bcbd534c96605a9011abe748bf42d6eb0f627e5068e2ffd45"
+    },
+    {
+      "path": "data/phase3/eda/tables/econ_keyword_coverage_pct.csv",
+      "bytes": 433,
+      "sha256": "cb78b761131ae350471a1406f51702f5ec471f58a979a67e299fc50d8782c752"
+    },
+    {
+      "path": "data/phase3/eda/tables/exact_duplicates.csv",
+      "bytes": 233,
+      "sha256": "afb89f9dc3e2f92c4b68522f2e6a8b5e7fc8bda96d82b512aee10dea81dde8a6"
+    },
+    {
+      "path": "data/phase3/eda/tables/length_percentiles.csv",
+      "bytes": 426,
+      "sha256": "8d782ff48299ddd80e63263571bf5ad925514c6158917a9cb127cbf824d8627f"
+    },
+    {
+      "path": "data/phase3/eda/tables/length_threshold_exceedance_pct.csv",
+      "bytes": 415,
+      "sha256": "009fac3e293ce09fc18e7962fed1acec34891e7fa0ccb6b23220123f0bb013ad"
+    },
+    {
+      "path": "data/phase3/eda/tables/low_relevance_candidates.csv",
+      "bytes": 18257,
+      "sha256": "cc2dfd2c5b924f44b44a4062896431efff0e179a30aa1cf210e8970725a493a0"
+    },
+    {
+      "path": "data/phase3/eda/tables/missing_values.csv",
+      "bytes": 511,
+      "sha256": "415c1073fed552af643911e9d84d6933e868f4850156ceb31fdd5fc7b1e50044"
+    },
+    {
+      "path": "data/phase3/eda/tables/near_duplicate_content_bands.csv",
+      "bytes": 127,
+      "sha256": "dde02d7565d535d74701900b463267f55062731052ffa386079c3a0fe590f57d"
+    },
+    {
+      "path": "data/phase3/eda/tables/near_duplicate_top_pairs.csv",
+      "bytes": 2905,
+      "sha256": "e539208fafb4b6b9ccf73ba84957f9033aa3aa3213180507b3bb4f169809f587"
+    },
+    {
+      "path": "data/phase3/eda/tables/overview_columns.csv",
+      "bytes": 694,
+      "sha256": "aa9fc8274e33bdd24faf17d3ce369c3e4bf64fc192735921205fb2b225b52f8b"
+    },
+    {
+      "path": "data/phase3/eda/tables/repeated_last_lines.csv",
+      "bytes": 685,
+      "sha256": "4473b8dc1be439762dd0424ee6b0910d249bfd5ed48b8eee0c70b4fa98d27474"
+    },
+    {
+      "path": "data/phase3/eda/tables/source_summary.csv",
+      "bytes": 319,
+      "sha256": "c23bd00c4b558e91e9bfdb277a676f3fe204e74b24c7d13dc11e0b4dc29c36d4"
+    },
+    {
+      "path": "data/phase3/eda/tables/temporal_coverage_by_source.csv",
+      "bytes": 439,
+      "sha256": "7201004d2b81544f323691e10e41daded2de26f242951a6c166530c7313bc193"
+    },
+    {
+      "path": "data/phase3/eda/tables/temporal_overlap.csv",
+      "bytes": 132,
+      "sha256": "7f38d202786e22776ab7551d3203a2319a04929825982f2510f41b4c6f6cbba6"
+    },
+    {
+      "path": "data/phase3/eda/tables/top_bigrams.csv",
+      "bytes": 446,
+      "sha256": "ba4be1a9c9f71c88a131e22a8dbd070dc4d89e5ff5650e01f5be017ca0f1bd91"
+    },
+    {
+      "path": "data/phase3/eda/tables/top_company_marker_strings.csv",
+      "bytes": 535,
+      "sha256": "caeb07917adccf2b94e758c18c53b5ae789e2a7ea2e704eb960c9315d3a02c79"
+    },
+    {
+      "path": "data/phase3/eda/tables/top_unigrams.csv",
+      "bytes": 296,
+      "sha256": "29f9d81fc4c949af5a851a07e920b7f71ac099814fe9c5fcf7d91ed06d382336"
+    },
+    {
+      "path": "data/phase3/eda/tables/trailing_byline_pct_by_source.csv",
+      "bytes": 119,
+      "sha256": "fefcf0b2929193aa992d5e3548cbc4f73ded5d3de08f18d539906bbdc2a6c0f0"
+    }
+  ]
+}

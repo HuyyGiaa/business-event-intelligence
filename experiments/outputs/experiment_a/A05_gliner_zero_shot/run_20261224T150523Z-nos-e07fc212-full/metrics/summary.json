@@ -1,0 +1,70 @@
+{
+  "approach": "zero-shot span-based NER",
+  "architecture": "GLiNER multi v2.1 (mDeBERTa-v3-base encoder, span representations scored against entity-type prompts)",
+  "comparable": true,
+  "cost": {
+    "per_1000_articles_usd": 0.0116,
+    "per_1000_basis": "mean measured per-article wall time (one article at a time) x hourly price"
+  },
+  "dev": {
+    "COMPANY_f1": 0.7078,
+    "LOCATION_f1": 0.7277,
+    "MONEY_f1": 0.7117,
+    "PERSON_f1": 0.305,
+    "fn": 985,
+    "fp": 1513,
+    "overlap_macro_f1": 0.7426,
+    "overlap_micro_f1": 0.7501,
+    "strict_macro_f1": 0.613,
+    "strict_macro_precision": 0.5743,
+    "strict_macro_recall": 0.673,
+    "strict_micro_f1": 0.6509,
+    "strict_micro_f1_ci_high": 0.702,
+    "strict_micro_f1_ci_low": 0.5889,
+    "strict_micro_precision": 0.6062,
+    "strict_micro_recall": 0.7028,
+    "tp": 2329
+  },
+  "dev_articles": 115,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "A05",
+  "experiment_name": "gliner_zero_shot",
+  "kind": "full",
+  "latency": {
+    "definition": "per-article wall time, one article at a time",
+    "max_s": 0.51471,
+    "mean_s": 0.09073,
+    "measured": true,
+    "n": 115,
+    "p50_s": 0.07336,
+    "p95_s": 0.21038,
+    "throughput_per_s": 11.0213,
+    "total_s": 10.434,
+    "unit": "article"
+  },
+  "measured_vs_estimated": "every number in this file is measured in this run",
+  "model": {
+    "checkpoint": {
+      "files_sha256": {
+        "gliner_config.json": "e25f61d91620df84aae8076811ee592e926e94d341b82e7bc1be359718f83017",
+        "model.safetensors": "2100142f31627531497850659dcb3821c99d5e71c08a8e01a98e4b11ef32a199"
+      },
+      "repo": "urchade/gliner_multi-v2.1",
+      "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+      "verified": true
+    },
+    "encoder": "microsoft/mdeberta-v3-base",
+    "max_len_words": 384,
+    "max_width_words": 12,
+    "repo": "urchade/gliner_multi-v2.1",
+    "revision": "443d26d654e0324125a96bebd8e796c14ff2efe6",
+    "threshold": 0.5,
+    "total_parameters": 288949504,
+    "trainable_parameters": 288949504
+  },
+  "run_id": "20261224T150523Z-nos-e07fc212-full",
+  "split": "dev",
+  "status": "completed",
+  "train_articles": 0,
+  "training": null
+}

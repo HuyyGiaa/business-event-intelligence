@@ -1,0 +1,8 @@
+{
+  "budget_gib": 22.0,
+  "measured": true,
+  "peak_gpu_allocated_gib": 9.718,
+  "peak_gpu_reserved_gib": 10.559,
+  "seconds": 2.423,
+  "within_budget": true
+}

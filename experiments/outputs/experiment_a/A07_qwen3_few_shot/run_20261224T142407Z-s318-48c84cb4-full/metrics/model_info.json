@@ -1,0 +1,10 @@
+{
+  "engine": "vLLM 0.35.0 BF16 (as A00)",
+  "fewshot_k": 3,
+  "n_ctx": 10403,
+  "parameters_source": "safetensors index total_size / 2 bytes (BF16), revision 1cfa9a72",
+  "repo": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "total_parameters": 4022468096,
+  "trainable_parameters": 0
+}

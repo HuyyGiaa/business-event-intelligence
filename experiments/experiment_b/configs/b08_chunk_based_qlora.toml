@@ -1,0 +1,58 @@
+# B08: POST-HOC EXPLORATORY experiment, proposed after the Experiment B Dev results and the Advanced Error
+# Analysis (owner approval 2026-12-28). One configuration, no search, no extra seed. Not part of the
+# pre-registered B00-B07 matrix. Target: B06's missed secondary events in long articles.
+#
+# The official B06 refit adapter, B0 system prompt, B01/B06 decoding, output budget and evaluator unchanged; only
+# the chunk plan differs: the repository's plan_article/plan_chunks with max_text_tokens 1024 and overlap 200
+# (instead of 3000/200). Chunk outputs go through the unchanged B0 post-processing (parse, exact dedup within a
+# chunk, cross-chunk merge of same type + same participants + overlapping evidence, grounding); every merge is
+# logged, events that are not merged are all kept.
+[experiment]
+id = "B08"
+name = "chunk_based_qlora"
+display_name = "B06 refit on 1,024-token chunks (overlap 200) (post-hoc)"
+post_hoc = true
+approach = "the fine-tuned LLM applied chunk by chunk, outputs merged with the B0 cross-chunk merge"
+architecture = "Qwen3-4B BF16 + B06 refit LoRA adapter (vLLM), B0 prompt, 1,024/200 chunks"
+research_question = "Post-hoc: do shorter chunks recover B06's missed events in long, multi-event articles?"
+parent = "B06"
+
+[method]
+kind = "posthoc_b06"
+variant = "chunked"
+chunking = { max_text_tokens = 1024, overlap_tokens = 200 }
+
+[adapter]
+source_run = "B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full"
+variant = "refit"
+path = "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter"
+adapter_model_sha256 = "f408c2fa7b662fe4f13cd92fa15121d157466d0a7bf1c93aabb01c50687555a2"
+adapter_config_sha256 = "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62"
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+path = "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
+
+[data]
+eval_splits = ["dev"]
+
+[baseline_overrides]
+generation = { temperature = 0.2, presence_penalty = 0.0 }
+
+[inference]
+backend = "vllm_lora"
+seed = 318
+
+[hardware]
+device = "cuda"
+gpu_hourly_usd = 0.401                   # dph_total of the rented offer (bandwidth billed separately)
+
+[profiles.smoke]
+inference = { backend = "scripted" }
+data = { limit_eval = 3 }
+hardware = { device = "cpu", allow_cpu = true, requires_gpu = false }
+
+[profiles.gpu_smoke]
+data = { limit_eval = 4 }

@@ -1,0 +1,44 @@
+[experiment]
+id = "B03"
+name = "fewshot_retrieval"
+display_name = "Qwen3-4B few-shot, retrieved demos"
+approach = "prompting (no training)"
+architecture = "Qwen3-4B BF16, vLLM, non-thinking, B0 chunk plan"
+research_question = "RQ1b: do retrieved demonstrations beat fixed ones?"
+parent = "B02"
+
+[method]
+kind = "prompting"
+variant = "fewshot_retrieval"
+
+# Changes to experiments/initial_baseline/configs/baseline_v1_vllm.toml (everything else is B00's).
+[baseline_overrides]
+generation = { temperature = 0.2, presence_penalty = 0.0 }
+runtime = { n_ctx = 16384 }
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+path = "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
+
+[inference]
+backend = "vllm"
+seed = 318
+engine = "vllm 0.35.0, BF16, constrained JSON (baseline backend)"
+
+[hardware]
+device = "cuda"
+requires_gpu = true
+gpu_hourly_usd = 0.461
+
+[data]
+eval_splits = ["inner_val", "dev"]
+
+[profiles.smoke]
+inference = { backend = "scripted" }
+hardware = { device = "cpu", allow_cpu = true, requires_gpu = false }
+data = { limit_eval = 3 }
+
+[profiles.gpu_smoke]
+data = { limit_eval = 4 }

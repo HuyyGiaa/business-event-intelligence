@@ -76,6 +76,8 @@ wandb/
 # Review packages are shared outside git.
 /*.zip
 /*.zip.sha256
+# Local-only review bundles, handover notes (may quote article text) and scratch files (2026-12-28 cleanup).
+/local_artifacts/
 # Experiment runs: only configs, manifests, SHA256SUMS, metrics and figures of reported runs go into git.
 # Executed notebooks and logs can echo article excerpts; smoke runs are not results; alignment reports list
 # lost gold spans with surrounding words.
@@ -87,6 +89,49 @@ experiments/outputs/**/metrics/alignment_*.json
 experiments/outputs/experiment_a/_downloads/
 experiments/outputs/experiment_a/_alignment/
 experiments/outputs/experiment_a/_instance_logs/
+experiments/outputs/experiment_b/_downloads/
+experiments/outputs/experiment_b/_instance_logs/
+experiments/outputs/experiment_b/_queue/
 
 # Exported model artifacts (weights): never versioned, never pushed (public repository)
 /experiments/model_artifacts/
+
+# Experiment B: executed report notebooks (as experiment_a/_executed) and the error-analysis local-only parts
+# (article text: qualitative case studies and the executed notebook that prints them)
+experiments/outputs/experiment_b/_executed/
+experiments/outputs/error_analysis/**/reviews/local/
+experiments/outputs/error_analysis/**/notebooks/local/
+experiments/outputs/error_analysis/experiment_b/_local_reviews/
+
+# --- 2026-12-28 repository cleanup: explicit groups (never ignore all *.md / *.csv / *.json, notebooks/, outputs/, docs/) ---
+# Secrets and API keys (sanitized *.example templates stay tracked via the rules above).
+.envrc
+.netrc
+*.secret
+*.secrets
+hf_token*
+.hf_token
+vast_api_key*
+.vast_api_key
+# Model checkpoints and LoRA adapters anywhere (weights are also matched by extension above).
+**/adapter_model.safetensors
+**/optimizer.pt
+**/model_artifacts/
+# GPU deployment bundles and packaged runs (rebuilt by scripts/pack_gpu_bundle.py and the Vast scripts).
+*gpu_bundle*.tar.gz
+*gpu_bundle*.tar.gz.sha256
+**/_packages/
+# Download staging of runs (already unpacked into the run directories) for every experiment.
+experiments/outputs/**/_downloads/
+experiments/outputs/**/_instance_logs/
+# Raw inference outputs outside predictions/ (they hold article text).
+experiments/outputs/**/*raw_outputs*.jsonl
+# Spark / Delta local state and Hive metastore.
+**/spark-warehouse/
+**/metastore_db/
+# Temporary and backup files.
+*.bak
+*.orig
+*~
+.tmp/
+scratch/

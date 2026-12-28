@@ -1,0 +1,147 @@
+{
+ "split": "train",
+ "articles": 920,
+ "test_opened": false,
+ "A08_recomputed_report": {
+  "examples": 1026,
+  "articles": 920,
+  "tokens_total": 4776420,
+  "tokens_max": 6525,
+  "tokens_median": 4621,
+  "answer_tokens_total": 348518
+ },
+ "A08_matches_stored_sft_examples_json": true,
+ "A08_prompt_tokens": {
+  "n": 1026,
+  "min": 3365,
+  "mean": 4315.7,
+  "p50": 4280.0,
+  "p90": 4987,
+  "p95": 5026,
+  "p99": 5055,
+  "max": 5062
+ },
+ "A08_answer_tokens": {
+  "n": 1026,
+  "min": 6,
+  "mean": 339.7,
+  "p50": 287.0,
+  "p90": 647,
+  "p95": 818,
+  "p99": 1180,
+  "max": 1606
+ },
+ "A08_total_tokens": {
+  "n": 1026,
+  "min": 3371,
+  "mean": 4655.4,
+  "p50": 4620.0,
+  "p90": 5402,
+  "p95": 5598,
+  "p99": 5986,
+  "max": 6525
+ },
+ "A08_optimizer_steps_per_epoch_batch1_accum16": 65,
+ "qwen_input_title_content": {
+  "n": 920,
+  "min": 230,
+  "mean": 1221.7,
+  "p50": 1134.0,
+  "p90": 1905,
+  "p95": 2168,
+  "p99": 2847,
+  "max": 4087,
+  "over": {
+   ">512": 887,
+   ">1024": 540,
+   ">2048": 69,
+   ">4096": 0
+  }
+ },
+ "qwen_target_json": {
+  "n": 920,
+  "min": 5,
+  "mean": 126.1,
+  "p50": 94.0,
+  "p90": 257,
+  "p95": 374,
+  "p99": 662,
+  "max": 1044
+ },
+ "vit5_input_title_content_with_eos": {
+  "n": 920,
+  "min": 198,
+  "mean": 1100.9,
+  "p50": 1022.0,
+  "p90": 1724,
+  "p95": 1968,
+  "p99": 2553,
+  "max": 3681,
+  "over": {
+   ">512": 862,
+   ">1024": 458,
+   ">2048": 38,
+   ">4096": 0
+  }
+ },
+ "vit5_target_json_with_eos": {
+  "n": 920,
+  "min": 11,
+  "mean": 154.2,
+  "p50": 114.5,
+  "p90": 309,
+  "p95": 462,
+  "p99": 775,
+  "max": 1280
+ },
+ "b0_rendered_prompt_tokens_per_request": {
+  "n": 926,
+  "min": 2240,
+  "mean": 3225.1,
+  "p50": 3143.5,
+  "p90": 3908,
+  "p95": 4177,
+  "p99": 4857,
+  "max": 5052,
+  "over": {
+   ">512": 926,
+   ">1024": 926,
+   ">2048": 926,
+   ">4096": 60
+  }
+ },
+ "b0_scaffold_tokens_system_template_empty_article": 2002,
+ "b0_chunks": {
+  "samples": 926,
+  "articles_chunked": 6,
+  "max_chunks": 2,
+  "config": "3000 content tokens / 200 overlap (B0)"
+ },
+ "vit5_chunking_audit": {
+  "window_512_overlap_64": {
+   "samples_after_chunking": 2639,
+   "chunks_without_any_fully_contained_event": 1717,
+   "events_total": 1301,
+   "events_whose_evidence_is_not_contained_in_one_chunk": 75,
+   "of_which_no_excerpt_fits_any_chunk": 0,
+   "evidence_excerpts_crossing_every_chunk_boundary": 0
+  },
+  "window_1024_overlap_128": {
+   "samples_after_chunking": 1440,
+   "chunks_without_any_fully_contained_event": 628,
+   "events_total": 1301,
+   "events_whose_evidence_is_not_contained_in_one_chunk": 19,
+   "of_which_no_excerpt_fits_any_chunk": 0,
+   "evidence_excerpts_crossing_every_chunk_boundary": 0
+  },
+  "window_2048_overlap_128": {
+   "samples_after_chunking": 958,
+   "chunks_without_any_fully_contained_event": 193,
+   "events_total": 1301,
+   "events_whose_evidence_is_not_contained_in_one_chunk": 1,
+   "of_which_no_excerpt_fits_any_chunk": 0,
+   "evidence_excerpts_crossing_every_chunk_boundary": 0
+  }
+ },
+ "vit5_chunking_note": "content chunked with se363_nlp_core.plan_chunks (paragraph/sentence units) using the ViT5 tokenizer; title repeated in every chunk and treated as inside every chunk; window/overlap values are audit settings, not a decided strategy"
+}

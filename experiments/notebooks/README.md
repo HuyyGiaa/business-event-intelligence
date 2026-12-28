@@ -4,7 +4,8 @@
 |---|---|---|
 | `eda_error_analysis/` | Phase 3.16 Silver EDA (`01_…`) và Phase 3.19 Advanced EDA & Error Analysis (`advanced/02–05`, `advanced/reviews/`) | `experiments/eda` |
 | `experiment_a/` | Experiment A — Business NER, `A00`–`A09`. **COMPLETE** (2026-12-25): xem `experiments/experiment_a/README.md` | `experiments/experiment_a` |
-| `experiment_b/` | Experiment B — chưa triển khai (placeholder) | — |
+| `experiment_b/` | Experiment B — Business Event Extraction, `B00`–`B07`, `B05R` (post-hoc repair) và `B08`/`B09` (post-hoc khám phá). Notebook **chỉ đọc** run chính thức (run được tạo bằng CLI trên GPU thuê). `B10_final_comparison` tổng hợp Dev và Final Test. **Experiment B hoàn tất** (Final Test 2026-12-28; Selected Model B06 refit). `BX01`/`BX02`: Experiment B Extension (exploratory, chỉ Train/Dev) | `experiments/experiment_b` (`--extra cpu`) |
+| `error_analysis/` | Error analysis theo thực nghiệm: `experiment_b/01–05` (Advanced Error Analysis của Experiment B, CPU), `06` (B08/B09 post-hoc), `07` (Extension BX01/BX02); `experiment_a/` giữ chỗ | `experiments/experiment_b` (`--extra cpu`) |
 
 Notebook tìm thư mục gốc repo bằng cách đi ngược lên tới `.git` (hoặc biến `SE363_REPO_ROOT`), nên mọi
 đường dẫn dữ liệu đều tính từ gốc repo, không phụ thuộc thư mục làm việc.

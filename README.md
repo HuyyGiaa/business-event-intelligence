@@ -34,9 +34,40 @@ share the same contracts, identity rules, Bronze writer, and Silver processor.
 
 To rebuild the corpus on a new machine, see [infra/local/README.md](infra/local/README.md).
 
-Not yet implemented: P4 annotation dataset, NLP
-training/inference, Event Matching/Fusion, Gold and PostgreSQL serving, agents, or production
-deployment.
+Not yet implemented: Event Matching/Fusion, Gold and PostgreSQL serving, agents, or production
+deployment. The NLP research track (annotation, Experiments A and B) is described below; its models are
+not deployed.
+
+## NLP research (Phase 3, Experiments A and B)
+
+Full document index with status (official / historical / superseded): [experiments/DOCUMENT_INDEX_vi.md](experiments/DOCUMENT_INDEX_vi.md).
+
+Status (2026-12-28): both experiments are complete on a 1,150-article Vietnamese business-news dataset
+(split 920/115/115), labelled by the project owner (one annotator, LLM-assisted initial labels, every record
+reviewed and corrected by the owner; no inter-annotator agreement measured).
+
+- **Experiment A, Business NER** (COMPANY, PERSON, LOCATION, MONEY): Selected Model A06, Alternative A03; Dev and
+  Test results in the Final Report.
+- **Experiment B, Business Event Extraction** (6 event types: earnings, business_deal, legal_regulatory,
+  product_operations, corporate_change, other): B00–B09 and B05-R on Dev; Selected Model **B06 refit**
+  (Qwen3-4B QLoRA), **Final Test typed micro F1 0.468** (Dev 0.496).
+- **Experiment B Extension** (after the Final Test, Train/Dev only): BX01 Dev 0.509, **BX02 Dev 0.601**. These are
+  exploratory Dev numbers, not Test results; they do not change the selected model or the frozen evaluation.
+
+| Topic | Start here |
+|---|---|
+| Dataset and annotation guideline (effective `v0.4-rev1+add1`) | [experiments/annotation/README.md](experiments/annotation/README.md), [guidelines/](experiments/annotation/guidelines/) |
+| Evaluation protocol (eval-v3) and initial baseline | [experiments/initial_baseline/EVALUATION_PROTOCOL_vi.md](experiments/initial_baseline/EVALUATION_PROTOCOL_vi.md) |
+| Experiment A: Business NER (complete) | [experiments/experiment_a/README.md](experiments/experiment_a/README.md), [Final Report](experiments/experiment_a/docs/EXPERIMENT_A_FINAL_REPORT_vi.md) |
+| Experiment B: Business Event Extraction (complete) | [Final Report](experiments/experiment_b/docs/EXPERIMENT_B_FINAL_REPORT_vi.md), [Design](experiments/experiment_b/docs/EXPERIMENT_B_DESIGN_vi.md) |
+| Experiment B Extension: BX01, BX02 (exploratory, Train/Dev only) | [Extension Report](experiments/experiment_b/docs/EXPERIMENT_B_EXTENSION_REPORT_vi.md) |
+| Experiment notebooks | [experiments/notebooks/](experiments/notebooks/README.md) |
+| Error-analysis notebooks | [experiments/notebooks/error_analysis/](experiments/notebooks/error_analysis/README.md) |
+| Official results, frozen manifests, run layout | [experiments/outputs/README.md](experiments/outputs/README.md) |
+| Reproducing runs (uv projects, Vast.ai GPU scripts) | [experiments/experiment_b/vast/README_vi.md](experiments/experiment_b/vast/README_vi.md), [experiments/experiment_a/vast/README_vi.md](experiments/experiment_a/vast/README_vi.md) |
+
+Article text, annotations, predictions, model weights and review bundles are local only (git-ignored:
+`data/`, `experiments/model_artifacts/`, `**/predictions/`, `local_artifacts/`).
 
 ## Repository structure
 
@@ -47,6 +78,7 @@ deployment.
 - `infra/docker/` — independent collector/Spark uv projects and local Docker Compose services.
 - `tests/` — contract, collector, Spark/Delta, and real integration tests.
 - `docs/` — phase contracts, runbooks, rights evidence, and acceptance notes.
+- `experiments/` — NLP research: annotation, dataset split, EDA, baseline, Experiments A/B, notebooks, outputs.
 
 ## Local setup and tests
 

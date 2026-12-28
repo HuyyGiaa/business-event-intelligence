@@ -1,0 +1,128 @@
+{
+ "train_articles": 920,
+ "qwen_b0_scaffold_tokens": 2002,
+ "chars": {
+  "n": 920,
+  "min": 608,
+  "p50": 3786.0,
+  "p90": 6698,
+  "p95": 7689,
+  "p99": 9808,
+  "max": 12435,
+  "mean": 4151.1
+ },
+ "q_doc": {
+  "n": 920,
+  "min": 238,
+  "p50": 1142.0,
+  "p90": 1913,
+  "p95": 2176,
+  "p99": 2855,
+  "max": 4095,
+  "mean": 1229.7
+ },
+ "q_content": {
+  "n": 920,
+  "min": 203,
+  "p50": 1109.5,
+  "p90": 1886,
+  "p95": 2147,
+  "p99": 2828,
+  "max": 4064,
+  "mean": 1198.7
+ },
+ "q_target": {
+  "n": 920,
+  "min": 5,
+  "p50": 94.0,
+  "p90": 257,
+  "p95": 374,
+  "p99": 662,
+  "max": 1044,
+  "mean": 126.1
+ },
+ "v_in": {
+  "n": 920,
+  "min": 198,
+  "p50": 1022.0,
+  "p90": 1724,
+  "p95": 1968,
+  "p99": 2553,
+  "max": 3681,
+  "mean": 1100.9
+ },
+ "v_target": {
+  "n": 920,
+  "min": 11,
+  "p50": 114.5,
+  "p90": 309,
+  "p95": 462,
+  "p99": 775,
+  "max": 1280,
+  "mean": 154.2
+ },
+ "qwen_articles_over_3000_content_tokens": 6,
+ "qwen_chunk_count_distribution": {
+  "1": 914,
+  "2": 6
+ },
+ "qwen_full_prompt_b0_single_pass": {
+  "n": 920,
+  "min": 2240,
+  "p50": 3144.0,
+  "p90": 3915,
+  "p95": 4178,
+  "p99": 4857,
+  "max": 6097,
+  "mean": 3231.7
+ },
+ "qwen_sft_sequence_tokens": {
+  "n": 920,
+  "min": 2287,
+  "p50": 3276.0,
+  "p90": 4055,
+  "p95": 4357,
+  "p99": 5015,
+  "max": 6226,
+  "mean": 3357.8
+ },
+ "qwen_sft_seq_le_512": 0,
+ "qwen_sft_seq_le_1024": 0,
+ "qwen_sft_seq_le_2048": 0,
+ "qwen_sft_seq_le_4096": 837,
+ "qwen_sft_seq_le_8192": 920,
+ "qwen_sft_seq_le_12288": 920,
+ "qwen_sft_seq_le_16384": 920,
+ "vit5_input_le_512": 58,
+ "vit5_events_evidence_within_first_512": "825/1301",
+ "vit5_input_le_1024": 462,
+ "vit5_events_evidence_within_first_1024": "1158/1301",
+ "vit5_input_le_2048": 882,
+ "vit5_events_evidence_within_first_2048": "1294/1301",
+ "vit5_input_le_4096": 920,
+ "vit5_events_evidence_within_first_4096": "1301/1301",
+ "vit5_target_le_256": 787,
+ "vit5_target_le_512": 885,
+ "vit5_target_le_768": 909,
+ "vit5_target_le_1024": 919,
+ "qwen_zero_event_doc_tokens": {
+  "n": 158,
+  "min": 537,
+  "p50": 1286.0,
+  "p90": 1962,
+  "p95": 2203,
+  "p99": 3334,
+  "max": 3398,
+  "mean": 1355.7
+ },
+ "qwen_multi_event_doc_plus_target_tokens": {
+  "n": 250,
+  "min": 404,
+  "p50": 1445.5,
+  "p90": 2345,
+  "p95": 2613,
+  "p99": 3269,
+  "max": 4224,
+  "mean": 1553.5
+ }
+}

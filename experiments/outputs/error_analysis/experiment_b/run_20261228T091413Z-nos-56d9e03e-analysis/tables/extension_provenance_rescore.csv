@@ -1,0 +1,4 @@
+experiment_id,stored_typed_f1,rescored_typed_f1,stored_tp_fp_fn,rescored_tp_fp_fn,identical
+B06,0.4961,0.4961,"[63, 32, 96]","[63, 32, 96]",True
+BX01,0.5085,0.5085,"[75, 61, 84]","[75, 61, 84]",True
+BX02,0.6006,0.6006,"[94, 60, 65]","[94, 60, 65]",True

@@ -1,0 +1,10 @@
+{
+ "notebook": "experiments/outputs/experiment_b/_final/notebooks/B10_final_comparison.ipynb",
+ "exit_code": 0,
+ "cell_errors": 0,
+ "figures": 7,
+ "secrets": [],
+ "test_text_leaks": [],
+ "files_in_sha256sums": 65,
+ "status": "completed"
+}

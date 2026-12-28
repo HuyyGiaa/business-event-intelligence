@@ -1,0 +1,348 @@
+{
+  "adapters": {
+    "inner": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__inner",
+    "refit": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit"
+  },
+  "artifact_verification": {
+    "inner": {
+      "passed": true,
+      "report": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__inner/verification/reload_cuda_20261227T183348.json"
+    },
+    "refit": {
+      "passed": true,
+      "report": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/verification/reload_cuda_20261227T183353.json"
+    }
+  },
+  "budget_guard": [
+    {
+      "allowed": true,
+      "at": 1798384516.6,
+      "control": {
+        "age_s": 59.86115384101868,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 14702.4,
+      "epoch": 1,
+      "expected_epoch_s": 1500.0,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798385741.4,
+      "control": {
+        "age_s": 86.22671055793762,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 13477.6,
+      "epoch": 2,
+      "expected_epoch_s": 1284.1,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798386967.8,
+      "control": {
+        "age_s": 61.805705547332764,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 12251.2,
+      "epoch": 3,
+      "expected_epoch_s": 1285.7,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798388194.8,
+      "control": {
+        "age_s": 74.01463007926941,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 11024.2,
+      "epoch": 4,
+      "expected_epoch_s": 1286.3,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798389423.3,
+      "control": {
+        "age_s": 83.60681891441345,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 9795.7,
+      "epoch": 5,
+      "expected_epoch_s": 1288.5,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798390654.5,
+      "control": {
+        "age_s": 94.7011787891388,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 8564.5,
+      "epoch": 6,
+      "expected_epoch_s": 1291.6,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798391886.5,
+      "control": {
+        "age_s": 97.4277777671814,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 7332.5,
+      "epoch": 0,
+      "expected_epoch_s": 4848.7,
+      "phase": "refit_plan",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798391890.7,
+      "control": {
+        "age_s": 101.6547384262085,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 7328.3,
+      "epoch": 1,
+      "expected_epoch_s": 1500.0,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798393334.1,
+      "control": {
+        "age_s": 16.80355477333069,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 5884.9,
+      "epoch": 2,
+      "expected_epoch_s": 1513.6,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    },
+    {
+      "allowed": true,
+      "at": 1798394775.3,
+      "control": {
+        "age_s": 91.11067295074463,
+        "allow_new_epoch": true,
+        "allow_refit": true,
+        "reason": ""
+      },
+      "deadline_in_s": 4443.7,
+      "epoch": 3,
+      "expected_epoch_s": 1513.6,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 2100.0
+    }
+  ],
+  "display_name": "Qwen3-4B QLoRA SFT",
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "B06",
+  "experiment_name": "qwen3_qlora",
+  "generation": {
+    "inner": {
+      "splits": {
+        "dev": {
+          "articles": 115,
+          "timing": {
+            "pass1": {
+              "generated": 117,
+              "requested": 117,
+              "reused": 0,
+              "seconds": 26.698
+            }
+          }
+        },
+        "inner_val": {
+          "articles": 184,
+          "timing": {
+            "pass1": {
+              "generated": 186,
+              "requested": 186,
+              "reused": 0,
+              "seconds": 43.146
+            }
+          }
+        }
+      },
+      "variant": "inner"
+    },
+    "refit": {
+      "splits": {
+        "dev": {
+          "articles": 115,
+          "timing": {
+            "pass1": {
+              "generated": 117,
+              "requested": 117,
+              "reused": 0,
+              "seconds": 23.917
+            }
+          }
+        }
+      },
+      "variant": "refit"
+    }
+  },
+  "gpu_release": {
+    "allocated_gib": 0.016,
+    "device": "cuda",
+    "reserved_gib": 2.42
+  },
+  "inner_val_diagnostic_metrics": {
+    "article_any_failure_rate": 0.0,
+    "article_failure_rate": 0.0,
+    "event_count_mae": 0.7446,
+    "event_detection_micro_f1": 0.5356,
+    "event_detection_micro_precision": 0.7267,
+    "event_detection_micro_recall": 0.4241,
+    "evidence_tokens_on_detection_matches_f1": 0.7936,
+    "evidence_tokens_on_detection_matches_precision": 0.8579,
+    "evidence_tokens_on_detection_matches_recall": 0.7383,
+    "exact_verbatim_grounding_rate": 0.9684,
+    "matched_event_type_accuracy": 0.8349,
+    "participants_end_to_end_f1": 0.3359,
+    "participants_end_to_end_precision": 0.4745,
+    "participants_end_to_end_recall": 0.26,
+    "participants_on_detection_matches_f1": 0.6414,
+    "participants_on_detection_matches_precision": 0.6972,
+    "participants_on_detection_matches_recall": 0.5938,
+    "recall_articles_with_2_events": 0.3929,
+    "recall_articles_with_3plus_events": 0.2828,
+    "typed_event_macro_f1": 0.4562,
+    "typed_event_micro_f1": 0.4472,
+    "typed_event_micro_precision": 0.6067,
+    "typed_event_micro_recall": 0.3541,
+    "typed_f1_ci95": [
+      0.3713,
+      0.5207
+    ],
+    "ungrounded_evidence_rate": 0.0253,
+    "zero_event_false_positive_rate": 0.129
+  },
+  "pair_status": {
+    "experiment_id": "B06",
+    "refit_completed": true,
+    "refit_planned": true,
+    "refit_reason": "allowed",
+    "rule": "official = refit for both B05 and B06 if both refits completed, else inner-train for both",
+    "variants_with_dev_predictions": [
+      "inner",
+      "refit"
+    ]
+  },
+  "profile": "full",
+  "reference_note": "scores measure agreement with LLM-generated reference annotations (not human gold)",
+  "refit": {
+    "best_epoch": 3,
+    "epochs": 3,
+    "estimated_refit_seconds": 4617.8,
+    "inner_completed": true,
+    "reason": "allowed",
+    "refit": true
+  },
+  "run_id": "20261227T151437Z-s2-0e3c11ff-full",
+  "status": "completed",
+  "training_cost_usd": 1.4955,
+  "training_inner": {
+    "best_epoch": 3,
+    "best_score": -0.07443205025535257,
+    "completed": true,
+    "early_stopping": {
+      "bad_epochs": 3,
+      "patience": 3,
+      "stopped_early": true
+    },
+    "epoch_seconds": [
+      1222.982,
+      1224.444,
+      1225.009,
+      1227.186,
+      1230.086,
+      1228.924
+    ],
+    "epochs_planned": 12,
+    "epochs_run": 6,
+    "global_steps": 282,
+    "mode": "inner",
+    "peak_gpu_allocated_gib": 15.781,
+    "peak_gpu_reserved_gib": 19.424,
+    "phase": "inner",
+    "resumed": false,
+    "selection_metric": "negative_inner_val_loss",
+    "steps_per_epoch": 47,
+    "stopped_by_budget": null,
+    "total_parameters": 2238840320,
+    "trainable_parameters": 33030144,
+    "training_seconds_measured": 7358.63
+  },
+  "training_refit": {
+    "best_epoch": 3,
+    "best_score": 3.0,
+    "completed": true,
+    "early_stopping": {
+      "bad_epochs": 0,
+      "patience": 3,
+      "stopped_early": false
+    },
+    "epoch_seconds": [
+      1441.559,
+      1439.257,
+      1439.287
+    ],
+    "epochs_planned": 3,
+    "epochs_run": 3,
+    "global_steps": 174,
+    "mode": "refit",
+    "peak_gpu_allocated_gib": 15.78,
+    "peak_gpu_reserved_gib": 23.045,
+    "phase": "refit",
+    "resumed": false,
+    "selection_metric": "last_epoch",
+    "steps_per_epoch": 58,
+    "stopped_by_budget": null,
+    "total_parameters": 2238840320,
+    "trainable_parameters": 33030144,
+    "training_seconds_measured": 4320.104
+  }
+}

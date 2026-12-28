@@ -1,0 +1,9 @@
+experiment_id,group,support,tp,recall
+B06,>=2 of its type in the article,52,19,0.3654
+B06,only one of its type,107,44,0.4112
+B06I,>=2 of its type in the article,52,18,0.3462
+B06I,only one of its type,107,33,0.3084
+BX01,>=2 of its type in the article,52,20,0.3846
+BX01,only one of its type,107,55,0.514
+BX02,>=2 of its type in the article,52,25,0.4808
+BX02,only one of its type,107,69,0.6449

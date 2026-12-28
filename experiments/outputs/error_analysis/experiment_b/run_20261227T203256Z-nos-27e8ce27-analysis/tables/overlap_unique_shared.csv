@@ -1,0 +1,9 @@
+experiment_id,tp,unique_tp,shared_with_all_others
+B00,40,0,3
+B01,42,0,3
+B02,38,2,3
+B03,51,7,3
+B04,34,0,3
+B07,45,8,3
+B05R,35,4,3
+B06,63,10,3

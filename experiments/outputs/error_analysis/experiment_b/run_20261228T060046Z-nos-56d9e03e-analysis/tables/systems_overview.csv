@@ -1,0 +1,10 @@
+experiment_id,experiment,family,kind,variant,post_hoc,run_id,approach
+B00,B00 zero-shot (B0 reuse),baseline,import,,False,,"Qwen3-4B zero-shot, Phase 3.18 B0 run reused"
+B01,B01 zero-shot low temp,prompting,full,,False,20261227T145005Z-s318-9a95dac7-full,"Qwen3-4B zero-shot, temperature 0.2"
+B02,B02 few-shot fixed,prompting,full,,False,20261227T150308Z-s318-e68f1d6e-full,"Qwen3-4B, 3 fixed Train demonstrations"
+B03,B03 few-shot retrieval,prompting,full,,False,20261227T150646Z-s318-e23f4362-full,"Qwen3-4B, 3 retrieved Train demonstrations (E5)"
+B04,B04 NER-assisted,prompting,full,,False,20261227T145437Z-s318-4f78fc09-full,Qwen3-4B zero-shot + A06 COMPANY candidates
+B07,B07 evidence-first,prompting,full,,False,20261227T151226Z-s318-1ea4feaa-full,"Qwen3-4B, pass 1 evidence, pass 2 events"
+B05,B05 ViT5 SFT,sft,full,refit,False,20261227T145123Z-s2-717a32c1-full,"ViT5-base full fine-tuning, D2 tokenizer (new rows)"
+B05R,B05-R ViT5 SFT repair,repair,full (post-hoc),refit,True,20261227T192308Z-s2-f2dfcea8-full,B05 with sentinel ids for added characters (post-hoc)
+B06,B06 Qwen3 QLoRA,sft,full,refit,False,20261227T151437Z-s2-0e3c11ff-full,Qwen3-4B QLoRA SFT

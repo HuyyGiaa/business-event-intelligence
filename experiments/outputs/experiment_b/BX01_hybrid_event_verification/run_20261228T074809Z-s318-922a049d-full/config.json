@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "922a049db8ebec4df4fb7f06d2c8b30d5567453d0e80208a9731be7946b25213",
+    "source": "experiments/experiment_b/configs/bx01_hybrid_event_verification.toml"
+  },
+  "baseline_overrides": {
+    "generation": {
+      "presence_penalty": 0.0,
+      "temperature": 0.0
+    },
+    "runtime": {
+      "n_ctx": 16384
+    }
+  },
+  "data": {
+    "eval_splits": [
+      "dev"
+    ]
+  },
+  "experiment": {
+    "approach": "hybrid of two systems with LLM verification of the disagreements (candidate events of B03 not in B06)",
+    "architecture": "B06 refit + B03 predictions (read) + Qwen3-4B BF16 verifier (vLLM), guideline in the system prompt",
+    "display_name": "BX01 B06 + B03 candidates verified by Qwen3-4B (extension)",
+    "extension": true,
+    "id": "BX01",
+    "name": "hybrid_event_verification",
+    "parent": "B06",
+    "post_hoc": true,
+    "research_question": "Extension: does verifying B03-only events raise B06's recall without losing its precision?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.45
+  },
+  "inference": {
+    "backend": "vllm",
+    "seed": 318
+  },
+  "method": {
+    "accept_grounding": [
+      "exact",
+      "normalized"
+    ],
+    "b03_predictions": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full/predictions/dev_predictions.jsonl",
+    "b03_predictions_sha256": "36b1d8edf0860a927ca5092daf9c8ec805216c305643b92a0dfbcff0af8fdadf",
+    "b06_predictions": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl",
+    "b06_predictions_sha256": "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e",
+    "duplicate_evidence_overlap": 0.5,
+    "invalid_output": "reject",
+    "kind": "bx01_verify",
+    "verifier_max_tokens": 256,
+    "verifier_system": "prompts/bx01_verifier_system_v1.md",
+    "verifier_user": "prompts/bx01_verifier_v1.md"
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

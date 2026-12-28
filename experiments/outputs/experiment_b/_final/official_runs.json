@@ -1,0 +1,13 @@
+{
+  "B00": {
+    "run_dir": "experiments/outputs/experiment_b/B00_zero_shot_reuse"
+  },
+  "B03": {
+    "run_dir": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full"
+  },
+  "B06": {
+    "run_dir": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full",
+    "variant": "refit",
+    "artifact_dir": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit"
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "bx01_union_oracle": [
+    {
+      "fn": 96.0,
+      "fp": 32.0,
+      "system": "B06_refit",
+      "tp": 63.0,
+      "typed_f1": 0.4961,
+      "typed_f1_ci_hi": 0.5973,
+      "typed_f1_ci_lo": 0.3896,
+      "typed_precision": 0.6632,
+      "typed_recall": 0.3962,
+      "zero_event_fp_rate": 0.1
+    },
+    {
+      "fn": 82.0,
+      "fp": 82.0,
+      "system": "naive_union",
+      "tp": 77.0,
+      "typed_f1": 0.4843,
+      "typed_f1_ci_hi": 0.5669,
+      "typed_f1_ci_lo": 0.4,
+      "typed_precision": 0.4843,
+      "typed_recall": 0.4843,
+      "zero_event_fp_rate": 0.35
+    },
+    {
+      "fn": 82.0,
+      "fp": 33.0,
+      "system": "oracle_upper_bound",
+      "tp": 77.0,
+      "typed_f1": 0.5725,
+      "typed_f1_ci_hi": 0.6591,
+      "typed_f1_ci_lo": 0.4803,
+      "typed_precision": 0.7,
+      "typed_recall": 0.4843,
+      "zero_event_fp_rate": 0.1
+    },
+    {
+      "fn": 84.0,
+      "fp": 61.0,
+      "system": "BX01 (verifier)",
+      "tp": 75.0,
+      "typed_f1": 0.5085,
+      "typed_f1_ci_hi": 0.5973,
+      "typed_f1_ci_lo": 0.4197,
+      "typed_precision": 0.5515,
+      "typed_recall": 0.4717,
+      "zero_event_fp_rate": 0.3
+    }
+  ],
+  "bx01_verifier_quality": [
+    {
+      "item": "candidates seen by the verifier",
+      "value": 64.0
+    },
+    {
+      "item": "ACCEPT",
+      "value": 41.0
+    },
+    {
+      "item": "REJECT",
+      "value": 23.0
+    },
+    {
+      "item": "INVALID (counted as REJECT)",
+      "value": 0.0
+    },
+    {
+      "item": "accept rate",
+      "value": 0.6406
+    },
+    {
+      "item": "correct candidates (would be TP)",
+      "value": 15.0
+    },
+    {
+      "item": "correct accepted (TP recovered)",
+      "value": 13.0
+    },
+    {
+      "item": "correct rejected",
+      "value": 2.0
+    },
+    {
+      "item": "wrong accepted (new FP)",
+      "value": 28.0
+    },
+    {
+      "item": "wrong rejected",
+      "value": 21.0
+    },
+    {
+      "item": "verifier precision",
+      "value": 0.3171
+    },
+    {
+      "item": "verifier recall",
+      "value": 0.8667
+    },
+    {
+      "item": "base rate of correct candidates",
+      "value": 0.2344
+    }
+  ],
+  "bx02_merge_by_type": [
+    {
+      "cross_type_near_duplicates_kept": 0,
+      "duplicate_dropped": 0,
+      "events": 19,
+      "kept": 19,
+      "prompt_type": "business_deal",
+      "type_mismatch": 0
+    },
+    {
+      "cross_type_near_duplicates_kept": 5,
+      "duplicate_dropped": 0,
+      "events": 9,
+      "kept": 9,
+      "prompt_type": "corporate_change",
+      "type_mismatch": 0
+    },
+    {
+      "cross_type_near_duplicates_kept": 0,
+      "duplicate_dropped": 0,
+      "events": 17,
+      "kept": 17,
+      "prompt_type": "earnings",
+      "type_mismatch": 0
+    },
+    {
+      "cross_type_near_duplicates_kept": 0,
+      "duplicate_dropped": 0,
+      "events": 33,
+      "kept": 33,
+      "prompt_type": "legal_regulatory",
+      "type_mismatch": 0
+    },
+    {
+      "cross_type_near_duplicates_kept": 4,
+      "duplicate_dropped": 0,
+      "events": 41,
+      "kept": 41,
+      "prompt_type": "other",
+      "type_mismatch": 0
+    },
+    {
+      "cross_type_near_duplicates_kept": 6,
+      "duplicate_dropped": 0,
+      "events": 35,
+      "kept": 35,
+      "prompt_type": "product_operations",
+      "type_mismatch": 0
+    }
+  ],
+  "bx02_negative_prompts": [
+    {
+      "events_on_negative_prompts": 2,
+      "negative_prompts": 106,
+      "negative_rate_with_output": 0.0189,
+      "negative_with_output": 2,
+      "positive_prompts": 9,
+      "positive_with_output": 9,
+      "prompt_type": "earnings"
+    },
+    {
+      "events_on_negative_prompts": 2,
+      "negative_prompts": 94,
+      "negative_rate_with_output": 0.0213,
+      "negative_with_output": 2,
+      "positive_prompts": 21,
+      "positive_with_output": 17,
+      "prompt_type": "business_deal"
+    },
+    {
+      "events_on_negative_prompts": 10,
+      "negative_prompts": 89,
+      "negative_rate_with_output": 0.1124,
+      "negative_with_output": 10,
+      "positive_prompts": 26,
+      "positive_with_output": 23,
+      "prompt_type": "legal_regulatory"
+    },
+    {
+      "events_on_negative_prompts": 11,
+      "negative_prompts": 89,
+      "negative_rate_with_output": 0.0787,
+      "negative_with_output": 7,
+      "positive_prompts": 26,
+      "positive_with_output": 20,
+      "prompt_type": "product_operations"
+    },
+    {
+      "events_on_negative_prompts": 6,
+      "negative_prompts": 108,
+      "negative_rate_with_output": 0.0556,
+      "negative_with_output": 6,
+      "positive_prompts": 7,
+      "positive_with_output": 3,
+      "prompt_type": "corporate_change"
+    },
+    {
+      "events_on_negative_prompts": 12,
+      "negative_prompts": 77,
+      "negative_rate_with_output": 0.1558,
+      "negative_with_output": 12,
+      "positive_prompts": 38,
+      "positive_with_output": 29,
+      "prompt_type": "other"
+    }
+  ],
+  "bx02_training_curve": [
+    {
+      "epoch": 0,
+      "peak_gpu_allocated_gib": NaN,
+      "train_loss": NaN,
+      "train_seconds": NaN,
+      "val_loss": 0.063053,
+      "val_seconds": NaN
+    },
+    {
+      "epoch": 1,
+      "peak_gpu_allocated_gib": 16.117,
+      "train_loss": 0.046743,
+      "train_seconds": 1959.737,
+      "val_loss": 0.055955,
+      "val_seconds": 149.141
+    },
+    {
+      "epoch": 2,
+      "peak_gpu_allocated_gib": 16.117,
+      "train_loss": 0.02661,
+      "train_seconds": 1958.735,
+      "val_loss": 0.059208,
+      "val_seconds": 149.246
+    }
+  ],
+  "conclusions": [
+    {
+      "comparison": "BX01 − B06",
+      "delta_typed_f1": 0.0124,
+      "experiment": "BX01",
+      "lost_tp": 0,
+      "new_fp": 28.0,
+      "question": "Verifier thêm ứng viên B03 có tăng recall của B06 mà giữ precision?",
+      "recovered_fn": 12,
+      "verdict": "chưa đủ bằng chứng (F1 tăng, CI còn chứa 0)"
+    },
+    {
+      "comparison": "BX02 − B06",
+      "delta_typed_f1": 0.1046,
+      "experiment": "BX02",
+      "lost_tp": 8,
+      "new_fp": 47.0,
+      "question": "Prompt theo từng loại có cải thiện B06 (chính thức)?",
+      "recovered_fn": 39,
+      "verdict": "ủng hộ (F1 tăng, CI không chứa 0)"
+    },
+    {
+      "comparison": "BX02 − B06I",
+      "delta_typed_f1": 0.186,
+      "experiment": "BX02",
+      "lost_tp": 2,
+      "new_fp": NaN,
+      "question": "So với adapter cùng dữ liệu train (B06 inner)?",
+      "recovered_fn": 45,
+      "verdict": "ủng hộ (F1 tăng, CI không chứa 0)"
+    }
+  ],
+  "efficiency": [
+    {
+      "completion_tokens": NaN,
+      "dev_generation_seconds": 23.917,
+      "experiment_id": "B06",
+      "prompt_tokens": NaN,
+      "requests": 117,
+      "seconds_per_article": 0.208,
+      "training_seconds": NaN,
+      "vs_b06_generation": 1.0
+    },
+    {
+      "completion_tokens": 2398.0,
+      "dev_generation_seconds": 9.349,
+      "experiment_id": "BX01 (verifier only)",
+      "prompt_tokens": 222852.0,
+      "requests": 64,
+      "seconds_per_article": 0.0813,
+      "training_seconds": 0.0,
+      "vs_b06_generation": 0.39
+    },
+    {
+      "completion_tokens": 16617.0,
+      "dev_generation_seconds": 58.97,
+      "experiment_id": "BX02",
+      "prompt_tokens": 2417556.0,
+      "requests": 702,
+      "seconds_per_article": 0.5128,
+      "training_seconds": 4216.859,
+      "vs_b06_generation": 2.47
+    }
+  ],
+  "error_decomposition": [
+    {
+      "correct": 63,
+      "duplicate": 0.0,
+      "evidence_mismatch": 11,
+      "experiment_id": "B06",
+      "missing": 74.0,
+      "side": "reference (FN side)",
+      "spurious": 0.0,
+      "wrong_type": 11
+    },
+    {
+      "correct": 51,
+      "duplicate": 0.0,
+      "evidence_mismatch": 13,
+      "experiment_id": "B06I",
+      "missing": 85.0,
+      "side": "reference (FN side)",
+      "spurious": 0.0,
+      "wrong_type": 10
+    },
+    {
+      "correct": 75,
+      "duplicate": 0.0,
+      "evidence_mismatch": 11,
+      "experiment_id": "BX01",
+      "missing": 58.0,
+      "side": "reference (FN side)",
+      "spurious": 0.0,
+      "wrong_type": 15
+    },
+    {
+      "correct": 94,
+      "duplicate": 0.0,
+      "evidence_mismatch": 13,
+      "experiment_id": "BX02",
+      "missing": 46.0,
+      "side": "reference (FN side)",
+      "spurious": 0.0,
+      "wrong_type": 6
+    },
+    {
+      "correct": 63,
+      "duplicate": 0.0,
+      "evidence_mismatch": 11,
+      "experiment_id": "B06",
+      "missing": 0.0,
+      "side": "prediction (FP side)",
+      "spurious": 10.0,
+      "wrong_type": 11
+    },
+    {
+      "correct": 51,
+      "duplicate": 2.0,
+      "evidence_mismatch": 12,
+      "experiment_id": "B06I",
+      "missing": 0.0,
+      "side": "prediction (FP side)",
+      "spurious": 12.0,
+      "wrong_type": 10
+    },
+    {
+      "correct": 75,
+      "duplicate": 3.0,
+      "evidence_mismatch": 13,
+      "experiment_id": "BX01",
+      "missing": 0.0,
+      "side": "prediction (FP side)",
+      "spurious": 30.0,
+      "wrong_type": 15
+    },
+    {
+      "correct": 94,
+      "duplicate": 7.0,
+      "evidence_mismatch": 10,
+      "experiment_id": "BX02",
+      "missing": 0.0,
+      "side": "prediction (FP side)",
+      "spurious": 32.0,
+      "wrong_type": 11
+    }
+  ],
+  "gpu_cost": {
+    "allocation_usd": {
+      "BX01": 0.12,
+      "BX02": 0.75,
+      "credit_before": 0.9905,
+      "reserve": 0.12
+    },
+    "approved_budget_usd": 0.87,
+    "checkpoints": "BX02 inner adapter (best epoch 1) downloaded to experiments/model_artifacts/experiment_b/BX02_event_type_conditioned_qlora/20261228T075213Z-s2-d3dca715-full__inner (SHA256SUMS + CUDA reload on the instance + CPU reload locally); BX01 has no checkpoint",
+    "credit_usd": {
+      "after": 0.2292,
+      "before": 0.9905,
+      "difference": 0.7613
+    },
+    "instance": {
+      "after_destroy": "0 instances, 0 volumes (vastai show instances / volumes, 2026-12-28T09:11:26Z)",
+      "contract_id": 68491931,
+      "created_utc": "2026-12-28T07:36:16Z",
+      "destroyed_utc": "2026-12-28T09:11:00Z",
+      "disk_gb": 60,
+      "dph_total_usd": 0.405,
+      "gpu": "1x RTX 4090 (24 GB), driver 595.99",
+      "image": "vastai/base-image:cuda-13.2-mini-py312-2026-12-18",
+      "inet_down_usd_per_gb": 0.0026,
+      "inet_up_usd_per_gb": 0.0026,
+      "location": "France, FR",
+      "offer_id": 66011817
+    },
+    "note": "storage of the 60 GB disk was not in the pre-rental estimate (0.096 USD); the total stays inside the 0.87 USD allocation for BX01 + BX02 and the reserve was not used",
+    "scope": "Experiment B Extension: BX01 + BX02 (one shared instance), 2026-12-28; Train/Dev only",
+    "timeline_utc": {
+      "BX01_gpu_smoke_and_full": "07:47-07:48:36 (verifier generation 9.3 s for 64 requests, engine load 15.2 s)",
+      "BX02_full": "07:52:13-09:06:58 (epoch-0 val 2.5 min, 2 epochs x 35 min, Dev generation 59.0 s for 702 requests)",
+      "BX02_gpu_smoke": "07:50:55-07:52:13",
+      "BX02_gpu_smoke_failed": "07:48:36-07:49:11 (GPU memory not released before generation: local references to the model; fixed, no result used)",
+      "bundle_upload_and_setup": "07:38-07:47 (train + vLLM environments, unit tests, Qwen3-4B download)",
+      "fetch_verify_destroy": "09:07-09:11"
+    },
+    "vast_invoice_lines_usd": {
+      "gpu_hours": {
+        "amount": 0.624,
+        "hours": 1.54
+      },
+      "host_download": {
+        "amount": 0.041
+      },
+      "host_upload": {
+        "amount": 0.001
+      },
+      "storage": {
+        "amount": 0.096,
+        "gb": 60
+      },
+      "total": 0.762
+    }
+  },
+  "headline": [
+    {
+      "detection_f1": 0.5827,
+      "detection_precision": 0.7789,
+      "detection_recall": 0.4654,
+      "event_count_mae": 0.6783,
+      "exact_verbatim_grounding_rate": 0.9804,
+      "experiment_id": "B06",
+      "fn": 96,
+      "fp": 32,
+      "participants_e2e_f1": 0.3629,
+      "participants_matched_f1": 0.6667,
+      "predicted_events": 95,
+      "tp": 63,
+      "typed_f1": 0.4961,
+      "typed_f1_ci_hi": 0.5973,
+      "typed_f1_ci_lo": 0.3896,
+      "typed_precision": 0.6632,
+      "typed_recall": 0.3962,
+      "ungrounded_evidence_rate": 0.0098,
+      "zero_event_fp_rate": 0.1
+    },
+    {
+      "detection_f1": 0.4959,
+      "detection_precision": 0.7011,
+      "detection_recall": 0.3836,
+      "event_count_mae": 0.8174,
+      "exact_verbatim_grounding_rate": 0.9796,
+      "experiment_id": "B06I",
+      "fn": 108,
+      "fp": 36,
+      "participants_e2e_f1": 0.3504,
+      "participants_matched_f1": 0.7361,
+      "predicted_events": 87,
+      "tp": 51,
+      "typed_f1": 0.4146,
+      "typed_f1_ci_hi": 0.5098,
+      "typed_f1_ci_lo": 0.3167,
+      "typed_precision": 0.5862,
+      "typed_recall": 0.3208,
+      "ungrounded_evidence_rate": 0.0,
+      "zero_event_fp_rate": 0.1
+    },
+    {
+      "detection_f1": 0.6102,
+      "detection_precision": 0.6618,
+      "detection_recall": 0.566,
+      "event_count_mae": 0.6696,
+      "exact_verbatim_grounding_rate": 0.9866,
+      "experiment_id": "BX01",
+      "fn": 84,
+      "fp": 61,
+      "participants_e2e_f1": 0.3681,
+      "participants_matched_f1": 0.6733,
+      "predicted_events": 136,
+      "tp": 75,
+      "typed_f1": 0.5085,
+      "typed_f1_ci_hi": 0.5973,
+      "typed_f1_ci_lo": 0.4197,
+      "typed_precision": 0.5515,
+      "typed_recall": 0.4717,
+      "ungrounded_evidence_rate": 0.0067,
+      "zero_event_fp_rate": 0.3
+    },
+    {
+      "detection_f1": 0.639,
+      "detection_precision": 0.6494,
+      "detection_recall": 0.6289,
+      "event_count_mae": 0.5478,
+      "exact_verbatim_grounding_rate": 0.9613,
+      "experiment_id": "BX02",
+      "fn": 65,
+      "fp": 60,
+      "participants_e2e_f1": 0.4648,
+      "participants_matched_f1": 0.7225,
+      "predicted_events": 154,
+      "tp": 94,
+      "typed_f1": 0.6006,
+      "typed_f1_ci_hi": 0.6648,
+      "typed_f1_ci_lo": 0.528,
+      "typed_precision": 0.6104,
+      "typed_recall": 0.5912,
+      "ungrounded_evidence_rate": 0.0221,
+      "zero_event_fp_rate": 0.3
+    }
+  ],
+  "new_predictions": [
+    {
+      "experiment_id": "BX01",
+      "new_fp": 28,
+      "new_tp": 13,
+      "new_vs_b06": 41,
+      "predicted": 136,
+      "shared_fp": 33,
+      "shared_with_b06": 95
+    },
+    {
+      "experiment_id": "BX02",
+      "new_fp": 47,
+      "new_tp": 38,
+      "new_vs_b06": 85,
+      "predicted": 154,
+      "shared_fp": 13,
+      "shared_with_b06": 69
+    }
+  ],
+  "note": "Experiment B Extension: exploratory, Train/Dev only, one configuration and one seed each; official selection unchanged",
+  "paired_bootstrap": [
+    {
+      "ci_hi": 0.0566,
+      "ci_lo": -0.0247,
+      "comparison": "BX01 − B06",
+      "difference": 0.0124,
+      "metric": "typed F1",
+      "share_le_0": 0.2535,
+      "units": 103,
+      "verdict": "chưa tách khỏi 0"
+    },
+    {
+      "ci_hi": 0.0761,
+      "ci_lo": -0.0134,
+      "comparison": "BX01 − B06",
+      "difference": 0.0275,
+      "metric": "detection F1",
+      "share_le_0": 0.0915,
+      "units": 103,
+      "verdict": "chưa tách khỏi 0"
+    },
+    {
+      "ci_hi": 0.1984,
+      "ci_lo": 0.0117,
+      "comparison": "BX02 − B06",
+      "difference": 0.1046,
+      "metric": "typed F1",
+      "share_le_0": 0.012,
+      "units": 103,
+      "verdict": "khác (CI không chứa 0)"
+    },
+    {
+      "ci_hi": 0.1467,
+      "ci_lo": -0.0319,
+      "comparison": "BX02 − B06",
+      "difference": 0.0563,
+      "metric": "detection F1",
+      "share_le_0": 0.1035,
+      "units": 103,
+      "verdict": "chưa tách khỏi 0"
+    },
+    {
+      "ci_hi": 0.28,
+      "ci_lo": 0.0998,
+      "comparison": "BX02 − B06I",
+      "difference": 0.186,
+      "metric": "typed F1",
+      "share_le_0": 0.0,
+      "units": 103,
+      "verdict": "khác (CI không chứa 0)"
+    },
+    {
+      "ci_hi": 0.2337,
+      "ci_lo": 0.0603,
+      "comparison": "BX02 − B06I",
+      "difference": 0.143,
+      "metric": "detection F1",
+      "share_le_0": 0.0,
+      "units": 103,
+      "verdict": "khác (CI không chứa 0)"
+    },
+    {
+      "ci_hi": 0.1787,
+      "ci_lo": 0.0014,
+      "comparison": "BX02 − BX01",
+      "difference": 0.0922,
+      "metric": "typed F1",
+      "share_le_0": 0.0225,
+      "units": 103,
+      "verdict": "khác (CI không chứa 0)"
+    },
+    {
+      "ci_hi": 0.1181,
+      "ci_lo": -0.0637,
+      "comparison": "BX02 − BX01",
+      "difference": 0.0288,
+      "metric": "detection F1",
+      "share_le_0": 0.2885,
+      "units": 103,
+      "verdict": "chưa tách khỏi 0"
+    }
+  ],
+  "same_type_multi": [
+    {
+      "experiment_id": "B06",
+      "group": ">=2 of its type in the article",
+      "recall": 0.3654,
+      "support": 52,
+      "tp": 19
+    },
+    {
+      "experiment_id": "B06",
+      "group": "only one of its type",
+      "recall": 0.4112,
+      "support": 107,
+      "tp": 44
+    },
+    {
+      "experiment_id": "B06I",
+      "group": ">=2 of its type in the article",
+      "recall": 0.3462,
+      "support": 52,
+      "tp": 18
+    },
+    {
+      "experiment_id": "B06I",
+      "group": "only one of its type",
+      "recall": 0.3084,
+      "support": 107,
+      "tp": 33
+    },
+    {
+      "experiment_id": "BX01",
+      "group": ">=2 of its type in the article",
+      "recall": 0.3846,
+      "support": 52,
+      "tp": 20
+    },
+    {
+      "experiment_id": "BX01",
+      "group": "only one of its type",
+      "recall": 0.514,
+      "support": 107,
+      "tp": 55
+    },
+    {
+      "experiment_id": "BX02",
+      "group": ">=2 of its type in the article",
+      "recall": 0.4808,
+      "support": 52,
+      "tp": 25
+    },
+    {
+      "experiment_id": "BX02",
+      "group": "only one of its type",
+      "recall": 0.6449,
+      "support": 107,
+      "tp": 69
+    }
+  ],
+  "secondary": [
+    {
+      "article_failure_rate": 0.0,
+      "evidence_f1_on_matches": 0.752,
+      "experiment_id": "B06",
+      "typed_macro_f1": 0.5312
+    },
+    {
+      "article_failure_rate": 0.0,
+      "evidence_f1_on_matches": 0.7382,
+      "experiment_id": "B06I",
+      "typed_macro_f1": 0.4477
+    },
+    {
+      "article_failure_rate": 0.0,
+      "evidence_f1_on_matches": 0.731,
+      "experiment_id": "BX01",
+      "typed_macro_f1": 0.5354
+    },
+    {
+      "article_failure_rate": 0.0,
+      "evidence_f1_on_matches": 0.7588,
+      "experiment_id": "BX02",
+      "typed_macro_f1": 0.5896
+    }
+  ],
+  "transitions": [
+    {
+      "base_fn": 96,
+      "comparison": "BX01 vs B06",
+      "kept_tp": 63,
+      "lost_tp": 0,
+      "net_tp_change": 12,
+      "recovered": 12,
+      "still_fn": 84
+    },
+    {
+      "base_fn": 96,
+      "comparison": "BX02 vs B06",
+      "kept_tp": 55,
+      "lost_tp": 8,
+      "net_tp_change": 31,
+      "recovered": 39,
+      "still_fn": 57
+    },
+    {
+      "base_fn": 108,
+      "comparison": "BX02 vs B06I",
+      "kept_tp": 49,
+      "lost_tp": 2,
+      "net_tp_change": 43,
+      "recovered": 45,
+      "still_fn": 63
+    }
+  ]
+}

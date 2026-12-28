@@ -1,0 +1,5 @@
+experiment_id,typed_macro_f1,evidence_f1_on_matches,article_failure_rate
+B06,0.5312,0.752,0.0
+B06I,0.4477,0.7382,0.0
+BX01,0.5354,0.731,0.0
+BX02,0.5896,0.7588,0.0

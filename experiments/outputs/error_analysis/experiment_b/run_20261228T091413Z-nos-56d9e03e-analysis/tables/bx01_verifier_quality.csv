@@ -1,0 +1,14 @@
+item,value
+candidates seen by the verifier,64.0
+ACCEPT,41.0
+REJECT,23.0
+INVALID (counted as REJECT),0.0
+accept rate,0.6406
+correct candidates (would be TP),15.0
+correct accepted (TP recovered),13.0
+correct rejected,2.0
+wrong accepted (new FP),28.0
+wrong rejected,21.0
+verifier precision,0.3171
+verifier recall,0.8667
+base rate of correct candidates,0.2344

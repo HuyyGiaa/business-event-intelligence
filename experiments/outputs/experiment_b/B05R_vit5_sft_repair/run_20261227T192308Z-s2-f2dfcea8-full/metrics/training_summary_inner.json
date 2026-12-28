@@ -1,0 +1,35 @@
+{
+  "best_epoch": 5,
+  "best_score": -0.16075171347508171,
+  "completed": true,
+  "early_stopping": {
+    "bad_epochs": 4,
+    "patience": 4,
+    "stopped_early": true
+  },
+  "epoch_seconds": [
+    49.333,
+    49.774,
+    49.673,
+    49.418,
+    50.028,
+    49.081,
+    50.163,
+    49.683,
+    49.409
+  ],
+  "epochs_planned": 30,
+  "epochs_run": 9,
+  "global_steps": 171,
+  "mode": "inner",
+  "peak_gpu_allocated_gib": 9.53,
+  "peak_gpu_reserved_gib": 19.068,
+  "phase": "inner",
+  "resumed": false,
+  "selection_metric": "negative_inner_val_loss",
+  "steps_per_epoch": 19,
+  "stopped_by_budget": null,
+  "total_parameters": 225950976,
+  "trainable_parameters": 225950976,
+  "training_seconds_measured": 446.561
+}

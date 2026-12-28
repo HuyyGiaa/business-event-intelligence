@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "5c1438044f52f7a5531530f3de38fe34f9fb9677264087046f26ca13dd8cff08",
+    "source": "experiments/experiment_b/configs/b08_chunk_based_qlora.toml"
+  },
+  "adapter": {
+    "adapter_config_sha256": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62",
+    "adapter_model_sha256": "f408c2fa7b662fe4f13cd92fa15121d157466d0a7bf1c93aabb01c50687555a2",
+    "path": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter",
+    "source_run": "B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full",
+    "variant": "refit"
+  },
+  "baseline_overrides": {
+    "generation": {
+      "presence_penalty": 0.0,
+      "temperature": 0.2
+    }
+  },
+  "data": {
+    "eval_splits": [
+      "dev"
+    ]
+  },
+  "experiment": {
+    "approach": "the fine-tuned LLM applied chunk by chunk, outputs merged with the B0 cross-chunk merge",
+    "architecture": "Qwen3-4B BF16 + B06 refit LoRA adapter (vLLM), B0 prompt, 1,024/200 chunks",
+    "display_name": "B06 refit on 1,024-token chunks (overlap 200) (post-hoc)",
+    "id": "B08",
+    "name": "chunk_based_qlora",
+    "parent": "B06",
+    "post_hoc": true,
+    "research_question": "Post-hoc: do shorter chunks recover B06's missed events in long, multi-event articles?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.401
+  },
+  "inference": {
+    "backend": "vllm_lora",
+    "seed": 318
+  },
+  "method": {
+    "chunking": {
+      "max_text_tokens": 1024,
+      "overlap_tokens": 200
+    },
+    "kind": "posthoc_b06",
+    "variant": "chunked"
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

@@ -1,0 +1,7 @@
+experiment_id,phase,official_variant,epochs_run,epochs_planned,best_epoch,best_inner_val_loss,stopped_early,training_seconds,peak_gpu_reserved_gib,trainable_parameters,total_parameters
+B05,inner,False,9,30,5,0.5156469876405148,True,447.94,19.459,225967872,225967872
+B05,refit,True,5,5,5,,False,288.639,21.883,225967872,225967872
+B05R,inner,False,9,30,5,0.16075171347508171,True,446.561,19.068,225950976,225950976
+B05R,refit,True,5,5,5,,False,285.807,21.492,225950976,225950976
+B06,inner,False,6,12,3,0.07443205025535257,True,7358.63,19.424,33030144,2238840320
+B06,refit,True,3,3,3,,False,4320.104,23.045,33030144,2238840320

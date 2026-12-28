@@ -1,0 +1,4 @@
+criterion,value,threshold,met,support
+1. recall ngắn − dài,0.174,0.1,True,38/39 bài
+2. sự kiện đầu tiên: recall đầu bài − giữa/cuối,0.351,0.1,True,78 vs 16 sự kiện
+3. tỷ lệ FN ở bài dài nhất,0.323,0.25,True,96 FN

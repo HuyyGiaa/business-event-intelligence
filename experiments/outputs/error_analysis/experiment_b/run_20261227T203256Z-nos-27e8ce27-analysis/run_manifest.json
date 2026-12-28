@@ -1,0 +1,737 @@
+{
+  "artifacts": {},
+  "checkpoints": {},
+  "checks": {
+    "all_notebooks_ok": true,
+    "article_text_outside_local": [],
+    "credential_like_strings": []
+  },
+  "config": {
+    "_meta": {
+      "profile": "analysis",
+      "resolved_sha256": "27e8ce2783a7160f812587c7f95d84e68b01da1cc80b99d41ae34c2d7275ae0b"
+    },
+    "experiment": {
+      "id": "EA-B",
+      "name": "error_analysis_experiment_b"
+    },
+    "qualitative_sample": {
+      "cases": 24,
+      "rule": "sha256(category|article_id) order within each category"
+    },
+    "scope": "Experiment B Dev results only (B00-B07, B05-R); CPU; no training, no inference, no Test",
+    "split": "dev"
+  },
+  "dataset": {
+    "dev_articles": 115,
+    "file_sha256": {
+      "annotations.jsonl": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8",
+      "article_group_mapping.jsonl": "fbf683bedad9d45211872ee9bac192e3098efabd4bfe93726dfc29c5a44cccc2",
+      "articles.jsonl": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b",
+      "dev.jsonl": "7b38b4465a8b90f03e9796f3c161538f2d28c71e3622ca18cf5025d3e7375fe9",
+      "split_manifest.json": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764",
+      "test.jsonl": "67b463b802333d6cefecfdd21b3d79361a7f3da55abb450c4dbffea8e4d270d3",
+      "train.jsonl": "d0c5354fdb9f690fd53fd9925e93209776a60fbc5b9681b41b4bd7d5daf2ec8d"
+    },
+    "location": ".",
+    "source": "repo",
+    "split_version": "v1",
+    "train_articles": 920
+  },
+  "ended_at": "2026-12-27T20:33:34Z",
+  "environment": {
+    "env": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "HF_HOME": null,
+      "SE363_DATA_BUNDLE": null,
+      "SE363_PROFILE": null,
+      "SE363_SEED": null
+    },
+    "packages": {
+      "accelerate": "1.16.0",
+      "bitsandbytes": null,
+      "gliner": "0.2.30",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pytorch-crf": "0.7.2",
+      "se363-experiment-a": "0.1.0",
+      "se363-initial-baseline": "0.1.0",
+      "se363-nlp-core": "0.1.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.22.2",
+      "vllm": null
+    },
+    "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+    "python": "3.12.15"
+  },
+  "experiment_id": "EA-B",
+  "experiment_name": "error_analysis_experiment_b",
+  "figures": {
+    "fig01_overall_typed_prf": {
+      "content": "Typed precision, recall, F1 của 9 hệ thống, CI95 của F1",
+      "files": {
+        "csv": "figures/fig01_overall_typed_prf.csv",
+        "png": "figures/fig01_overall_typed_prf.png",
+        "svg": "figures/fig01_overall_typed_prf.svg"
+      },
+      "finding": "B06 cao nhất (F1 0.496, CI [0.390; 0.597]); B05 gốc bằng 0, B05-R 0.303.",
+      "notebook": "01_model_comparison",
+      "purpose": "So sánh tổng thể (báo cáo, slide mở đầu)"
+    },
+    "fig02_f1_delta_vs_b00": {
+      "content": "ΔF1 tuyệt đối so với B00, CI paired bootstrap",
+      "files": {
+        "csv": "figures/fig02_f1_delta_vs_b00.csv",
+        "png": "figures/fig02_f1_delta_vs_b00.png",
+        "svg": "figures/fig02_f1_delta_vs_b00.svg"
+      },
+      "finding": "Chỉ B06 có CI paired loại trừ 0; các biến thể prompting còn lại không tách được khỏi B00 trên 115 bài Dev.",
+      "notebook": "01_model_comparison",
+      "purpose": "Trả lời 'phương pháp nào cải thiện so với baseline'"
+    },
+    "fig03_per_type_f1_heatmap": {
+      "content": "Heatmap F1 theo loại × hệ thống",
+      "files": {
+        "csv": "figures/fig03_per_type_f1_heatmap.csv",
+        "png": "figures/fig03_per_type_f1_heatmap.png",
+        "svg": "figures/fig03_per_type_f1_heatmap.svg"
+      },
+      "finding": "Với B06, loại tốt nhất là earnings (F1 0.86, n=16), kém nhất là other (F1 0.29, n=48).",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Xác định loại sự kiện khó"
+    },
+    "fig04_per_type_precision_recall": {
+      "content": "P và R theo loại cho 4 hệ thống đại diện",
+      "files": {
+        "csv": "figures/fig04_per_type_precision_recall.csv",
+        "png": "figures/fig04_per_type_precision_recall.png",
+        "svg": "figures/fig04_per_type_precision_recall.svg"
+      },
+      "finding": "B06 có precision > recall ở 6/6 loại; chênh lớn nhất ở other (P 0.60 vs R 0.19).",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Cho thấy recall (không phải precision) là nút thắt của B06"
+    },
+    "fig05_tp_fp_fn": {
+      "content": "Số TP, FP, FN typed của từng hệ thống",
+      "files": {
+        "csv": "figures/fig05_tp_fp_fn.csv",
+        "png": "figures/fig05_tp_fp_fn.png",
+        "svg": "figures/fig05_tp_fp_fn.svg"
+      },
+      "finding": "FP thấp nhất (trừ B05 không sinh sự kiện nào) ở B06 (32); FN của mọi hệ thống ≥ 96 trên 159: recall là điểm yếu chung.",
+      "notebook": "01_model_comparison",
+      "purpose": "Giải thích precision/recall bằng số tuyệt đối"
+    },
+    "fig06_recall_by_event_count": {
+      "content": "Recall theo bin số sự kiện",
+      "files": {
+        "csv": "figures/fig06_recall_by_event_count.csv",
+        "png": "figures/fig06_recall_by_event_count.png",
+        "svg": "figures/fig06_recall_by_event_count.svg"
+      },
+      "finding": "Recall của B06 giảm từ 0.53 (bài 1 sự kiện) xuống 0.25 (2) và 0.34 (≥3); ở bài ≥3 sự kiện B06 sinh thiếu trong 82% số bài (lệch trung bình -1.94 sự kiện/bài).",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Kiểm tra multi-event recall"
+    },
+    "fig07_recall_by_length": {
+      "content": "recall theo bin độ dài",
+      "files": {
+        "csv": "figures/fig07_recall_by_length.csv",
+        "png": "figures/fig07_recall_by_length.png",
+        "svg": "figures/fig07_recall_by_length.svg"
+      },
+      "finding": "B06 recall: 0.45 (ngắn) / 0.42 (vừa) / 0.28 (dài); FN tương ứng 35 / 30 / 31.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Kiểm tra ảnh hưởng của độ dài (giả thuyết B08)"
+    },
+    "fig07b_f1_by_length": {
+      "content": "f1 theo bin độ dài",
+      "files": {
+        "csv": "figures/fig07b_f1_by_length.csv",
+        "png": "figures/fig07b_f1_by_length.png",
+        "svg": "figures/fig07b_f1_by_length.svg"
+      },
+      "finding": "B06 f1: 0.54 (ngắn) / 0.54 (vừa) / 0.38 (dài); FN tương ứng 35 / 30 / 31.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Kiểm tra ảnh hưởng của độ dài (giả thuyết B08)"
+    },
+    "fig08_f1_by_source": {
+      "content": "F1 theo nguồn",
+      "files": {
+        "csv": "figures/fig08_f1_by_source.csv",
+        "png": "figures/fig08_f1_by_source.png",
+        "svg": "figures/fig08_f1_by_source.svg"
+      },
+      "finding": "Chỉ 5 nguồn có ≥ 10 sự kiện tham chiếu; với B06, F1 trên các nguồn này dao động 0.37–0.63. Các nhóm nhỏ không đủ để kết luận.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Kiểm tra độ ổn định theo nguồn (mô tả)"
+    },
+    "fig09_event_count_error_distribution": {
+      "content": "Histogram (dự đoán − tham chiếu) mỗi bài",
+      "files": {
+        "csv": "figures/fig09_event_count_error_distribution.csv",
+        "png": "figures/fig09_event_count_error_distribution.png",
+        "svg": "figures/fig09_event_count_error_distribution.svg"
+      },
+      "finding": "B06 sinh thiếu ở 47 bài, thừa ở 6 bài; các hệ thống prompting phân tán hai phía hơn.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Thiên hướng sinh thiếu/thừa"
+    },
+    "fig10_confusion_B03": {
+      "content": "Confusion matrix B03",
+      "files": {
+        "csv": "figures/fig10_confusion_B03.csv",
+        "png": "figures/fig10_confusion_B03.png",
+        "svg": "figures/fig10_confusion_B03.svg"
+      },
+      "finding": "B03: nhầm phổ biến nhất là other → product_operations (4 cặp); cột MISSING có 91 sự kiện.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Loại dễ nhầm"
+    },
+    "fig10_confusion_B06": {
+      "content": "Confusion matrix B06",
+      "files": {
+        "csv": "figures/fig10_confusion_B06.csv",
+        "png": "figures/fig10_confusion_B06.png",
+        "svg": "figures/fig10_confusion_B06.svg"
+      },
+      "finding": "B06: nhầm phổ biến nhất là business_deal → product_operations (3 cặp); cột MISSING có 85 sự kiện.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Loại dễ nhầm"
+    },
+    "fig11_participant_comparison": {
+      "content": "Participant F1 matched và end-to-end",
+      "files": {
+        "csv": "figures/fig11_participant_comparison.csv",
+        "png": "figures/fig11_participant_comparison.png",
+        "svg": "figures/fig11_participant_comparison.svg"
+      },
+      "finding": "B06 dẫn đầu cả hai (matched 0.67, e2e 0.36); end-to-end thấp hơn nhiều vì bị kéo theo bởi lỗi phát hiện sự kiện.",
+      "notebook": "03_participant_evidence_analysis",
+      "purpose": "So sánh chất lượng participant"
+    },
+    "fig12_b01_vs_b04_participants": {
+      "content": "Phân rã participant B01/B04 theo candidate",
+      "files": {
+        "csv": "figures/fig12_b01_vs_b04_participants.csv",
+        "png": "figures/fig12_b01_vs_b04_participants.png",
+        "svg": "figures/fig12_b01_vs_b04_participants.svg"
+      },
+      "finding": "Candidate A06 bao phủ 97.7% participant tham chiếu nhưng chỉ 23.1% candidate là participant. B04 chọn 91% tên từ candidate; recall participant mức bài 0.41 → 0.59, precision 0.43 → 0.52.",
+      "notebook": "03_participant_evidence_analysis",
+      "purpose": "Trả lời RQ3"
+    },
+    "fig13_evidence_grounding": {
+      "content": "Exact / normalized / ungrounded theo hệ thống",
+      "files": {
+        "csv": "figures/fig13_evidence_grounding.csv",
+        "png": "figures/fig13_evidence_grounding.png",
+        "svg": "figures/fig13_evidence_grounding.svg"
+      },
+      "finding": "B06 grounding exact 98.0%; các hệ thống prompting 67.1%–83.8%; B05-R 76.5% (normaliser của tokenizer ViT5).",
+      "notebook": "03_participant_evidence_analysis",
+      "purpose": "So sánh độ trung thực của evidence"
+    },
+    "fig14_training_curves": {
+      "content": "Đường loss train/inner-val của B05, B05-R, B06",
+      "files": {
+        "csv": "figures/fig14_training_curves.csv",
+        "png": "figures/fig14_training_curves.png",
+        "svg": "figures/fig14_training_curves.svg"
+      },
+      "finding": "B05 và B05-R cùng dừng ở epoch 9 (best 5), nhưng inner-val loss best của B05-R là 0.161 so với 0.516 của B05: phần loss không giảm của B05 nằm ở các token mới.",
+      "notebook": "01_model_comparison",
+      "purpose": "Minh hoạ quá trình train và early stopping"
+    },
+    "fig15_b05_vs_b05r": {
+      "content": "Metric chính của B05, B05-R, B06",
+      "files": {
+        "csv": "figures/fig15_b05_vs_b05r.csv",
+        "png": "figures/fig15_b05_vs_b05r.png",
+        "svg": "figures/fig15_b05_vs_b05r.svg"
+      },
+      "finding": "Bản sửa đưa typed F1 từ 0 lên 0.303, nhưng tỷ lệ bài có output lỗi vẫn là 20% (cắt ở max_new_tokens) và vẫn thấp hơn B06.",
+      "notebook": "01_model_comparison",
+      "purpose": "Minh hoạ tác động của bản sửa tokenizer và khoảng cách còn lại so với B06"
+    },
+    "fig16_cost_vs_f1": {
+      "content": "Trade-off chất lượng và chi phí đo được",
+      "files": {
+        "csv": "figures/fig16_cost_vs_f1.csv",
+        "png": "figures/fig16_cost_vs_f1.png",
+        "svg": "figures/fig16_cost_vs_f1.svg"
+      },
+      "finding": "B06 tốn 1.50 USD đo được (chủ yếu là train) để đạt F1 0.496; B03 đạt 0.317 với 0.0105 USD sinh Dev. B05/B05-R không có thời gian sinh Dev nên chỉ tính chi phí train.",
+      "notebook": "01_model_comparison",
+      "purpose": "Thảo luận chi phí và lợi ích của SFT"
+    },
+    "fig17_cross_model_overlap": {
+      "content": "Phân phối số hệ thống tìm thấy mỗi sự kiện + Jaccard TP",
+      "files": {
+        "csv": "figures/fig17_cross_model_overlap.csv",
+        "png": "figures/fig17_cross_model_overlap.png",
+        "svg": "figures/fig17_cross_model_overlap.svg"
+      },
+      "finding": "49/96 FN của B06 được ít nhất một hệ thống khác tìm thấy (51%); riêng B03 22, B07 23.",
+      "notebook": "05_improvement_hypotheses",
+      "purpose": "Đánh giá tính bổ sung giữa các model"
+    },
+    "fig18_b06_missing_event_breakdown": {
+      "content": "FN của B06 theo độ dài và thứ tự",
+      "files": {
+        "csv": "figures/fig18_b06_missing_event_breakdown.csv",
+        "png": "figures/fig18_b06_missing_event_breakdown.png",
+        "svg": "figures/fig18_b06_missing_event_breakdown.svg"
+      },
+      "finding": "47/96 FN của B06 là sự kiện thứ 2 trở đi của bài; 31 FN nằm ở bài dài nhất.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Nền cho giả thuyết B08/B09"
+    },
+    "fig18a_fn_breakdown_all": {
+      "content": "FN chia theo nhãn lỗi",
+      "files": {
+        "csv": "figures/fig18a_fn_breakdown_all.csv",
+        "png": "figures/fig18a_fn_breakdown_all.png",
+        "svg": "figures/fig18a_fn_breakdown_all.svg"
+      },
+      "finding": "B06: 74 missing, 11 evidence mismatch, 11 wrong type, 0 invalid trong 96 FN: phần lớn FN của B06 là sự kiện không được sinh ra.",
+      "notebook": "02_event_error_analysis",
+      "purpose": "Phân biệt bỏ sót / sai loại / lệch evidence / output lỗi"
+    }
+  },
+  "git": {
+    "dirty_paths": 26,
+    "note": null,
+    "revision": "c3569a3937a2fdbed2b53c25871643b12bf39e85"
+  },
+  "inputs": {
+    "systems": {
+      "B00": {
+        "article_metrics": {
+          "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_article_metrics.jsonl",
+          "sha256": "e212ef6f3244465229f3a1b8e4a3df17f23c42a2f1b267855d179eb114460edf"
+        },
+        "import_record": {
+          "path": "experiments/outputs/experiment_b/B00_zero_shot_reuse/import_record.json",
+          "sha256": "3a046b911b413e2f84c589de83105d940003440a9beadae3e8e8ea70ce78feaf"
+        },
+        "kind": "import",
+        "metrics": {
+          "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_metrics.json",
+          "sha256": "8673c0c3e591e39b0bc032a91a1bfc55c755aa5fefa4985bbe5b4e3fbd052fe3"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "data/phase3/initial_baseline/dev_vllm_bf16/b0_predictions.jsonl",
+          "sha256": "b9868fd353193c93f6cb7d94eda8e5910ca2adec987c9920b1ad822faf5ecc93"
+        },
+        "run_id": null,
+        "variant": null
+      },
+      "B01": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/B01_zero_shot_low_temp/run_20261227T145005Z-s318-9a95dac7-full/metrics/dev_article_metrics.jsonl",
+          "sha256": "4c01503a3714af361360be1d519f021a7a751f2536cebbf1d0b5fccda73f3936"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/B01_zero_shot_low_temp/run_20261227T145005Z-s318-9a95dac7-full/metrics/dev_metrics.json",
+          "sha256": "6f05d34361d28b59a2c3b2839bde6af7b763df6f56ddcd858d45b19c8914e3db"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B01_zero_shot_low_temp/run_20261227T145005Z-s318-9a95dac7-full/predictions/dev_predictions.jsonl",
+          "sha256": "20147ccbc09b8ac723c073a78c82168291d42621d775c5dfd052f8a88de1e93f"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B01_zero_shot_low_temp/run_20261227T145005Z-s318-9a95dac7-full"
+        },
+        "run_id": "20261227T145005Z-s318-9a95dac7-full",
+        "variant": null
+      },
+      "B02": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/B02_fewshot_fixed/run_20261227T150308Z-s318-e68f1d6e-full/metrics/dev_article_metrics.jsonl",
+          "sha256": "4ca1129f5d57204af62ad89e2fcb4f06889301116e6bc9ccf828666f2aee1500"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/B02_fewshot_fixed/run_20261227T150308Z-s318-e68f1d6e-full/metrics/dev_metrics.json",
+          "sha256": "19882d62263250b6ff9d6b87fc39d5fdc62dac6e322f76f44afdd3ad082c1010"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B02_fewshot_fixed/run_20261227T150308Z-s318-e68f1d6e-full/predictions/dev_predictions.jsonl",
+          "sha256": "ab31f5c7474609be69e2e784eda156b917a2e05cf15af343d14d673c2e043efb"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B02_fewshot_fixed/run_20261227T150308Z-s318-e68f1d6e-full"
+        },
+        "run_id": "20261227T150308Z-s318-e68f1d6e-full",
+        "variant": null
+      },
+      "B03": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full/metrics/dev_article_metrics.jsonl",
+          "sha256": "05ea707249f6b88ba31fbd02b3ad6adb0b9db3e35dd8d32fe01ce6934ae35ee4"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full/metrics/dev_metrics.json",
+          "sha256": "a6d8307ebd0482362ad4d67eef5431f7564521837dc8e79cff817823a02ca732"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full/predictions/dev_predictions.jsonl",
+          "sha256": "36b1d8edf0860a927ca5092daf9c8ec805216c305643b92a0dfbcff0af8fdadf"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full"
+        },
+        "run_id": "20261227T150646Z-s318-e23f4362-full",
+        "variant": null
+      },
+      "B04": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/B04_ner_assisted/run_20261227T145437Z-s318-4f78fc09-full/metrics/dev_article_metrics.jsonl",
+          "sha256": "39420acc5e3c61a2a4b793e7cc12f0b4eba8f8f5674343dd957fe5a42e64beed"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/B04_ner_assisted/run_20261227T145437Z-s318-4f78fc09-full/metrics/dev_metrics.json",
+          "sha256": "42758b1c2f7e630afde68a02a471fcbf0fee7d0e3b69a652aaf9b1a720b00935"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B04_ner_assisted/run_20261227T145437Z-s318-4f78fc09-full/predictions/dev_predictions.jsonl",
+          "sha256": "794097f939ab6c8dfad0119fa4739a66a545016500e41cfdb118fdc2e4244457"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B04_ner_assisted/run_20261227T145437Z-s318-4f78fc09-full"
+        },
+        "run_id": "20261227T145437Z-s318-4f78fc09-full",
+        "variant": null
+      },
+      "B05": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_official/B05/dev_article_metrics.jsonl",
+          "sha256": "3fa48937e438e6200d987ff3ccec3cdb14bc66799713709088718b88d657ca83"
+        },
+        "decision": {
+          "path": "experiments/outputs/experiment_b/_dev_official/pair_decision.json",
+          "sha256": "f6de0192cb20c8f488c9f540afbfb9ef53485975bbf0f2d5c442fdde285f1cbd"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_official/B05/dev_metrics.json",
+          "sha256": "1f99a0a23976770de79a90223efe612fba98c1570d28731c633ca2d3946ad8cc"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B05_vit5_sft/run_20261227T145123Z-s2-717a32c1-full/predictions/refit_dev_predictions.jsonl",
+          "sha256": "cb2d22df12225e67071998b7dd73c13a08d8be477a6e87395e27b27b09abb01a"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B05_vit5_sft/run_20261227T145123Z-s2-717a32c1-full"
+        },
+        "run_id": "20261227T145123Z-s2-717a32c1-full",
+        "variant": "refit"
+      },
+      "B05R": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_posthoc/B05R/refit/dev_article_metrics.jsonl",
+          "sha256": "37902816e76c92746bbe98bea57831c889f4d09938cbe8f49b99f0278eb23872"
+        },
+        "decision": {
+          "path": "experiments/outputs/experiment_b/_dev_posthoc/B05R/decision.json",
+          "sha256": "3074720da8c45ca43b4ce68a7542b46687f468121c95778fc520c5657b6faa55"
+        },
+        "kind": "full (post-hoc)",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_posthoc/B05R/refit/dev_metrics.json",
+          "sha256": "826078145e62c2aff20080dc4a4c0047a0abb7052d481f52e9abc4ddd7b3ac34"
+        },
+        "post_hoc": true,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B05R_vit5_sft_repair/run_20261227T192308Z-s2-f2dfcea8-full/predictions/refit_dev_predictions.jsonl",
+          "sha256": "12a507f74316832dc218d0fef232a5064e6d15d5d7b6b2fd428c1a63be5eaf97"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B05R_vit5_sft_repair/run_20261227T192308Z-s2-f2dfcea8-full"
+        },
+        "run_id": "20261227T192308Z-s2-f2dfcea8-full",
+        "variant": "refit"
+      },
+      "B06": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_official/B06/dev_article_metrics.jsonl",
+          "sha256": "1a4292e6813e3fd4ab82ca3a3ca269d2c1b4912160cd5dfbfdd9e8775bf1c9b3"
+        },
+        "decision": {
+          "path": "experiments/outputs/experiment_b/_dev_official/pair_decision.json",
+          "sha256": "f6de0192cb20c8f488c9f540afbfb9ef53485975bbf0f2d5c442fdde285f1cbd"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_official/B06/dev_metrics.json",
+          "sha256": "771f8a07735171c30f6f83684656e88427811cfd9e09bb2df4f0ff5b607662fe"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl",
+          "sha256": "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full"
+        },
+        "run_id": "20261227T151437Z-s2-0e3c11ff-full",
+        "variant": "refit"
+      },
+      "B07": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/B07_evidence_first/run_20261227T151226Z-s318-1ea4feaa-full/metrics/dev_article_metrics.jsonl",
+          "sha256": "4861210e8cabaf8f2de8a42963ee8153cebf32d53b228fd189840f9f9f6cb8a0"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/B07_evidence_first/run_20261227T151226Z-s318-1ea4feaa-full/metrics/dev_metrics.json",
+          "sha256": "c515369474a0d1c6a721060feaf6b129a16f3242f1c6cc19cee3357416cad75b"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B07_evidence_first/run_20261227T151226Z-s318-1ea4feaa-full/predictions/dev_predictions.jsonl",
+          "sha256": "fad5a8f5719076507039ba37dcbb982b1ba96eb7f76245470e1e243e7df137fc"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B07_evidence_first/run_20261227T151226Z-s318-1ea4feaa-full"
+        },
+        "run_id": "20261227T151226Z-s318-1ea4feaa-full",
+        "variant": null
+      }
+    }
+  },
+  "kind": "analysis",
+  "missing_or_not_applicable": {
+    "dev_generation_seconds": {
+      "reason": "not recorded in the run summaries; left empty, not estimated",
+      "systems": [
+        "B05",
+        "B05R"
+      ]
+    },
+    "dev_prompt_tokens": {
+      "reason": "not recorded in the run summaries; left empty, not estimated",
+      "systems": [
+        "B05",
+        "B05R",
+        "B06"
+      ]
+    },
+    "peak_gpu_reserved_gib": {
+      "reason": "not recorded in the run summaries; left empty, not estimated",
+      "systems": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B07"
+      ]
+    },
+    "seed_variance": "not estimated: one training/decoding seed per system",
+    "test_metrics": "Test split locked; not accessed",
+    "training_seconds": {
+      "reason": "training_seconds: prompting systems do not train",
+      "systems": [
+        "B00",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B07"
+      ]
+    }
+  },
+  "notebooks": {
+    "01_model_comparison": {
+      "cell_errors": 0,
+      "executed_notebook": "notebooks/01_model_comparison.ipynb",
+      "exit_code": 0,
+      "local_only": false,
+      "seconds": 8.7,
+      "started_at": "2026-12-27T20:33:00.907738+00:00"
+    },
+    "02_event_error_analysis": {
+      "cell_errors": 0,
+      "executed_notebook": "notebooks/02_event_error_analysis.ipynb",
+      "exit_code": 0,
+      "local_only": false,
+      "seconds": 10.0,
+      "started_at": "2026-12-27T20:33:09.741186+00:00"
+    },
+    "03_participant_evidence_analysis": {
+      "cell_errors": 0,
+      "executed_notebook": "notebooks/03_participant_evidence_analysis.ipynb",
+      "exit_code": 0,
+      "local_only": false,
+      "seconds": 6.4,
+      "started_at": "2026-12-27T20:33:19.856629+00:00"
+    },
+    "04_qualitative_error_analysis": {
+      "cell_errors": 0,
+      "executed_notebook": "notebooks/local/04_qualitative_error_analysis.ipynb",
+      "exit_code": 0,
+      "local_only": true,
+      "seconds": 5.7,
+      "started_at": "2026-12-27T20:33:26.260991+00:00"
+    },
+    "05_improvement_hypotheses": {
+      "cell_errors": 0,
+      "executed_notebook": "notebooks/05_improvement_hypotheses.ipynb",
+      "exit_code": 0,
+      "local_only": false,
+      "seconds": 6.3,
+      "started_at": "2026-12-27T20:33:31.980304+00:00"
+    }
+  },
+  "outputs": {
+    "figures": 21,
+    "files": [
+      "config.json",
+      "figures/FIGURE_INDEX.md",
+      "figures/fig01_overall_typed_prf.csv",
+      "figures/fig01_overall_typed_prf.png",
+      "figures/fig01_overall_typed_prf.svg",
+      "figures/fig02_f1_delta_vs_b00.csv",
+      "figures/fig02_f1_delta_vs_b00.png",
+      "figures/fig02_f1_delta_vs_b00.svg",
+      "figures/fig03_per_type_f1_heatmap.csv",
+      "figures/fig03_per_type_f1_heatmap.png",
+      "figures/fig03_per_type_f1_heatmap.svg",
+      "figures/fig04_per_type_precision_recall.csv",
+      "figures/fig04_per_type_precision_recall.png",
+      "figures/fig04_per_type_precision_recall.svg",
+      "figures/fig05_tp_fp_fn.csv",
+      "figures/fig05_tp_fp_fn.png",
+      "figures/fig05_tp_fp_fn.svg",
+      "figures/fig06_recall_by_event_count.csv",
+      "figures/fig06_recall_by_event_count.png",
+      "figures/fig06_recall_by_event_count.svg",
+      "figures/fig07_recall_by_length.csv",
+      "figures/fig07_recall_by_length.png",
+      "figures/fig07_recall_by_length.svg",
+      "figures/fig07b_f1_by_length.csv",
+      "figures/fig07b_f1_by_length.png",
+      "figures/fig07b_f1_by_length.svg",
+      "figures/fig08_f1_by_source.csv",
+      "figures/fig08_f1_by_source.png",
+      "figures/fig08_f1_by_source.svg",
+      "figures/fig09_event_count_error_distribution.csv",
+      "figures/fig09_event_count_error_distribution.png",
+      "figures/fig09_event_count_error_distribution.svg",
+      "figures/fig10_confusion_B03.csv",
+      "figures/fig10_confusion_B03.png",
+      "figures/fig10_confusion_B03.svg",
+      "figures/fig10_confusion_B06.csv",
+      "figures/fig10_confusion_B06.png",
+      "figures/fig10_confusion_B06.svg",
+      "figures/fig11_participant_comparison.csv",
+      "figures/fig11_participant_comparison.png",
+      "figures/fig11_participant_comparison.svg",
+      "figures/fig12_b01_vs_b04_participants.csv",
+      "figures/fig12_b01_vs_b04_participants.png",
+      "figures/fig12_b01_vs_b04_participants.svg",
+      "figures/fig13_evidence_grounding.csv",
+      "figures/fig13_evidence_grounding.png",
+      "figures/fig13_evidence_grounding.svg",
+      "figures/fig14_training_curves.csv",
+      "figures/fig14_training_curves.png",
+      "figures/fig14_training_curves.svg",
+      "figures/fig15_b05_vs_b05r.csv",
+      "figures/fig15_b05_vs_b05r.png",
+      "figures/fig15_b05_vs_b05r.svg",
+      "figures/fig16_cost_vs_f1.csv",
+      "figures/fig16_cost_vs_f1.png",
+      "figures/fig16_cost_vs_f1.svg",
+      "figures/fig17_cross_model_overlap.csv",
+      "figures/fig17_cross_model_overlap.png",
+      "figures/fig17_cross_model_overlap.svg",
+      "figures/fig18_b06_missing_event_breakdown.csv",
+      "figures/fig18_b06_missing_event_breakdown.png",
+      "figures/fig18_b06_missing_event_breakdown.svg",
+      "figures/fig18a_fn_breakdown_all.csv",
+      "figures/fig18a_fn_breakdown_all.png",
+      "figures/fig18a_fn_breakdown_all.svg",
+      "figures/figure_index.csv",
+      "metrics/error_summary.json",
+      "metrics/hypothesis_summary.json",
+      "metrics/model_comparison.json",
+      "metrics/participant_evidence.json",
+      "notebooks/01_model_comparison.ipynb",
+      "notebooks/02_event_error_analysis.ipynb",
+      "notebooks/03_participant_evidence_analysis.ipynb",
+      "notebooks/05_improvement_hypotheses.ipynb",
+      "notebooks/local/04_qualitative_error_analysis.ipynb",
+      "reviews/case_ids.csv",
+      "reviews/local/case_studies.json",
+      "run_manifest.json",
+      "tables/b01_b04_candidate_article_table.csv",
+      "tables/b01_b04_candidate_summary.csv",
+      "tables/b01_vs_b04_why.csv",
+      "tables/b05_b05r_generation.csv",
+      "tables/b05_vs_b05r_vs_b06.csv",
+      "tables/b06_fn_by_length_and_rank.csv",
+      "tables/b06_fn_by_type_and_label.csv",
+      "tables/b06_fn_recoverable_by_others.csv",
+      "tables/b06_length_by_event_count_crosstab.csv",
+      "tables/b06_recall_length_stratified.csv",
+      "tables/b09_precision_risk.csv",
+      "tables/by_article_length.csv",
+      "tables/by_event_count.csv",
+      "tables/by_news_source.csv",
+      "tables/case_selection.csv",
+      "tables/confusion_B03.csv",
+      "tables/confusion_B06.csv",
+      "tables/efficiency_cost.csv",
+      "tables/error_labels_prediction_side.csv",
+      "tables/error_labels_reference_side.csv",
+      "tables/evidence_grounding.csv",
+      "tables/evidence_length_summary.csv",
+      "tables/evidence_mismatch_share.csv",
+      "tables/hyperparameters.csv",
+      "tables/hypothesis_b08_criteria.csv",
+      "tables/hypothesis_b09_criteria.csv",
+      "tables/improvement_over_b00.csv",
+      "tables/improvement_proposals.csv",
+      "tables/model_comparison_metrics.csv",
+      "tables/overlap_tp_jaccard.csv",
+      "tables/overlap_unique_shared.csv",
+      "tables/paired_bootstrap_typed_f1.csv",
+      "tables/participant_metrics.csv",
+      "tables/per_event_type_metrics.csv",
+      "tables/provenance_event_table_counts.csv",
+      "tables/provenance_rescore_check.csv",
+      "tables/qualitative_cause_codes.csv",
+      "tables/qualitative_confidence.csv",
+      "tables/recall_by_evidence_position.csv",
+      "tables/recall_by_position_rank.csv",
+      "tables/recall_by_position_split_by_rank.csv",
+      "tables/systems_overview.csv",
+      "tables/tp_fp_fn_and_output_validity.csv",
+      "tables/training_summary.csv"
+    ],
+    "local_only": [
+      "notebooks/local/04_qualitative_error_analysis.ipynb",
+      "reviews/local/case_studies.json"
+    ],
+    "tables": 44
+  },
+  "profile": "analysis",
+  "run_id": "20261227T203256Z-nos-27e8ce27-analysis",
+  "source_tree_sha256": "68f05606f48a383ce2ceb49f6217361def3d3f389b807d3000c3d71b4a5ea1ea",
+  "started_at": "2026-12-27T20:32:56Z",
+  "status": "completed",
+  "test_access": "none: only Train/Dev files are loaded (load_repo asserts no Test id); no Test prediction"
+}

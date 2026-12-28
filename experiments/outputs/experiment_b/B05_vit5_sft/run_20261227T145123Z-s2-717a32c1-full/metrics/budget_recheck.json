@@ -1,0 +1,10 @@
+{
+  "deadline_utc": "2026-12-27T18:24:51Z",
+  "epoch_minutes": 0.67,
+  "epochs_that_fit": 246,
+  "estimated_cost_to_deadline_usd": 1.6377,
+  "max_epochs_config": 30,
+  "minutes_left_for_training": 173.1,
+  "source": "B05 GPU preflight, inner-train batches",
+  "tail_minutes": 40.0
+}

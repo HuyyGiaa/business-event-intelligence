@@ -1,0 +1,69 @@
+[experiment]
+id = "B06"
+name = "qwen3_qlora"
+display_name = "Qwen3-4B QLoRA SFT"
+approach = "supervised fine-tuning of the LLM (LoRA on a frozen NF4 base)"
+architecture = "Qwen3-4B NF4 + LoRA r16 on all projections, trained on the B01 request (B0 prompt, B0 chunks)"
+research_question = "RQ2: does supervised specialisation of the same LLM beat prompting (B06 vs B01)?"
+parent = "B01"
+
+[method]
+kind = "sft_qwen"
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+path = "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
+quantization = "nf4"
+
+[lora]
+r = 16
+alpha = 32
+dropout = 0.05
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+[training]
+epochs = 12
+patience = 3
+lr = 1e-4
+seed = 2
+selection = "val_loss"      # inner-val loss, never Dev
+batch_size = 1
+grad_accum = 16
+weight_decay = 0.0
+warmup_ratio = 0.05
+max_grad_norm = 1.0
+bf16 = true
+gradient_checkpointing = true
+log_every_steps = 10
+
+# Inference: identical to B01 (B0 prompt, B0 chunk plan, B01 decoding, constrained JSON) + the LoRA adapter.
+[baseline_overrides]
+generation = { temperature = 0.2, presence_penalty = 0.0 }
+
+[inference]
+backend = "vllm_lora"
+seed = 318
+
+[budget]
+role = "gpu1_qwen_sft"
+tail_minutes = 35                # export + vLLM inner-val/Dev generation (2 adapters) + package + download
+worst_epoch_minutes = 25         # A08-based estimate 21 min/epoch on inner-train, +20 %
+
+[hardware]
+device = "cuda"
+gpu_memory_budget_gib = 22.0
+gpu_hourly_usd = 0.461
+
+[profiles.smoke]
+data = { limit_train = 3, limit_eval = 2 }
+inference = { backend = "scripted" }
+hardware = { device = "cpu", allow_cpu = true, requires_gpu = false }
+model = { quantization = "none", smoke_overrides = { num_hidden_layers = 2, hidden_size = 64, intermediate_size = 128, num_attention_heads = 4, num_key_value_heads = 2, head_dim = 16 } }
+training = { epochs = 2, patience = 1, max_steps = 2, grad_accum = 1, log_every_steps = 1, gradient_checkpointing = false }
+budget = { worst_epoch_minutes = 1, tail_minutes = 0 }
+
+[profiles.gpu_smoke]
+data = { limit_train = 8, limit_eval = 4 }
+training = { epochs = 1, max_steps = 4, grad_accum = 2, log_every_steps = 1 }

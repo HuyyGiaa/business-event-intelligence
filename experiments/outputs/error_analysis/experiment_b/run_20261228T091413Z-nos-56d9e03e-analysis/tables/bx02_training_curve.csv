@@ -1,0 +1,4 @@
+epoch,val_loss,train_loss,train_seconds,val_seconds,peak_gpu_allocated_gib
+0,0.063053,,,,
+1,0.055955,0.046743,1959.737,149.141,16.117
+2,0.059208,0.02661,1958.735,149.246,16.117

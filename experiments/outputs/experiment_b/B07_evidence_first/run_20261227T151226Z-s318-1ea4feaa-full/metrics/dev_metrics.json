@@ -1,0 +1,340 @@
+{
+  "article_any_failure_rate": 0.0435,
+  "article_failure_rate": 0.0435,
+  "article_status": {
+    "failed": 5,
+    "ok": 110
+  },
+  "articles": 115,
+  "bootstrap": {
+    "event_detection_micro_f1": {
+      "ci95": [
+        0.34,
+        0.4661
+      ],
+      "point": 0.4036,
+      "resamples": 2000,
+      "seed": 318,
+      "units": 103
+    },
+    "typed_event_micro_f1": {
+      "ci95": [
+        0.2102,
+        0.3252
+      ],
+      "point": 0.2671,
+      "resamples": 2000,
+      "seed": 318,
+      "units": 103
+    },
+    "unit": "leakage_group"
+  },
+  "by_event_count": {
+    "<1": {
+      "articles": 20,
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 23,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    ">=3": {
+      "articles": 17,
+      "f1": 0.2772,
+      "fn": 51,
+      "fp": 22,
+      "precision": 0.3889,
+      "recall": 0.2154,
+      "tp": 14
+    },
+    "[1,2)": {
+      "articles": 62,
+      "f1": 0.3137,
+      "fn": 38,
+      "fp": 67,
+      "precision": 0.2637,
+      "recall": 0.3871,
+      "tp": 24
+    },
+    "[2,3)": {
+      "articles": 16,
+      "f1": 0.2333,
+      "fn": 25,
+      "fp": 21,
+      "precision": 0.25,
+      "recall": 0.2188,
+      "tp": 7
+    }
+  },
+  "by_length": {
+    "<3021": {
+      "articles": 38,
+      "f1": 0.2698,
+      "fn": 47,
+      "fp": 45,
+      "precision": 0.2742,
+      "recall": 0.2656,
+      "tp": 17
+    },
+    ">=4736": {
+      "articles": 39,
+      "f1": 0.2243,
+      "fn": 31,
+      "fp": 52,
+      "precision": 0.1875,
+      "recall": 0.2791,
+      "tp": 12
+    },
+    "[3021,4736)": {
+      "articles": 38,
+      "f1": 0.3077,
+      "fn": 36,
+      "fp": 36,
+      "precision": 0.3077,
+      "recall": 0.3077,
+      "tp": 16
+    }
+  },
+  "by_source": {
+    "baodautu": {
+      "articles": 23,
+      "f1": 0.2687,
+      "fn": 19,
+      "fp": 30,
+      "precision": 0.2308,
+      "recall": 0.3214,
+      "tp": 9
+    },
+    "cafef": {
+      "articles": 23,
+      "f1": 0.3182,
+      "fn": 36,
+      "fp": 24,
+      "precision": 0.3684,
+      "recall": 0.28,
+      "tp": 14
+    },
+    "thoibaonganhang": {
+      "articles": 23,
+      "f1": 0.1667,
+      "fn": 11,
+      "fp": 29,
+      "precision": 0.1212,
+      "recall": 0.2667,
+      "tp": 4
+    },
+    "tuoitre": {
+      "articles": 23,
+      "f1": 0.2105,
+      "fn": 24,
+      "fp": 21,
+      "precision": 0.2222,
+      "recall": 0.2,
+      "tp": 6
+    },
+    "vnexpress": {
+      "articles": 23,
+      "f1": 0.3117,
+      "fn": 24,
+      "fp": 29,
+      "precision": 0.2927,
+      "recall": 0.3333,
+      "tp": 12
+    }
+  },
+  "cross_chunk_merged": 0,
+  "evaluation_version": "phase3.18-eval-v3",
+  "event_count_mae": 1.087,
+  "event_detection_micro": {
+    "f1": 0.4036,
+    "fn": 91,
+    "fp": 110,
+    "precision": 0.382,
+    "recall": 0.4277,
+    "tp": 68
+  },
+  "event_type_confusion": {
+    "SPURIOUS": {
+      "business_deal": 3,
+      "corporate_change": 9,
+      "earnings": 1,
+      "legal_regulatory": 22,
+      "other": 37,
+      "product_operations": 38
+    },
+    "business_deal": {
+      "MISSING": 16,
+      "business_deal": 6,
+      "corporate_change": 2,
+      "product_operations": 4
+    },
+    "corporate_change": {
+      "MISSING": 6,
+      "corporate_change": 1,
+      "earnings": 1
+    },
+    "earnings": {
+      "MISSING": 9,
+      "earnings": 7
+    },
+    "legal_regulatory": {
+      "MISSING": 17,
+      "business_deal": 2,
+      "corporate_change": 1,
+      "legal_regulatory": 10
+    },
+    "other": {
+      "MISSING": 29,
+      "business_deal": 1,
+      "earnings": 3,
+      "legal_regulatory": 1,
+      "other": 11,
+      "product_operations": 3
+    },
+    "product_operations": {
+      "MISSING": 14,
+      "business_deal": 3,
+      "corporate_change": 2,
+      "other": 1,
+      "product_operations": 9
+    }
+  },
+  "evidence_tokens_on_detection_matches": {
+    "f1": 0.5687,
+    "fn": 1030,
+    "fp": 2555,
+    "precision": 0.4806,
+    "recall": 0.6965,
+    "tp": 2364
+  },
+  "exact_duplicates_removed": 0,
+  "exact_verbatim_grounding_rate": 0.8375,
+  "invalid_items": 0,
+  "macro_types": [
+    "earnings",
+    "business_deal",
+    "legal_regulatory",
+    "product_operations",
+    "corporate_change",
+    "other"
+  ],
+  "matched_event_type_accuracy": 0.6471,
+  "matched_same_type": 44,
+  "matching": {
+    "assignment": "optimal one-to-one; maximum number of pairs, then maximum summed pair score",
+    "evidence_overlap_threshold": 0.5,
+    "participant_weight": 0.1
+  },
+  "missing_events": 91,
+  "missing_participants_on_matches": 20,
+  "normalized_grounding_breakdown": {
+    "lowercase": 27,
+    "whitespace_nfc": 0
+  },
+  "normalized_grounding_rate": 0.0975,
+  "participant_exact_set_match": 0.4559,
+  "participant_exact_set_match_count": 31,
+  "participants_end_to_end": {
+    "f1": 0.1409,
+    "fn": 126,
+    "fp": 191,
+    "precision": 0.1198,
+    "recall": 0.1711,
+    "tp": 26
+  },
+  "participants_on_detection_matches": {
+    "f1": 0.6298,
+    "fn": 20,
+    "fp": 47,
+    "precision": 0.5481,
+    "recall": 0.7403,
+    "tp": 57
+  },
+  "predicted_events_without_grounded_evidence": 9,
+  "predicted_evidence_excerpts": 277,
+  "predicted_participants": 217,
+  "primary_metric": "typed_event_micro_f1",
+  "redundant_predictions": 3,
+  "reference_evidence_grounding": {
+    "casefold": 0,
+    "exact": 225,
+    "excerpts": 225,
+    "normalized": 0,
+    "ungrounded": 0
+  },
+  "reference_status": "preliminary scores against LLM-generated reference annotations, not human-verified gold",
+  "reference_zero_event_articles": 20,
+  "split": "dev",
+  "spurious_events": 110,
+  "spurious_participants_on_matches": 47,
+  "typed_event_macro_f1": 0.2752,
+  "typed_event_micro": {
+    "f1": 0.2671,
+    "fn": 114,
+    "fp": 133,
+    "precision": 0.2528,
+    "recall": 0.283,
+    "tp": 45
+  },
+  "typed_per_type": {
+    "business_deal": {
+      "f1": 0.2791,
+      "fn": 22,
+      "fp": 9,
+      "precision": 0.4,
+      "recall": 0.2143,
+      "support": 28,
+      "tp": 6
+    },
+    "corporate_change": {
+      "f1": 0.087,
+      "fn": 7,
+      "fp": 14,
+      "precision": 0.0667,
+      "recall": 0.125,
+      "support": 8,
+      "tp": 1
+    },
+    "earnings": {
+      "f1": 0.5,
+      "fn": 9,
+      "fp": 5,
+      "precision": 0.5833,
+      "recall": 0.4375,
+      "support": 16,
+      "tp": 7
+    },
+    "legal_regulatory": {
+      "f1": 0.3175,
+      "fn": 20,
+      "fp": 23,
+      "precision": 0.303,
+      "recall": 0.3333,
+      "support": 30,
+      "tp": 10
+    },
+    "other": {
+      "f1": 0.2268,
+      "fn": 37,
+      "fp": 38,
+      "precision": 0.2245,
+      "recall": 0.2292,
+      "support": 48,
+      "tp": 11
+    },
+    "product_operations": {
+      "f1": 0.241,
+      "fn": 19,
+      "fp": 44,
+      "precision": 0.1852,
+      "recall": 0.3448,
+      "support": 29,
+      "tp": 10
+    }
+  },
+  "ungrounded_evidence_rate": 0.065,
+  "ungrounded_participants": 0,
+  "zero_event_articles_with_predictions": 16,
+  "zero_event_false_positive_rate": 0.8
+}

@@ -1,0 +1,5 @@
+{
+  "allocated_gib": 0.016,
+  "device": "cuda",
+  "reserved_gib": 2.42
+}

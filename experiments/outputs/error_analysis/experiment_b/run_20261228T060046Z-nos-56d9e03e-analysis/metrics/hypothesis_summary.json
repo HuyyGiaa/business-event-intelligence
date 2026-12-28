@@ -1,0 +1,290 @@
+{
+  "b06_recoverable": [
+    {
+      "anchor_fn": 96,
+      "recovered": 22,
+      "recovered_by": "B03",
+      "share_of_anchor_fn": 0.2292
+    },
+    {
+      "anchor_fn": 96,
+      "recovered": 23,
+      "recovered_by": "B07",
+      "share_of_anchor_fn": 0.2396
+    },
+    {
+      "anchor_fn": 96,
+      "recovered": 10,
+      "recovered_by": "B01",
+      "share_of_anchor_fn": 0.1042
+    },
+    {
+      "anchor_fn": 96,
+      "recovered": 16,
+      "recovered_by": "B02",
+      "share_of_anchor_fn": 0.1667
+    },
+    {
+      "anchor_fn": 96,
+      "recovered": 6,
+      "recovered_by": "B04",
+      "share_of_anchor_fn": 0.0625
+    },
+    {
+      "anchor_fn": 96,
+      "recovered": 9,
+      "recovered_by": "B00",
+      "share_of_anchor_fn": 0.0938
+    },
+    {
+      "anchor_fn": 96,
+      "recovered": 15,
+      "recovered_by": "B05R",
+      "share_of_anchor_fn": 0.1562
+    },
+    {
+      "anchor_fn": 96,
+      "recovered": 49,
+      "recovered_by": "any of B03+B07+B01+B02+B04+B00+B05R",
+      "share_of_anchor_fn": 0.5104
+    }
+  ],
+  "b08_criteria": [
+    {
+      "criterion": "1. recall ngắn − dài",
+      "met": true,
+      "support": "38/39 bài",
+      "threshold": 0.1,
+      "value": 0.174
+    },
+    {
+      "criterion": "2. sự kiện đầu tiên: recall đầu bài − giữa/cuối",
+      "met": true,
+      "support": "78 vs 16 sự kiện",
+      "threshold": 0.1,
+      "value": 0.351
+    },
+    {
+      "criterion": "3. tỷ lệ FN ở bài dài nhất",
+      "met": true,
+      "support": "96 FN",
+      "threshold": 0.25,
+      "value": 0.323
+    }
+  ],
+  "b08_decision": "Run",
+  "b08_stratified": [
+    {
+      "length_bin": "<3021",
+      "recall": 0.684,
+      "stratum": "1 sự kiện",
+      "support": 19
+    },
+    {
+      "length_bin": ">=4736",
+      "recall": 0.476,
+      "stratum": "1 sự kiện",
+      "support": 21
+    },
+    {
+      "length_bin": "[3021,4736)",
+      "recall": 0.455,
+      "stratum": "1 sự kiện",
+      "support": 22
+    },
+    {
+      "length_bin": "<3021",
+      "recall": 0.356,
+      "stratum": "≥2 sự kiện",
+      "support": 45
+    },
+    {
+      "length_bin": ">=4736",
+      "recall": 0.091,
+      "stratum": "≥2 sự kiện",
+      "support": 22
+    },
+    {
+      "length_bin": "[3021,4736)",
+      "recall": 0.4,
+      "stratum": "≥2 sự kiện",
+      "support": 30
+    },
+    {
+      "length_bin": "<3021",
+      "recall": 0.367,
+      "stratum": "sự kiện thứ 2+",
+      "support": 30
+    },
+    {
+      "length_bin": ">=4736",
+      "recall": 0.071,
+      "stratum": "sự kiện thứ 2+",
+      "support": 14
+    },
+    {
+      "length_bin": "[3021,4736)",
+      "recall": 0.25,
+      "stratum": "sự kiện thứ 2+",
+      "support": 20
+    },
+    {
+      "length_bin": "<3021",
+      "recall": 0.529,
+      "stratum": "sự kiện đầu tiên",
+      "support": 34
+    },
+    {
+      "length_bin": ">=4736",
+      "recall": 0.379,
+      "stratum": "sự kiện đầu tiên",
+      "support": 29
+    },
+    {
+      "length_bin": "[3021,4736)",
+      "recall": 0.531,
+      "stratum": "sự kiện đầu tiên",
+      "support": 32
+    }
+  ],
+  "b09_criteria": [
+    {
+      "criterion": "1. count_bias bài ≥2 sự kiện",
+      "met": true,
+      "support": "33 bài",
+      "threshold": -0.5,
+      "value": -1.424
+    },
+    {
+      "criterion": "2. tỷ lệ FN là missing",
+      "met": true,
+      "support": "96 FN",
+      "threshold": 0.5,
+      "value": 0.771
+    },
+    {
+      "criterion": "3. tỷ lệ FN tìm lại được bởi hệ thống khác",
+      "met": true,
+      "support": "96 FN",
+      "threshold": 0.3,
+      "value": 0.51
+    },
+    {
+      "criterion": "4. precision B06",
+      "met": true,
+      "support": "95 dự đoán",
+      "threshold": 0.6,
+      "value": 0.6632
+    }
+  ],
+  "b09_decision": "Run",
+  "b09_precision_risk": [
+    {
+      "articles": 14,
+      "b06_missing_fn_recovered": 14,
+      "other": "B03",
+      "other_fp_in_those_articles": 4
+    },
+    {
+      "articles": 15,
+      "b06_missing_fn_recovered": 16,
+      "other": "B07",
+      "other_fp_in_those_articles": 23
+    },
+    {
+      "articles": 5,
+      "b06_missing_fn_recovered": 6,
+      "other": "B01",
+      "other_fp_in_those_articles": 3
+    }
+  ],
+  "note": "oracle / union numbers are reference-based diagnostics, not system performance; decisions are proposals for the owner",
+  "overlap": {
+    "found_by_all": 3,
+    "found_by_exactly_one": 31,
+    "found_by_none": 47,
+    "oracle_union_recall": 0.7044,
+    "reference_events": 159,
+    "union_tp": 112
+  },
+  "proposals": [
+    {
+      "baseline": "B06 refit (cùng checkpoint, toàn văn)",
+      "cost": "Chỉ inference: khoảng 2–3 lần số request của B06 trên Dev (thời gian sinh Dev của B06 là 24 giây), cộng setup một GPU",
+      "decision": "Run",
+      "evidence": "1. recall ngắn − dài=0.174 (đạt); 2. sự kiện đầu tiên: recall đầu bài − giữa/cuối=0.351 (đạt); 3. tỷ lệ FN ở bài dài nhất=0.323 (đạt)",
+      "hypothesis": "Chia bài thành chunk, chạy B06 trên từng chunk, sau đó gộp và khử trùng lặp, sẽ tăng recall của sự kiện ở giữa/cuối bài",
+      "id": "B08",
+      "method": "Checkpoint B06 refit, chunk 2.048 token chồng lấn 128 (cơ chế chunk của B0), gộp theo evidence",
+      "primary_metric": "typed micro F1; phụ: recall theo bin độ dài/vị trí, duplicate FP",
+      "priority": 2,
+      "problem": "Recall của B06 giảm ở bài dài / sự kiện nằm sâu trong bài",
+      "risks": "Mất ngữ cảnh giữa các chunk (participant/coreference), sinh trùng sự kiện, precision giảm; B06 chưa từng thấy đoạn trích ngắn khi train",
+      "target_fn": 31
+    },
+    {
+      "baseline": "B06 refit (1 pass)",
+      "cost": "Chỉ inference: khoảng 2 lần thời gian sinh của B06, không train",
+      "decision": "Run",
+      "evidence": "1. count_bias bài ≥2 sự kiện=-1.424 (đạt); 2. tỷ lệ FN là missing=0.771 (đạt); 3. tỷ lệ FN tìm lại được bởi hệ thống khác=0.51 (đạt); 4. precision B06=0.6632 (đạt)",
+      "hypothesis": "Pass 2 hỏi B06 'còn sự kiện nào khác ngoài các sự kiện đã liệt kê?' (giữ nguyên các sự kiện của pass 1) sẽ tăng recall mà precision giảm ít",
+      "id": "B09",
+      "method": "Checkpoint B06, prompt pass 2 có danh sách sự kiện của pass 1, chỉ thêm sự kiện có evidence grounded và không trùng",
+      "primary_metric": "typed micro F1; phụ: recall bài ≥2 sự kiện, precision, zero-event FP rate",
+      "priority": 1,
+      "problem": "B06 bỏ sót sự kiện phụ, sinh thiếu ở bài nhiều sự kiện",
+      "risks": "FP tăng (B06 chưa được train cho pass 2), lặp lại sự kiện, prompt pass 2 lệch khỏi phân phối SFT",
+      "target_fn": 74
+    }
+  ],
+  "unique_shared": [
+    {
+      "experiment_id": "B00",
+      "shared_with_all_others": 3,
+      "tp": 40,
+      "unique_tp": 0
+    },
+    {
+      "experiment_id": "B01",
+      "shared_with_all_others": 3,
+      "tp": 42,
+      "unique_tp": 0
+    },
+    {
+      "experiment_id": "B02",
+      "shared_with_all_others": 3,
+      "tp": 38,
+      "unique_tp": 2
+    },
+    {
+      "experiment_id": "B03",
+      "shared_with_all_others": 3,
+      "tp": 51,
+      "unique_tp": 7
+    },
+    {
+      "experiment_id": "B04",
+      "shared_with_all_others": 3,
+      "tp": 34,
+      "unique_tp": 0
+    },
+    {
+      "experiment_id": "B07",
+      "shared_with_all_others": 3,
+      "tp": 45,
+      "unique_tp": 8
+    },
+    {
+      "experiment_id": "B05R",
+      "shared_with_all_others": 3,
+      "tp": 35,
+      "unique_tp": 4
+    },
+    {
+      "experiment_id": "B06",
+      "shared_with_all_others": 3,
+      "tp": 63,
+      "unique_tp": 10
+    }
+  ]
+}

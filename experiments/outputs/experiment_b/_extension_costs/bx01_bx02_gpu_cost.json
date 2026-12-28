@@ -1,0 +1,37 @@
+{
+  "scope": "Experiment B Extension: BX01 + BX02 (one shared instance), 2026-12-28; Train/Dev only",
+  "approved_budget_usd": 0.87,
+  "allocation_usd": {"BX01": 0.12, "BX02": 0.75, "reserve": 0.12, "credit_before": 0.9905},
+  "instance": {
+    "contract_id": 68491931,
+    "offer_id": 66011817,
+    "gpu": "1x RTX 4090 (24 GB), driver 595.99",
+    "location": "France, FR",
+    "dph_total_usd": 0.405,
+    "inet_down_usd_per_gb": 0.0026,
+    "inet_up_usd_per_gb": 0.0026,
+    "disk_gb": 60,
+    "image": "vastai/base-image:cuda-13.2-mini-py312-2026-12-18",
+    "created_utc": "2026-12-28T07:36:16Z",
+    "destroyed_utc": "2026-12-28T09:11:00Z",
+    "after_destroy": "0 instances, 0 volumes (vastai show instances / volumes, 2026-12-28T09:11:26Z)"
+  },
+  "timeline_utc": {
+    "bundle_upload_and_setup": "07:38-07:47 (train + vLLM environments, unit tests, Qwen3-4B download)",
+    "BX01_gpu_smoke_and_full": "07:47-07:48:36 (verifier generation 9.3 s for 64 requests, engine load 15.2 s)",
+    "BX02_gpu_smoke_failed": "07:48:36-07:49:11 (GPU memory not released before generation: local references to the model; fixed, no result used)",
+    "BX02_gpu_smoke": "07:50:55-07:52:13",
+    "BX02_full": "07:52:13-09:06:58 (epoch-0 val 2.5 min, 2 epochs x 35 min, Dev generation 59.0 s for 702 requests)",
+    "fetch_verify_destroy": "09:07-09:11"
+  },
+  "vast_invoice_lines_usd": {
+    "gpu_hours": {"hours": 1.54, "amount": 0.624},
+    "storage": {"gb": 60, "amount": 0.096},
+    "host_download": {"amount": 0.041},
+    "host_upload": {"amount": 0.001},
+    "total": 0.762
+  },
+  "credit_usd": {"before": 0.9905, "after": 0.2292, "difference": 0.7613},
+  "note": "storage of the 60 GB disk was not in the pre-rental estimate (0.096 USD); the total stays inside the 0.87 USD allocation for BX01 + BX02 and the reserve was not used",
+  "checkpoints": "BX02 inner adapter (best epoch 1) downloaded to experiments/model_artifacts/experiment_b/BX02_event_type_conditioned_qlora/20261228T075213Z-s2-d3dca715-full__inner (SHA256SUMS + CUDA reload on the instance + CPU reload locally); BX01 has no checkpoint"
+}

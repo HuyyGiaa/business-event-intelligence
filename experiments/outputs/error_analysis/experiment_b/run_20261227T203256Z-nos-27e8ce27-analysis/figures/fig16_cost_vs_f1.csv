@@ -1,0 +1,10 @@
+experiment_id,family,total_measured_cost_usd,typed_f1
+B00,baseline,0.0039,0.25
+B01,prompting,0.0058,0.2601
+B02,prompting,0.005,0.1979
+B03,prompting,0.0105,0.3168
+B04,prompting,0.0057,0.2179
+B07,prompting,0.0118,0.2671
+B05,sft,0.0943,0.0
+B05R,repair,0.0938,0.303
+B06,sft,1.4986000000000002,0.4961

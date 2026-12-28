@@ -1,0 +1,104 @@
+{
+  "attempts": [
+    {
+      "batch_tokens": 16384,
+      "batches_per_epoch": 74,
+      "estimated_epoch_minutes": 0.66,
+      "grad_accum": 4,
+      "memory": {
+        "budget_gib": 22.0,
+        "measured": true,
+        "peak_gpu_allocated_gib": 9.111,
+        "peak_gpu_reserved_gib": 10.764,
+        "seconds": 6.006,
+        "within_budget": true
+      },
+      "overlap": null,
+      "probe_batches": {
+        "longest_source": {
+          "examples": 3,
+          "max_source": 3666,
+          "max_target": 161
+        },
+        "longest_target": {
+          "examples": 7,
+          "max_source": 880,
+          "max_target": 1279
+        },
+        "max_padded_tokens": {
+          "examples": 8,
+          "max_source": 1812,
+          "max_target": 234
+        }
+      },
+      "seconds_per_batch": 0.494,
+      "train_examples": {
+        "articles": 736,
+        "chunk_targets": {
+          "chunks_with_empty_target": 0,
+          "events": 1044,
+          "events_dropped_unplaceable": 0,
+          "events_split_over_chunks": 0,
+          "excerpts_dropped_unplaceable": 0
+        },
+        "examples": 736,
+        "overlap": null,
+        "source_tokens": {
+          "max": 3666,
+          "min": 198,
+          "n": 736,
+          "p50": 1016,
+          "p95": 1927,
+          "total": 805240
+        },
+        "target_tokens": {
+          "max": 1279,
+          "min": 10,
+          "n": 736,
+          "p50": 112,
+          "p95": 448,
+          "total": 112903
+        },
+        "window": 4096
+      },
+      "val_examples": {
+        "articles": 184,
+        "chunk_targets": {
+          "chunks_with_empty_target": 0,
+          "events": 257,
+          "events_dropped_unplaceable": 0,
+          "events_split_over_chunks": 0,
+          "excerpts_dropped_unplaceable": 0
+        },
+        "examples": 184,
+        "overlap": null,
+        "source_tokens": {
+          "max": 3681,
+          "min": 312,
+          "n": 184,
+          "p50": 1038,
+          "p95": 2203,
+          "total": 207611
+        },
+        "target_tokens": {
+          "max": 735,
+          "min": 10,
+          "n": 184,
+          "p50": 118,
+          "p95": 491,
+          "total": 28051
+        },
+        "window": 4096
+      },
+      "window": 4096
+    }
+  ],
+  "fallback_used": false,
+  "selected": {
+    "batch_tokens": 16384,
+    "estimated_epoch_minutes": 0.66,
+    "grad_accum": 4,
+    "overlap": null,
+    "window": 4096
+  }
+}

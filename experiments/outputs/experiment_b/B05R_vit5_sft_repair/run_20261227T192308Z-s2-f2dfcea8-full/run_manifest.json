@@ -1,0 +1,209 @@
+{
+  "artifacts": {},
+  "checkpoints": {
+    "checkpoints/inner/best.pt": {
+      "bytes": 1236532377,
+      "sha256": "87737759eddde585c9ed6be683745cfb0c77d513da937e12c3fd548a22334684"
+    },
+    "checkpoints/inner/last.pt": {
+      "bytes": 3044337761,
+      "sha256": "dcaf55f156386abab744f5b517f4fbdf7a015f58f2253c7eb6cc343697aa788d"
+    },
+    "checkpoints/refit/best.pt": {
+      "bytes": 1236532313,
+      "sha256": "89b3b2d40ccfd0fab833061b311ba123f34485badf6c213093972461ccd7792b"
+    },
+    "checkpoints/refit/last.pt": {
+      "bytes": 3044337121,
+      "sha256": "afa6c184a9b74b3c0452b3a6dc67951395f58a12a9b3cee9510ead03b15d02e3"
+    }
+  },
+  "comparable": true,
+  "config": {
+    "_meta": {
+      "profile": "full",
+      "resolved_sha256": "f2dfcea8507af82cf5720160e3fc9dbd64014927238952bd2f6f22109161612a",
+      "source": "experiments/experiment_b/configs/b05r_vit5_sft_repair.toml"
+    },
+    "budget": {
+      "preflight_max_epoch_minutes": 15,
+      "preflight_timing_batches": 8,
+      "role": "gpu_b05r",
+      "tail_minutes": 60,
+      "worst_epoch_minutes": 15
+    },
+    "experiment": {
+      "approach": "supervised seq2seq fine-tuning (all weights)",
+      "architecture": "VietAI/vit5-base encoder-decoder, document -> JSON, extended tokenizer with sentinel ids (D2-R)",
+      "display_name": "ViT5-base full SFT, sentinel ids for added characters (post-hoc repair)",
+      "id": "B05R",
+      "name": "vit5_sft_repair",
+      "post_hoc": true,
+      "research_question": "RQ2: does a fine-tuned Vietnamese seq2seq model beat prompting?"
+    },
+    "generation": {
+      "batch_tokens": 32768,
+      "max_new_tokens": 1536,
+      "num_beams": 1
+    },
+    "hardware": {
+      "device": "cuda",
+      "gpu_hourly_usd": 0.461,
+      "gpu_memory_budget_gib": 22.0
+    },
+    "inference": {
+      "backend": "hf_generate"
+    },
+    "input": {
+      "fallback_overlap": 128,
+      "fallback_window": 2048,
+      "max_target_tokens": 1536,
+      "window": 4096
+    },
+    "method": {
+      "kind": "sft_vit5"
+    },
+    "model": {
+      "files": {
+        "config.json": "gitsha1:e11ca21d9736b336485e2f27855735475755ed19",
+        "pytorch_model.bin": "sha256:6e666460219d3495e6437ac09061425ccf896532c92ec00cd3e6130cc94f3f44",
+        "special_tokens_map.json": "gitsha1:e275265ea41d13990330cf0965737c212fdb1531",
+        "spiece.model": "sha256:59986b62f9f0b90edafb9b073ea7b93d21114a5841219a1ea2399ade73f729c6",
+        "tokenizer.json": "gitsha1:d99a8f7ac3c27503f4cb4736bd857f73aa701e82",
+        "tokenizer_config.json": "gitsha1:4a067aec6dd41b5bd582c9306d8c7f22cb20edc8"
+      },
+      "license": "mit",
+      "path": "data/models/vit5-base/2209a38d735ede63e88f5aa52bcdc11a05a37b85",
+      "repo": "VietAI/vit5-base",
+      "revision": "2209a38d735ede63e88f5aa52bcdc11a05a37b85"
+    },
+    "tokenizer": {
+      "added_token_ids": "sentinel"
+    },
+    "training": {
+      "batch_size": 1,
+      "batch_tokens": 16384,
+      "bf16": true,
+      "epochs": 30,
+      "grad_accum": 4,
+      "gradient_checkpointing": true,
+      "log_every_steps": 10,
+      "lr": 0.0001,
+      "max_grad_norm": 1.0,
+      "patience": 4,
+      "seed": 2,
+      "selection": "val_loss",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01
+    }
+  },
+  "dataset": {
+    "dev_articles": 115,
+    "dev_ids_sha256": "320ef31181daa45bc0b08b1462e6eb8a70eda9a5d0c4369236e1c2717e409f1a",
+    "evaluation_version": "phase3.18-eval-v3",
+    "file_sha256": {
+      "annotations.jsonl": "99d356bedaa108ecf87d0a116a50390bef9f84dfba4c4de112945fdd8353e35d",
+      "article_group_mapping.jsonl": "9cca947a12398e57811c7fb726bd56b65715d9a435c730d1e199932f8e38ce15",
+      "articles.jsonl": "a7421918b145bf155c61c3c069885ddfe1cf4633b8f7896c413e0c8ef32af70f",
+      "dev.jsonl": "748153dfbf4570388b0beb105e4abc1cba301309816f76b33cae7449b79916fe",
+      "experiment_b/assets_manifest.json": "27ed7802a1da024784cb71c597737c8af2dbcd3979ad9247632628200e2a47b9",
+      "experiment_b/demos_v1.json": "2d16086792ab6dab024a7c319139ec5a8316cfc679a33261140347c5ee55c430",
+      "experiment_b/inner_split_v1.json": "54c77bba9747c893fb55e1639802340a935fdb94fc07fb0396a596bbe10c5ac3",
+      "experiment_b/ner_candidates_dev_v1.json": "16b511d0a009d9d56ce851badf691a7010a39fe32f1f61f2ebfac8dbb727d8ca",
+      "experiment_b/vit5_added_tokens_v1.json": "949a3a0bf4f4f9d5d107489adbd69ed8acbf20318792f60003cb964dd5214380",
+      "source/annotations.jsonl": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8",
+      "source/article_group_mapping.jsonl": "fbf683bedad9d45211872ee9bac192e3098efabd4bfe93726dfc29c5a44cccc2",
+      "source/articles.jsonl": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b",
+      "source/dev.jsonl": "7b38b4465a8b90f03e9796f3c161538f2d28c71e3622ca18cf5025d3e7375fe9",
+      "source/split_manifest.json": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764",
+      "source/test.jsonl": "67b463b802333d6cefecfdd21b3d79361a7f3da55abb450c4dbffea8e4d270d3",
+      "source/train.jsonl": "d0c5354fdb9f690fd53fd9925e93209776a60fbc5b9681b41b4bd7d5daf2ec8d",
+      "train.jsonl": "82db91cb2e19755d353b8fde2f70948ffb7087fa3f512da2e092704aed91b83d"
+    },
+    "inner_split_sha256": "9cc2824daf4ca9884d0326d554cc6e9be0090405b043b93bc7ee1eb8d4567af3",
+    "inner_train_articles": 736,
+    "inner_val_articles": 184,
+    "location": "data/phase3/experiment_b/gpu_bundle/train_dev_v1",
+    "notes": [],
+    "source": "bundle",
+    "split_version": "v1",
+    "test_articles_loaded": 0,
+    "train_articles": 920,
+    "train_ids_sha256": "fad287a35db136120ba6b974821b8bccd7511ec602192dab42b04a17913249ea"
+  },
+  "ended_at": "2026-12-27T19:44:07Z",
+  "environment": {
+    "env": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "HF_HOME": "/workspace/hf_home",
+      "SE363_DATA_BUNDLE": "data/phase3/experiment_b/gpu_bundle/train_dev_v1",
+      "SE363_PROFILE": null,
+      "SE363_SEED": null
+    },
+    "packages": {
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "gliner": "0.2.30",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pytorch-crf": "0.7.2",
+      "se363-dataset-split": "0.1.0",
+      "se363-experiment-a": "0.1.0",
+      "se363-experiment-b": "0.1.0",
+      "se363-initial-baseline": "0.1.0",
+      "se363-nlp-core": "0.1.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.22.2",
+      "vllm": null
+    },
+    "platform": "Linux-6.5.0-18-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "experiment_id": "B05R",
+  "experiment_name": "vit5_sft_repair",
+  "git": {
+    "dirty_paths": null,
+    "note": "no git metadata here (copied tree); see source_tree_sha256",
+    "revision": null
+  },
+  "hardware": {
+    "cpu_model": "AMD EPYC 7K62 48-Core Processor",
+    "cuda_device_visible": true,
+    "llama_cpp_gpu_offload_supported": false,
+    "llama_cpp_system_info": "",
+    "logical_cpus": 96,
+    "nvidia_driver_loaded": true,
+    "nvidia_smi": "NVIDIA GeForce RTX 4090, 24564 MiB, 580.142",
+    "os": "Linux-6.5.0-18-generic-x86_64-with-glibc2.39",
+    "pci_display_devices": [],
+    "python": "3.12.3",
+    "ram_gib": 251.5,
+    "target_accelerator_visible": true,
+    "target_accelerators": "NVIDIA RTX 3090 or RTX 4090, 24 GB (Vast.ai)"
+  },
+  "kind": "full",
+  "model": {
+    "files": {
+      "config.json": "gitsha1:e11ca21d9736b336485e2f27855735475755ed19",
+      "pytorch_model.bin": "sha256:6e666460219d3495e6437ac09061425ccf896532c92ec00cd3e6130cc94f3f44",
+      "special_tokens_map.json": "gitsha1:e275265ea41d13990330cf0965737c212fdb1531",
+      "spiece.model": "sha256:59986b62f9f0b90edafb9b073ea7b93d21114a5841219a1ea2399ade73f729c6",
+      "tokenizer.json": "gitsha1:d99a8f7ac3c27503f4cb4736bd857f73aa701e82",
+      "tokenizer_config.json": "gitsha1:4a067aec6dd41b5bd582c9306d8c7f22cb20edc8"
+    },
+    "license": "mit",
+    "path": "data/models/vit5-base/2209a38d735ede63e88f5aa52bcdc11a05a37b85",
+    "repo": "VietAI/vit5-base",
+    "revision": "2209a38d735ede63e88f5aa52bcdc11a05a37b85"
+  },
+  "not_applicable": {},
+  "profile": "full",
+  "run_id": "20261227T192308Z-s2-f2dfcea8-full",
+  "seed": 2,
+  "source_tree_sha256": "df9888c2f3849f64d2494bae86e2171f87e941069f004a55921ee3d5531eb111",
+  "started_at": "2026-12-27T19:23:08Z",
+  "status": "completed"
+}

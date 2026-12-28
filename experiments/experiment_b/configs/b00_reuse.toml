@@ -1,0 +1,18 @@
+[experiment]
+id = "B00"
+name = "zero_shot_reuse"
+display_name = "Qwen3-4B zero-shot (Phase 3.18 B0, reused)"
+approach = "prompting (no training), existing artifacts"
+architecture = "Qwen3-4B BF16, vLLM 0.35.0, B0 prompt, temperature 0.7, presence penalty 1.5"
+research_question = "Reference point of every comparison"
+
+[method]
+kind = "import"
+source_dir = "data/phase3/initial_baseline/dev_vllm_bf16"
+
+[hardware]
+device = "cpu"
+requires_gpu = false
+
+[profiles.smoke]
+[profiles.full]

@@ -1,0 +1,10 @@
+experiment_id,missing,evidence_mismatch,wrong_type,invalid_output
+B00,86,20,13,0
+B01,79,19,14,5
+B02,70,23,28,0
+B03,68,17,17,6
+B04,84,19,15,7
+B07,56,24,24,10
+B05,0,0,0,159
+B05R,40,19,8,57
+B06,74,11,11,0

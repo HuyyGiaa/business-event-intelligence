@@ -1,0 +1,4 @@
+experiment_id,requests,dev_generation_seconds,engine_load_seconds,prompt_tokens,completion_tokens,seconds_per_article
+B06,117,23.917,,,,0.208
+B08,203,34.034,19.628,574436.0,9742.0,0.2959
+B09,117,15.884,20.204,403625.0,702.0,0.1381

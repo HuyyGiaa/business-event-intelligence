@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "profile": "analysis",
+    "resolved_sha256": "27e8ce2783a7160f812587c7f95d84e68b01da1cc80b99d41ae34c2d7275ae0b"
+  },
+  "experiment": {
+    "id": "EA-B",
+    "name": "error_analysis_experiment_b"
+  },
+  "qualitative_sample": {
+    "cases": 24,
+    "rule": "sha256(category|article_id) order within each category"
+  },
+  "scope": "Experiment B Dev results only (B00-B07, B05-R); CPU; no training, no inference, no Test",
+  "split": "dev"
+}

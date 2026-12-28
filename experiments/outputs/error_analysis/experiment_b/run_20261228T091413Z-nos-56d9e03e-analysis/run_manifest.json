@@ -1,0 +1,334 @@
+{
+  "artifacts": {},
+  "checkpoints": {},
+  "checks": {
+    "all_notebooks_ok": true,
+    "article_text_outside_local": [],
+    "credential_like_strings": []
+  },
+  "config": {
+    "_meta": {
+      "profile": "analysis",
+      "resolved_sha256": "56d9e03ee205c9faa52e87eb3527891914857b9d0e6ce62f7f414dc281785e5d"
+    },
+    "experiment": {
+      "id": "EA-B",
+      "name": "error_analysis_experiment_b"
+    },
+    "qualitative_sample": {
+      "cases": 24,
+      "rule": "sha256(category|article_id) order within each category"
+    },
+    "scope": "Experiment B Dev results only (B00-B07, B05-R; post-hoc B08/B09 vs B06 in notebook 06); CPU; no training, no inference, no Test",
+    "split": "dev"
+  },
+  "dataset": {
+    "dev_articles": 115,
+    "file_sha256": {
+      "annotations.jsonl": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8",
+      "article_group_mapping.jsonl": "fbf683bedad9d45211872ee9bac192e3098efabd4bfe93726dfc29c5a44cccc2",
+      "articles.jsonl": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b",
+      "dev.jsonl": "7b38b4465a8b90f03e9796f3c161538f2d28c71e3622ca18cf5025d3e7375fe9",
+      "split_manifest.json": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764",
+      "test.jsonl": "67b463b802333d6cefecfdd21b3d79361a7f3da55abb450c4dbffea8e4d270d3",
+      "train.jsonl": "d0c5354fdb9f690fd53fd9925e93209776a60fbc5b9681b41b4bd7d5daf2ec8d"
+    },
+    "location": ".",
+    "source": "repo",
+    "split_version": "v1",
+    "train_articles": 920
+  },
+  "ended_at": "2026-12-28T09:14:21Z",
+  "environment": {
+    "env": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "HF_HOME": null,
+      "SE363_DATA_BUNDLE": null,
+      "SE363_PROFILE": null,
+      "SE363_SEED": null
+    },
+    "packages": {
+      "accelerate": "1.16.0",
+      "bitsandbytes": null,
+      "gliner": "0.2.30",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pytorch-crf": "0.7.2",
+      "se363-experiment-a": "0.1.0",
+      "se363-initial-baseline": "0.1.0",
+      "se363-nlp-core": "0.1.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.22.2",
+      "vllm": null
+    },
+    "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+    "python": "3.12.15"
+  },
+  "experiment_id": "EA-B",
+  "experiment_name": "error_analysis_experiment_b",
+  "figures": {
+    "fig23_extension_typed_prf": {
+      "content": "Typed P/R/F1 của B06 refit, B06 inner, BX01, BX02; F1 kèm CI95",
+      "files": {
+        "csv": "figures/fig23_extension_typed_prf.csv",
+        "png": "figures/fig23_extension_typed_prf.png",
+        "svg": "figures/fig23_extension_typed_prf.svg"
+      },
+      "finding": "B06 F1 0.496 (P 0.663, R 0.396); B06I F1 0.415 (P 0.586, R 0.321); BX01 F1 0.508 (P 0.551, R 0.472); BX02 F1 0.601 (P 0.610, R 0.591).",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "So sánh trực tiếp hai thực nghiệm mở rộng với B06"
+    },
+    "fig24_extension_delta": {
+      "content": "ΔF1 của BX01/BX02 so với B06 refit, B06 inner và giữa hai thực nghiệm",
+      "files": {
+        "csv": "figures/fig24_extension_delta.csv",
+        "png": "figures/fig24_extension_delta.png",
+        "svg": "figures/fig24_extension_delta.svg"
+      },
+      "finding": "BX01 − B06: +0.012 [-0.025; +0.057], chưa tách khỏi 0; BX02 − B06: +0.105 [+0.012; +0.198], khác (CI không chứa 0); BX02 − B06I: +0.186 [+0.100; +0.280], khác (CI không chứa 0); BX02 − BX01: +0.092 [+0.001; +0.179], khác (CI không chứa 0)",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "Kiểm tra mức thay đổi có tách khỏi bất định của mẫu Dev không"
+    },
+    "fig25_extension_transitions": {
+      "content": "Số FN của B06 được phục hồi, TP bị mất và FP mới của BX01/BX02",
+      "files": {
+        "csv": "figures/fig25_extension_transitions.csv",
+        "png": "figures/fig25_extension_transitions.png",
+        "svg": "figures/fig25_extension_transitions.svg"
+      },
+      "finding": "BX01: phục hồi 12/96 FN, mất 0 TP, 28 FP mới; BX02: phục hồi 39/96 FN, mất 8 TP, 47 FP mới.",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "Trả lời trực tiếp: phục hồi bao nhiêu, mất bao nhiêu, thêm bao nhiêu FP"
+    },
+    "fig26_bx01_union_oracle": {
+      "content": "Typed P/R/F1 của B06, BX01, naive union (mọi ứng viên đã lọc) và oracle (chỉ ứng viên đúng)",
+      "files": {
+        "csv": "figures/fig26_bx01_union_oracle.csv",
+        "png": "figures/fig26_bx01_union_oracle.png",
+        "svg": "figures/fig26_bx01_union_oracle.svg"
+      },
+      "finding": "Verifier thấy 64.0 ứng viên, ACCEPT 41.0; precision 0.3171, recall 0.8667 (tỉ lệ ứng viên đúng 0.2344).",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "Đặt BX01 giữa cận dưới (không thêm gì), thêm tất cả và cận trên"
+    },
+    "fig27_extension_per_type_f1": {
+      "content": "F1 theo loại sự kiện của B06, B06I, BX01, BX02",
+      "files": {
+        "csv": "figures/fig27_extension_per_type_f1.csv",
+        "png": "figures/fig27_extension_per_type_f1.png",
+        "svg": "figures/fig27_extension_per_type_f1.svg"
+      },
+      "finding": "business_deal: B06 0.53, B06I 0.52, BX02 0.64; corporate_change: B06 0.50, B06I 0.33, BX02 0.24; earnings: B06 0.86, B06I 0.81, BX02 0.91; legal_regulatory: B06 0.56, B06I 0.52, BX02 0.67; other: B06 0.29, B06I 0.13, BX02 0.49; product_operations: B06 0.46, B06I 0.37, BX02 0.59.",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "Kiểm tra BX02 có giúp loại nào (giả thuyết: loại hiếm và loại dễ nhầm)"
+    },
+    "fig28_extension_recall_groups": {
+      "content": "Recall của B06/B06I/BX01/BX02 theo số sự kiện, độ dài, vị trí evidence, vai trò",
+      "files": {
+        "csv": "figures/fig28_extension_recall_groups.csv",
+        "png": "figures/fig28_extension_recall_groups.png",
+        "svg": "figures/fig28_extension_recall_groups.svg"
+      },
+      "finding": "Sự kiện trong bài có ≥ 2 sự kiện cùng loại: B06 19/52; B06I 18/52; BX01 20/52; BX02 25/52.",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "Kiểm tra phương pháp nào giúp sự kiện phụ, bài dài, bài nhiều sự kiện"
+    },
+    "fig29_extension_error_decomposition": {
+      "content": "Phân rã FN và FP theo nhãn lỗi chẩn đoán",
+      "files": {
+        "csv": "figures/fig29_extension_error_decomposition.csv",
+        "png": "figures/fig29_extension_error_decomposition.png",
+        "svg": "figures/fig29_extension_error_decomposition.svg"
+      },
+      "finding": "B06: missing 74, wrong_type FN 11, spurious 10; B06I: missing 85, wrong_type FN 10, spurious 12; BX01: missing 58, wrong_type FN 15, spurious 30; BX02: missing 46, wrong_type FN 6, spurious 32.",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "Tách lỗi detection (missing/spurious), classification (wrong_type), evidence matching"
+    },
+    "fig30_bx02_loss": {
+      "content": "Train và inner-val loss của BX02 (epoch 0 = adapter B06 inner)",
+      "files": {
+        "csv": "figures/fig30_bx02_loss.csv",
+        "png": "figures/fig30_bx02_loss.png",
+        "svg": "figures/fig30_bx02_loss.svg"
+      },
+      "finding": "best epoch 1, inner-val loss 0.0631 → 0.0560; loss của BX02 tính trên request theo loại nên không so trực tiếp với loss B06 (0.0744).",
+      "notebook": "07_extension_bx01_bx02",
+      "purpose": "Kiểm tra hội tụ và early stopping"
+    }
+  },
+  "git": {
+    "dirty_paths": 50,
+    "note": null,
+    "revision": "c3569a3937a2fdbed2b53c25871643b12bf39e85"
+  },
+  "inputs": {
+    "systems": {
+      "B06": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_official/B06/dev_article_metrics.jsonl",
+          "sha256": "1a4292e6813e3fd4ab82ca3a3ca269d2c1b4912160cd5dfbfdd9e8775bf1c9b3"
+        },
+        "decision": {
+          "path": "experiments/outputs/experiment_b/_dev_official/pair_decision.json",
+          "sha256": "f6de0192cb20c8f488c9f540afbfb9ef53485975bbf0f2d5c442fdde285f1cbd"
+        },
+        "kind": "full",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/_dev_official/B06/dev_metrics.json",
+          "sha256": "771f8a07735171c30f6f83684656e88427811cfd9e09bb2df4f0ff5b607662fe"
+        },
+        "post_hoc": false,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl",
+          "sha256": "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full"
+        },
+        "run_id": "20261227T151437Z-s2-0e3c11ff-full",
+        "variant": "refit"
+      },
+      "B06I": {
+        "kind": "full (diagnostic variant)",
+        "post_hoc": true,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/inner_dev_predictions.jsonl",
+          "sha256": "e289c0e84eb944f1561751e648143fbdb06eec341e00c58a55a7f32c808ff3e5"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full"
+        },
+        "run_id": "20261227T151437Z-s2-0e3c11ff-full",
+        "scored": {
+          "path": "in memory (eval-v3)"
+        },
+        "variant": "inner"
+      },
+      "BX01": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/BX01_hybrid_event_verification/run_20261228T074809Z-s318-922a049d-full/metrics/dev_article_metrics.jsonl",
+          "sha256": "2f28b2d69c8794a32e585cf511cf3a3d8cd3038cd7d78a5fc533263e3e7bb65e"
+        },
+        "kind": "full (extension)",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/BX01_hybrid_event_verification/run_20261228T074809Z-s318-922a049d-full/metrics/dev_metrics.json",
+          "sha256": "8321b7883b6782f209132923cdca151c33b09161eca1adf8e74229ea52175838"
+        },
+        "post_hoc": true,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/BX01_hybrid_event_verification/run_20261228T074809Z-s318-922a049d-full/predictions/dev_predictions.jsonl",
+          "sha256": "60fd61ce202e35c0030abd3c849baecf821dd0d4558504a7eee6efe1f2c7601e"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/BX01_hybrid_event_verification/run_20261228T074809Z-s318-922a049d-full"
+        },
+        "run_id": "20261228T074809Z-s318-922a049d-full",
+        "variant": "refit adapter + verifier"
+      },
+      "BX02": {
+        "article_metrics": {
+          "path": "experiments/outputs/experiment_b/BX02_event_type_conditioned_qlora/run_20261228T075213Z-s2-d3dca715-full/metrics/dev_article_metrics.jsonl",
+          "sha256": "fe76166c5591c1750f326fcfbaea64a9aeaa98e892482169e893254d224b7e6a"
+        },
+        "kind": "full (extension)",
+        "metrics": {
+          "path": "experiments/outputs/experiment_b/BX02_event_type_conditioned_qlora/run_20261228T075213Z-s2-d3dca715-full/metrics/dev_metrics.json",
+          "sha256": "4aa23a579dd13eae78c88cf61706fa06e00352b7214685829e3f403ec22e08c5"
+        },
+        "post_hoc": true,
+        "predictions": {
+          "path": "experiments/outputs/experiment_b/BX02_event_type_conditioned_qlora/run_20261228T075213Z-s2-d3dca715-full/predictions/dev_predictions.jsonl",
+          "sha256": "9fdd4b2288b11ce7e19841be4e98cb2927f27746718722d24a384679c6e3ec5e"
+        },
+        "run": {
+          "path": "experiments/outputs/experiment_b/BX02_event_type_conditioned_qlora/run_20261228T075213Z-s2-d3dca715-full"
+        },
+        "run_id": "20261228T075213Z-s2-d3dca715-full",
+        "variant": "inner adapter + BX02 training"
+      }
+    }
+  },
+  "kind": "analysis",
+  "missing_or_not_applicable": {},
+  "notebooks": {
+    "07_extension_bx01_bx02": {
+      "cell_errors": 0,
+      "executed_notebook": "notebooks/07_extension_bx01_bx02.ipynb",
+      "exit_code": 0,
+      "local_only": false,
+      "seconds": 7.5,
+      "started_at": "2026-12-28T09:14:17.799630+00:00"
+    }
+  },
+  "outputs": {
+    "figures": 8,
+    "files": [
+      "config.json",
+      "figures/FIGURE_INDEX.md",
+      "figures/fig23_extension_typed_prf.csv",
+      "figures/fig23_extension_typed_prf.png",
+      "figures/fig23_extension_typed_prf.svg",
+      "figures/fig24_extension_delta.csv",
+      "figures/fig24_extension_delta.png",
+      "figures/fig24_extension_delta.svg",
+      "figures/fig25_extension_transitions.csv",
+      "figures/fig25_extension_transitions.png",
+      "figures/fig25_extension_transitions.svg",
+      "figures/fig26_bx01_union_oracle.csv",
+      "figures/fig26_bx01_union_oracle.png",
+      "figures/fig26_bx01_union_oracle.svg",
+      "figures/fig27_extension_per_type_f1.csv",
+      "figures/fig27_extension_per_type_f1.png",
+      "figures/fig27_extension_per_type_f1.svg",
+      "figures/fig28_extension_recall_groups.csv",
+      "figures/fig28_extension_recall_groups.png",
+      "figures/fig28_extension_recall_groups.svg",
+      "figures/fig29_extension_error_decomposition.csv",
+      "figures/fig29_extension_error_decomposition.png",
+      "figures/fig29_extension_error_decomposition.svg",
+      "figures/fig30_bx02_loss.csv",
+      "figures/fig30_bx02_loss.png",
+      "figures/fig30_bx02_loss.svg",
+      "figures/figure_index.csv",
+      "metrics/extension_comparison.json",
+      "notebooks/07_extension_bx01_bx02.ipynb",
+      "run_manifest.json",
+      "tables/bx01_added_fp_labels.csv",
+      "tables/bx01_candidate_decisions.csv",
+      "tables/bx01_union_oracle_comparison.csv",
+      "tables/bx01_verifier_by_type.csv",
+      "tables/bx01_verifier_quality.csv",
+      "tables/bx02_merge_by_type.csv",
+      "tables/bx02_negative_prompts.csv",
+      "tables/bx02_training_curve.csv",
+      "tables/bx02_type_mismatch.csv",
+      "tables/extension_conclusions.csv",
+      "tables/extension_efficiency.csv",
+      "tables/extension_error_decomposition.csv",
+      "tables/extension_fp_labels.csv",
+      "tables/extension_gpu_cost.csv",
+      "tables/extension_headline_metrics.csv",
+      "tables/extension_new_predictions.csv",
+      "tables/extension_paired_bootstrap.csv",
+      "tables/extension_participant_evidence.csv",
+      "tables/extension_per_type.csv",
+      "tables/extension_provenance_counts.csv",
+      "tables/extension_provenance_rescore.csv",
+      "tables/extension_recall_groups.csv",
+      "tables/extension_same_type_multi.csv",
+      "tables/extension_secondary_metrics.csv",
+      "tables/extension_transitions.csv"
+    ],
+    "local_only": [],
+    "tables": 25
+  },
+  "profile": "analysis",
+  "run_id": "20261228T091413Z-nos-56d9e03e-analysis",
+  "source_tree_sha256": "67a4a76d3e7de29975ec27e9b1ed572f0285d961b8ca0a2f35dbd24bb3cee5c2",
+  "started_at": "2026-12-28T09:14:13Z",
+  "status": "completed",
+  "test_access": "none: only Train/Dev files are loaded (load_repo asserts no Test id); no Test prediction"
+}

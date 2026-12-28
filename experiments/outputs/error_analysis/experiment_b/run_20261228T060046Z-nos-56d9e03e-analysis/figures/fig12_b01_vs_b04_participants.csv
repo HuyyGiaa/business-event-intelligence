@@ -1,0 +1,3 @@
+experiment_id,"đúng, có trong candidate, được chọn","đúng, có trong candidate, KHÔNG chọn","sai, có trong candidate, được chọn","sai, ngoài candidate, được chọn"
+B01,52,73,27,42
+B04,75,50,57,12

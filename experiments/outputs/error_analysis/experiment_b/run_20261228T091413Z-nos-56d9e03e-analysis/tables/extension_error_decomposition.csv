@@ -1,0 +1,9 @@
+side,experiment_id,correct,evidence_mismatch,missing,wrong_type,duplicate,spurious
+reference (FN side),B06,63,11,74.0,11,0.0,0.0
+reference (FN side),B06I,51,13,85.0,10,0.0,0.0
+reference (FN side),BX01,75,11,58.0,15,0.0,0.0
+reference (FN side),BX02,94,13,46.0,6,0.0,0.0
+prediction (FP side),B06,63,11,0.0,11,0.0,10.0
+prediction (FP side),B06I,51,12,0.0,10,2.0,12.0
+prediction (FP side),BX01,75,13,0.0,15,3.0,30.0
+prediction (FP side),BX02,94,10,0.0,11,7.0,32.0

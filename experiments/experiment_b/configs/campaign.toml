@@ -1,0 +1,27 @@
+# Experiment B GPU campaign budget (owner decision 2026-12-27): total spend <= the Vast credit of that day,
+# no top-up; at most 4 RTX 4090 in parallel, 3 by default. Worst case = every role runs to its cap at the
+# maximum accepted price, plus the reserves; checked by `se363-exp-b budget` and a unit test.
+
+[budget]
+credit_usd = 5.4324              # vastai show user, 2026-12-27 (0 live instances)
+max_price_usd_per_hour = 0.461   # dph_total incl. storage; offers above are not rented
+test_reserve_usd = 0.40          # after freeze: 1 instance, setup + B00/best prompting/best SFT on Test + download
+replacement_reserve_usd = 0.25   # replaced hosts (Experiment A lost 0.44 USD over two campaigns)
+guard_usd = 4.65                 # 4.40 + replacement reserve 0.25, used 2026-12-27 (gpu1 host replaced); worst case 4.65 + test 0.40 = 5.05 <= credit
+
+[roles.gpu1_qwen_sft]
+cap_hours = 4.40                 # setup 0.25 + smoke 0.25 + B06 inner (<= 12 x 21 min) [+ refit] + tail 0.6
+tasks = ["B06"]
+
+[roles.gpu2_vit5]
+cap_hours = 4.10                 # setup 0.25 + smoke 0.2 + B05 preflight + inner [+ refit] + tail 0.67
+tasks = ["B05"]
+
+[roles.gpu3_prompting]
+cap_hours = 1.50                 # setup 0.25 + B01, B04, B02, B03, B07 (inner-val + Dev) + download
+tasks = ["B01", "B04", "B02", "B03", "B07"]
+
+[roles.gpu4_spare]
+cap_hours = 0.0                  # only rented to replace a failed host; paid from the replacement reserve
+planned = false
+tasks = []

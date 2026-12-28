@@ -1,0 +1,150 @@
+[
+ {
+  "arm": "sentinel",
+  "epoch": 1,
+  "train_loss": 5.1868,
+  "steps": 4,
+  "epoch_s": 56
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 2,
+  "train_loss": 2.5733,
+  "steps": 4,
+  "epoch_s": 55
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 3,
+  "train_loss": 1.464,
+  "steps": 4,
+  "epoch_s": 55
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 4,
+  "train_loss": 0.8779,
+  "steps": 4,
+  "epoch_s": 57
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 5,
+  "train_loss": 0.5397,
+  "steps": 4,
+  "epoch_s": 51,
+  "train_gen": {
+   "set": "train16",
+   "articles": 16,
+   "json_ok": 0,
+   "starts_with_brace": 0,
+   "finished_eos": 9,
+   "typed_f1": 0.0,
+   "detect_f1": 0.0,
+   "gen_s": 78
+  }
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 6,
+  "train_loss": 0.4445,
+  "steps": 4,
+  "epoch_s": 59
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 7,
+  "train_loss": 0.2781,
+  "steps": 4,
+  "epoch_s": 57
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 8,
+  "train_loss": 0.2194,
+  "steps": 4,
+  "epoch_s": 55
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 9,
+  "train_loss": 0.1612,
+  "steps": 4,
+  "epoch_s": 56
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 10,
+  "train_loss": 0.1654,
+  "steps": 4,
+  "epoch_s": 54,
+  "train_gen": {
+   "set": "train16",
+   "articles": 16,
+   "json_ok": 14,
+   "starts_with_brace": 16,
+   "finished_eos": 15,
+   "typed_f1": 0.5366,
+   "detect_f1": 0.6829,
+   "gen_s": 71
+  }
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 11,
+  "train_loss": 0.1259,
+  "steps": 4,
+  "epoch_s": 63
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 12,
+  "train_loss": 0.1128,
+  "steps": 4,
+  "epoch_s": 66
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 13,
+  "train_loss": 0.1009,
+  "steps": 4,
+  "epoch_s": 65
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 14,
+  "train_loss": 0.0913,
+  "steps": 4,
+  "epoch_s": 55
+ },
+ {
+  "arm": "sentinel",
+  "epoch": 15,
+  "train_loss": 0.0794,
+  "steps": 4,
+  "epoch_s": 53,
+  "train_gen": {
+   "set": "train16",
+   "articles": 16,
+   "json_ok": 13,
+   "starts_with_brace": 16,
+   "finished_eos": 14,
+   "typed_f1": 0.55,
+   "detect_f1": 0.65,
+   "gen_s": 66
+  }
+ },
+ {
+  "arm": "sentinel",
+  "held_out_inner_val": {
+   "set": "inner_val8",
+   "articles": 8,
+   "json_ok": 5,
+   "starts_with_brace": 8,
+   "finished_eos": 6,
+   "typed_f1": 0.0,
+   "detect_f1": 0.0,
+   "gen_s": 53
+  }
+ }
+]

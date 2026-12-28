@@ -1,0 +1,115 @@
+{
+  "articles": 115,
+  "baseline_fingerprint": "92e08d3f0f81339aa69914ca049d41bf64a988f9a60a21c288d61732c619727a",
+  "candidates": {
+    "added": 41,
+    "articles_with_added_events": 32,
+    "b03_events": 163,
+    "decisions": {
+      "duplicate_of_b06": 35,
+      "evidence_not_verbatim": 64,
+      "verifier_accept": 41,
+      "verifier_reject": 23
+    },
+    "to_verifier": 64,
+    "verdicts": {
+      "ACCEPT": 41,
+      "REJECT": 23
+    }
+  },
+  "display_name": "BX01 B06 + B03 candidates verified by Qwen3-4B (extension)",
+  "engine": {
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "engine": "vllm",
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "torch_cuda": "13.0",
+    "torch_version": "2.14.0+cu130",
+    "vllm_version": "0.35.0"
+  },
+  "engine_load_seconds": 15.233,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "BX01",
+  "experiment_name": "hybrid_event_verification",
+  "extension": true,
+  "generation_cost_usd": 0.0012,
+  "method": {
+    "accept_grounding": [
+      "exact",
+      "normalized"
+    ],
+    "b03_predictions": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full/predictions/dev_predictions.jsonl",
+    "b03_predictions_sha256": "36b1d8edf0860a927ca5092daf9c8ec805216c305643b92a0dfbcff0af8fdadf",
+    "b06_predictions": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl",
+    "b06_predictions_sha256": "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e",
+    "duplicate_evidence_overlap": 0.5,
+    "invalid_output": "reject",
+    "kind": "bx01_verify",
+    "verifier_max_tokens": 256,
+    "verifier_system": "prompts/bx01_verifier_system_v1.md",
+    "verifier_user": "prompts/bx01_verifier_v1.md"
+  },
+  "metrics": {
+    "article_any_failure_rate": 0.0,
+    "article_failure_rate": 0.0,
+    "event_count_mae": 0.6696,
+    "event_detection_micro_f1": 0.6102,
+    "event_detection_micro_precision": 0.6618,
+    "event_detection_micro_recall": 0.566,
+    "evidence_tokens_on_detection_matches_f1": 0.731,
+    "evidence_tokens_on_detection_matches_precision": 0.7922,
+    "evidence_tokens_on_detection_matches_recall": 0.6786,
+    "exact_verbatim_grounding_rate": 0.9866,
+    "matched_event_type_accuracy": 0.8333,
+    "participants_end_to_end_f1": 0.3681,
+    "participants_end_to_end_precision": 0.3897,
+    "participants_end_to_end_recall": 0.3487,
+    "participants_on_detection_matches_f1": 0.6733,
+    "participants_on_detection_matches_precision": 0.68,
+    "participants_on_detection_matches_recall": 0.6667,
+    "recall_articles_with_2_events": 0.3438,
+    "recall_articles_with_3plus_events": 0.3692,
+    "typed_event_macro_f1": 0.5354,
+    "typed_event_micro_f1": 0.5085,
+    "typed_event_micro_precision": 0.5515,
+    "typed_event_micro_recall": 0.4717,
+    "typed_f1_ci95": [
+      0.4197,
+      0.5973
+    ],
+    "ungrounded_evidence_rate": 0.0067,
+    "zero_event_false_positive_rate": 0.3
+  },
+  "post_hoc": true,
+  "profile": "full",
+  "prompt_sha256": {
+    "system": "de5bc1a607329eee87465beae4735ee41ad4acc02829f0eb5231519b7ec55bdf",
+    "user": "173c020f285ecc8fe4d1583be6ee4cadc7707795529778884a5c67eaa568fbc8"
+  },
+  "reference_note": "owner-annotated reference (initial labels LLM-assisted; all 1,150 articles reviewed and corrected by the project owner, owner attestation 2026-12-28); single annotator, no inter-annotator agreement measured",
+  "requests": {
+    "finish_reasons": {
+      "error": 0,
+      "length": 0,
+      "stop": 64
+    },
+    "limit_prompt_tokens": 16112,
+    "max_prompt_tokens": 4992,
+    "sent": 64,
+    "skipped_context_budget": 0,
+    "tokens": {
+      "completion": 2398,
+      "prompt": 222852
+    }
+  },
+  "run_id": "20261228T074809Z-s318-922a049d-full",
+  "status": "completed",
+  "timing": {
+    "generated": 64,
+    "requested": 64,
+    "reused": 0,
+    "seconds": 9.349
+  }
+}

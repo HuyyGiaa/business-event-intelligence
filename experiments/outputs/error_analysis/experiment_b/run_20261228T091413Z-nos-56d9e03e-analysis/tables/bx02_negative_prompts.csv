@@ -1,0 +1,7 @@
+prompt_type,positive_prompts,positive_with_output,negative_prompts,negative_with_output,negative_rate_with_output,events_on_negative_prompts
+earnings,9,9,106,2,0.0189,2
+business_deal,21,17,94,2,0.0213,2
+legal_regulatory,26,23,89,10,0.1124,10
+product_operations,26,20,89,7,0.0787,11
+corporate_change,7,3,108,6,0.0556,6
+other,38,29,77,12,0.1558,12

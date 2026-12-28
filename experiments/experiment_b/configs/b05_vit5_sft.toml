@@ -1,0 +1,83 @@
+[experiment]
+id = "B05"
+name = "vit5_sft"
+display_name = "ViT5-base full SFT"
+approach = "supervised seq2seq fine-tuning (all weights)"
+architecture = "VietAI/vit5-base encoder-decoder, document -> JSON, extended tokenizer (D2)"
+research_question = "RQ2: does a fine-tuned Vietnamese seq2seq model beat prompting?"
+
+[method]
+kind = "sft_vit5"
+
+[model]
+repo = "VietAI/vit5-base"
+revision = "2209a38d735ede63e88f5aa52bcdc11a05a37b85"
+license = "mit"
+path = "data/models/vit5-base/2209a38d735ede63e88f5aa52bcdc11a05a37b85"
+
+[model.files]
+# Pinned digests (HF metadata of the revision; local tokenizer files re-hashed 2026-12-27). Weights are
+# loaded from pytorch_model.bin with torch.load(weights_only=True) by transformers.
+"pytorch_model.bin" = "sha256:6e666460219d3495e6437ac09061425ccf896532c92ec00cd3e6130cc94f3f44"
+"spiece.model" = "sha256:59986b62f9f0b90edafb9b073ea7b93d21114a5841219a1ea2399ade73f729c6"
+"config.json" = "gitsha1:e11ca21d9736b336485e2f27855735475755ed19"
+"tokenizer.json" = "gitsha1:d99a8f7ac3c27503f4cb4736bd857f73aa701e82"
+"tokenizer_config.json" = "gitsha1:4a067aec6dd41b5bd582c9306d8c7f22cb20edc8"
+"special_tokens_map.json" = "gitsha1:e275265ea41d13990330cf0965737c212fdb1531"
+
+[input]
+# D1: full document up to 4,096 tokens with dynamic padding; fallback 2,048/128 chunks when the GPU
+# preflight fails (reserved VRAM > budget, non-finite loss, or estimated epoch time > limit).
+window = 4096
+fallback_window = 2048
+fallback_overlap = 128
+max_target_tokens = 1536
+
+[training]
+epochs = 30
+patience = 4
+lr = 1e-4
+seed = 2
+selection = "val_loss"      # inner-val loss (grouped part of Train), never Dev
+batch_size = 1              # unused with batch_tokens (dynamic batches)
+batch_tokens = 16384        # padded source + target tokens per batch; lowered by the preflight if needed
+grad_accum = 4
+weight_decay = 0.01
+warmup_ratio = 0.05
+max_grad_norm = 1.0
+bf16 = true
+gradient_checkpointing = true
+log_every_steps = 10
+
+[generation]
+num_beams = 1
+max_new_tokens = 1536
+batch_tokens = 32768
+
+[budget]
+role = "gpu2_vit5"
+tail_minutes = 40                # export + inner-val/Dev generation (2 models) + package + download
+worst_epoch_minutes = 15         # preflight limit; used before the first epoch is measured
+preflight_max_epoch_minutes = 15
+preflight_timing_batches = 8
+
+[inference]
+backend = "hf_generate"
+
+[hardware]
+device = "cuda"
+gpu_memory_budget_gib = 22.0
+gpu_hourly_usd = 0.461
+
+[profiles.smoke]
+data = { limit_train = 6, limit_eval = 3 }
+hardware = { device = "cpu", allow_cpu = true, requires_gpu = false }
+model = { smoke_overrides = { num_layers = 1, num_decoder_layers = 1, d_model = 32, d_ff = 64, num_heads = 2, d_kv = 16 } }
+training = { epochs = 2, patience = 1, max_steps = 2, grad_accum = 1, log_every_steps = 1, gradient_checkpointing = false, batch_tokens = 8192 }
+generation = { max_new_tokens = 8 }
+budget = { worst_epoch_minutes = 1, tail_minutes = 0, preflight_timing_batches = 1 }
+
+[profiles.gpu_smoke]
+data = { limit_train = 16, limit_eval = 4 }
+training = { epochs = 1, max_steps = 4, grad_accum = 1, log_every_steps = 1 }
+generation = { max_new_tokens = 64 }

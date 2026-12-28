@@ -1,0 +1,147 @@
+{
+  "baseline_fingerprint": "ec6ef8b7b07a09e8e822d68168873f178518785327ca6ff63cf236601c2b9fb0",
+  "display_name": "Qwen3-4B evidence-first, two passes",
+  "engine": {
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "engine": "vllm",
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "torch_cuda": "13.0",
+    "torch_version": "2.14.0+cu130",
+    "vllm_version": "0.35.0"
+  },
+  "engine_load_seconds": 34.382,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "B07",
+  "experiment_name": "evidence_first",
+  "method": {
+    "kind": "prompting",
+    "variant": "evidence_first"
+  },
+  "profile": "full",
+  "reference_note": "scores measure agreement with LLM-generated reference annotations (not human gold)",
+  "run_id": "20261227T151226Z-s318-1ea4feaa-full",
+  "splits": {
+    "dev": {
+      "articles": 115,
+      "finish_reasons": {
+        "error": 5,
+        "length": 5
+      },
+      "generation_cost_usd": 0.0118,
+      "metrics": {
+        "article_any_failure_rate": 0.0435,
+        "article_failure_rate": 0.0435,
+        "event_count_mae": 1.087,
+        "event_detection_micro_f1": 0.4036,
+        "event_detection_micro_precision": 0.382,
+        "event_detection_micro_recall": 0.4277,
+        "evidence_tokens_on_detection_matches_f1": 0.5687,
+        "evidence_tokens_on_detection_matches_precision": 0.4806,
+        "evidence_tokens_on_detection_matches_recall": 0.6965,
+        "exact_verbatim_grounding_rate": 0.8375,
+        "matched_event_type_accuracy": 0.6471,
+        "participants_end_to_end_f1": 0.1409,
+        "participants_end_to_end_precision": 0.1198,
+        "participants_end_to_end_recall": 0.1711,
+        "participants_on_detection_matches_f1": 0.6298,
+        "participants_on_detection_matches_precision": 0.5481,
+        "participants_on_detection_matches_recall": 0.7403,
+        "recall_articles_with_2_events": 0.2188,
+        "recall_articles_with_3plus_events": 0.2154,
+        "typed_event_macro_f1": 0.2752,
+        "typed_event_micro_f1": 0.2671,
+        "typed_event_micro_precision": 0.2528,
+        "typed_event_micro_recall": 0.283,
+        "typed_f1_ci95": [
+          0.2102,
+          0.3252
+        ],
+        "ungrounded_evidence_rate": 0.065,
+        "zero_event_false_positive_rate": 0.8
+      },
+      "requests": 234,
+      "timing": {
+        "pass1": {
+          "generated": 117,
+          "requested": 117,
+          "reused": 0,
+          "seconds": 55.338
+        },
+        "pass2": {
+          "generated": 111,
+          "requested": 111,
+          "reused": 0,
+          "seconds": 37.067,
+          "synthetic_rows": 6
+        }
+      },
+      "tokens": {
+        "completion": 53174,
+        "prompt": 774340
+      }
+    },
+    "inner_val": {
+      "articles": 184,
+      "finish_reasons": {
+        "error": 24,
+        "length": 25
+      },
+      "generation_cost_usd": 0.0206,
+      "metrics": {
+        "article_any_failure_rate": 0.1304,
+        "article_failure_rate": 0.125,
+        "event_count_mae": 0.8804,
+        "event_detection_micro_f1": 0.4917,
+        "event_detection_micro_precision": 0.5242,
+        "event_detection_micro_recall": 0.463,
+        "evidence_tokens_on_detection_matches_f1": 0.5467,
+        "evidence_tokens_on_detection_matches_precision": 0.4206,
+        "evidence_tokens_on_detection_matches_recall": 0.7808,
+        "exact_verbatim_grounding_rate": 0.8889,
+        "matched_event_type_accuracy": 0.6134,
+        "participants_end_to_end_f1": 0.1426,
+        "participants_end_to_end_precision": 0.1199,
+        "participants_end_to_end_recall": 0.176,
+        "participants_on_detection_matches_f1": 0.4136,
+        "participants_on_detection_matches_precision": 0.3427,
+        "participants_on_detection_matches_recall": 0.5214,
+        "recall_articles_with_2_events": 0.2857,
+        "recall_articles_with_3plus_events": 0.202,
+        "typed_event_macro_f1": 0.2871,
+        "typed_event_micro_f1": 0.3017,
+        "typed_event_micro_precision": 0.3216,
+        "typed_event_micro_recall": 0.284,
+        "typed_f1_ci95": [
+          0.2467,
+          0.3545
+        ],
+        "ungrounded_evidence_rate": 0.052,
+        "zero_event_false_positive_rate": 0.7419
+      },
+      "requests": 372,
+      "timing": {
+        "pass1": {
+          "generated": 186,
+          "requested": 186,
+          "reused": 0,
+          "seconds": 94.298
+        },
+        "pass2": {
+          "generated": 161,
+          "requested": 161,
+          "reused": 0,
+          "seconds": 66.222,
+          "synthetic_rows": 25
+        }
+      },
+      "tokens": {
+        "completion": 106181,
+        "prompt": 1167219
+      }
+    }
+  },
+  "status": "completed"
+}

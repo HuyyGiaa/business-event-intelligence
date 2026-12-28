@@ -1,0 +1,4 @@
+experiment_id,requests,dev_generation_seconds,prompt_tokens,completion_tokens,training_seconds,seconds_per_article,vs_b06_generation
+B06,117,23.917,,,,0.208,1.0
+BX01 (verifier only),64,9.349,222852.0,2398.0,0.0,0.0813,0.39
+BX02,702,58.97,2417556.0,16617.0,4216.859,0.5128,2.47

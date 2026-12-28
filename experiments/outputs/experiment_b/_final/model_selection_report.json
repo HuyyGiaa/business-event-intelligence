@@ -1,0 +1,229 @@
+{
+  "decided_on": "dev",
+  "test_seen": false,
+  "decided_at": "2026-12-28",
+  "owner_approval": "Owner approved all final Dev results (incl. B05-R, B08, B09) on 2026-12-28 and asked to run Final Test with B00, B03, B06 refit.",
+  "rule": "Pre-registered in EXPERIMENT_B_DESIGN_vi.md §6.5 before any run: exactly three Test systems: B00 (initial baseline, B0 run once on Test with the same fingerprint); the best non-fine-tuned system among B01-B04, B07 and the best fine-tuned system among B05, B06, both by Dev typed event micro F1 (eval-v3, 115 Dev articles). Ties at 4 decimals go to the higher Dev typed macro F1. The SFT variant is the official pair variant (refit, decided before scoring Dev). Post-hoc systems (B05R, B08, B09) were not candidates. Test is not used and the choice is not revisited after Test.",
+  "selected": "B06",
+  "test_systems": [
+    "B00",
+    "B03",
+    "B06"
+  ],
+  "roles": {
+    "B00": "initial baseline",
+    "B03": "best prompting (non-fine-tuned) system",
+    "B06": "selected model (best fine-tuned), refit variant"
+  },
+  "best_prompting": {
+    "experiment_id": "B03",
+    "experiment": "B03 few-shot retrieval",
+    "run_id": "20261227T150646Z-s318-e23f4362-full",
+    "variant": null,
+    "post_hoc": false,
+    "dev_typed_event_micro_f1": 0.3168,
+    "dev_typed_f1_ci95": [
+      0.2477,
+      0.3946
+    ],
+    "dev_typed_event_macro_f1": 0.3082,
+    "dev_precision": 0.3129,
+    "dev_recall": 0.3208
+  },
+  "best_fine_tuned": {
+    "experiment_id": "B06",
+    "experiment": "B06 Qwen3 QLoRA",
+    "run_id": "20261227T151437Z-s2-0e3c11ff-full",
+    "variant": "refit",
+    "post_hoc": false,
+    "dev_typed_event_micro_f1": 0.4961,
+    "dev_typed_f1_ci95": [
+      0.3896,
+      0.5973
+    ],
+    "dev_typed_event_macro_f1": 0.5312,
+    "dev_precision": 0.6632,
+    "dev_recall": 0.3962
+  },
+  "prompting_ranking": [
+    {
+      "experiment_id": "B03",
+      "experiment": "B03 few-shot retrieval",
+      "run_id": "20261227T150646Z-s318-e23f4362-full",
+      "variant": null,
+      "post_hoc": false,
+      "dev_typed_event_micro_f1": 0.3168,
+      "dev_typed_f1_ci95": [
+        0.2477,
+        0.3946
+      ],
+      "dev_typed_event_macro_f1": 0.3082,
+      "dev_precision": 0.3129,
+      "dev_recall": 0.3208
+    },
+    {
+      "experiment_id": "B07",
+      "experiment": "B07 evidence-first",
+      "run_id": "20261227T151226Z-s318-1ea4feaa-full",
+      "variant": null,
+      "post_hoc": false,
+      "dev_typed_event_micro_f1": 0.2671,
+      "dev_typed_f1_ci95": [
+        0.2102,
+        0.3252
+      ],
+      "dev_typed_event_macro_f1": 0.2752,
+      "dev_precision": 0.2528,
+      "dev_recall": 0.283
+    },
+    {
+      "experiment_id": "B01",
+      "experiment": "B01 zero-shot low temp",
+      "run_id": "20261227T145005Z-s318-9a95dac7-full",
+      "variant": null,
+      "post_hoc": false,
+      "dev_typed_event_micro_f1": 0.2601,
+      "dev_typed_f1_ci95": [
+        0.1896,
+        0.3394
+      ],
+      "dev_typed_event_macro_f1": 0.3068,
+      "dev_precision": 0.2561,
+      "dev_recall": 0.2642
+    },
+    {
+      "experiment_id": "B04",
+      "experiment": "B04 NER-assisted",
+      "run_id": "20261227T145437Z-s318-4f78fc09-full",
+      "variant": null,
+      "post_hoc": false,
+      "dev_typed_event_micro_f1": 0.2179,
+      "dev_typed_f1_ci95": [
+        0.1589,
+        0.291
+      ],
+      "dev_typed_event_macro_f1": 0.2483,
+      "dev_precision": 0.2222,
+      "dev_recall": 0.2138
+    },
+    {
+      "experiment_id": "B02",
+      "experiment": "B02 few-shot fixed",
+      "run_id": "20261227T150308Z-s318-e68f1d6e-full",
+      "variant": null,
+      "post_hoc": false,
+      "dev_typed_event_micro_f1": 0.1979,
+      "dev_typed_f1_ci95": [
+        0.1425,
+        0.2582
+      ],
+      "dev_typed_event_macro_f1": 0.2245,
+      "dev_precision": 0.1689,
+      "dev_recall": 0.239
+    }
+  ],
+  "fine_tuned_ranking": [
+    {
+      "experiment_id": "B06",
+      "experiment": "B06 Qwen3 QLoRA",
+      "run_id": "20261227T151437Z-s2-0e3c11ff-full",
+      "variant": "refit",
+      "post_hoc": false,
+      "dev_typed_event_micro_f1": 0.4961,
+      "dev_typed_f1_ci95": [
+        0.3896,
+        0.5973
+      ],
+      "dev_typed_event_macro_f1": 0.5312,
+      "dev_precision": 0.6632,
+      "dev_recall": 0.3962
+    },
+    {
+      "experiment_id": "B05",
+      "experiment": "B05 ViT5 SFT",
+      "run_id": "20261227T145123Z-s2-717a32c1-full",
+      "variant": "refit",
+      "post_hoc": false,
+      "dev_typed_event_micro_f1": 0.0,
+      "dev_typed_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "dev_typed_event_macro_f1": 0.0,
+      "dev_precision": 0.0,
+      "dev_recall": 0.0
+    }
+  ],
+  "baseline": {
+    "experiment_id": "B00",
+    "experiment": "B00 zero-shot (B0 reuse)",
+    "run_id": "Phase 3.18 B0 (import)",
+    "variant": null,
+    "post_hoc": false,
+    "dev_typed_event_micro_f1": 0.25,
+    "dev_typed_f1_ci95": [
+      0.1867,
+      0.3155
+    ],
+    "dev_typed_event_macro_f1": 0.2871,
+    "dev_precision": 0.2484,
+    "dev_recall": 0.2516
+  },
+  "post_hoc_not_candidates": [
+    {
+      "experiment_id": "B05R",
+      "experiment": "B05-R ViT5 SFT repair",
+      "run_id": "20261227T192308Z-s2-f2dfcea8-full",
+      "variant": "refit",
+      "post_hoc": true,
+      "dev_typed_event_micro_f1": 0.303,
+      "dev_typed_f1_ci95": [
+        0.2178,
+        0.3925
+      ],
+      "dev_typed_event_macro_f1": 0.2058,
+      "dev_precision": 0.4861,
+      "dev_recall": 0.2201
+    },
+    {
+      "experiment_id": "B08",
+      "experiment": "B08 chunked B06 (post-hoc)",
+      "run_id": "20261228T054236Z-s318-5c143804-full",
+      "variant": "refit adapter",
+      "post_hoc": true,
+      "dev_typed_event_micro_f1": 0.4436,
+      "dev_typed_f1_ci95": [
+        0.3518,
+        0.5364
+      ],
+      "dev_typed_event_macro_f1": 0.4708,
+      "dev_precision": 0.5514,
+      "dev_recall": 0.3711
+    },
+    {
+      "experiment_id": "B09",
+      "experiment": "B09 B06 + recovery pass (post-hoc)",
+      "run_id": "20261228T054122Z-s318-5daed525-full",
+      "variant": "refit adapter",
+      "post_hoc": true,
+      "dev_typed_event_micro_f1": 0.4961,
+      "dev_typed_f1_ci95": [
+        0.3896,
+        0.5973
+      ],
+      "dev_typed_event_macro_f1": 0.5312,
+      "dev_precision": 0.6632,
+      "dev_recall": 0.3962
+    }
+  ],
+  "b06_vs_b03_dev_paired_bootstrap": {
+    "difference": 0.179,
+    "ci95": [
+      0.06,
+      0.284
+    ],
+    "source": "error analysis run run_20261228T060046Z-nos-56d9e03e-analysis, tables/paired_bootstrap_typed_f1.csv"
+  },
+  "b06_artifact": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit",
+  "note": "Single seed per configuration; references are LLM prelabels, not human-verified gold."
+}

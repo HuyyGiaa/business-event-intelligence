@@ -1,0 +1,151 @@
+[
+ {
+  "arm": "new_rows",
+  "epoch": 1,
+  "train_loss": 4.346,
+  "steps": 4,
+  "epoch_s": 57
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 2,
+  "train_loss": 2.1772,
+  "steps": 4,
+  "epoch_s": 54
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 3,
+  "train_loss": 1.3218,
+  "steps": 4,
+  "epoch_s": 61
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 4,
+  "train_loss": 0.9688,
+  "steps": 4,
+  "epoch_s": 55
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 5,
+  "train_loss": 0.7405,
+  "steps": 4,
+  "epoch_s": 56,
+  "train_gen": {
+   "set": "train16",
+   "articles": 16,
+   "json_ok": 0,
+   "starts_with_brace": 0,
+   "finished_eos": 0,
+   "typed_f1": 0.0,
+   "detect_f1": 0.0,
+   "gen_s": 83
+  }
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 6,
+  "train_loss": 0.6431,
+  "steps": 4,
+  "epoch_s": 58
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 7,
+  "train_loss": 0.5984,
+  "steps": 4,
+  "epoch_s": 58
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 8,
+  "train_loss": 0.553,
+  "steps": 4,
+  "epoch_s": 56
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 9,
+  "train_loss": 0.5116,
+  "steps": 4,
+  "epoch_s": 59
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 10,
+  "train_loss": 0.5019,
+  "steps": 4,
+  "epoch_s": 61,
+  "train_gen": {
+   "set": "train16",
+   "articles": 16,
+   "json_ok": 0,
+   "starts_with_brace": 0,
+   "finished_eos": 0,
+   "typed_f1": 0.0,
+   "detect_f1": 0.0,
+   "gen_s": 74
+  }
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 11,
+  "train_loss": 0.4844,
+  "steps": 4,
+  "epoch_s": 64
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 12,
+  "train_loss": 0.4706,
+  "steps": 4,
+  "epoch_s": 75
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 13,
+  "train_loss": 0.4749,
+  "steps": 4,
+  "epoch_s": 58
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 14,
+  "train_loss": 0.4599,
+  "steps": 4,
+  "epoch_s": 57
+ },
+ {
+  "arm": "new_rows",
+  "epoch": 15,
+  "train_loss": 0.4532,
+  "steps": 4,
+  "epoch_s": 65,
+  "train_gen": {
+   "set": "train16",
+   "articles": 16,
+   "json_ok": 0,
+   "starts_with_brace": 0,
+   "finished_eos": 4,
+   "typed_f1": 0.0,
+   "detect_f1": 0.0,
+   "gen_s": 78
+  }
+ },
+ {
+  "arm": "new_rows",
+  "held_out_inner_val": {
+   "set": "inner_val8",
+   "articles": 8,
+   "json_ok": 0,
+   "starts_with_brace": 0,
+   "finished_eos": 2,
+   "typed_f1": 0.0,
+   "detect_f1": 0.0,
+   "gen_s": 31
+  },
+  "new_rows_pairwise_dist": 0.01689518615603447
+ }
+]

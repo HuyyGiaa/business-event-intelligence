@@ -1,0 +1,7 @@
+prompt_type,events,kept,duplicate_dropped,type_mismatch,cross_type_near_duplicates_kept
+business_deal,19,19,0,0,0
+corporate_change,9,9,0,0,5
+earnings,17,17,0,0,0
+legal_regulatory,33,33,0,0,0
+other,41,41,0,0,4
+product_operations,35,35,0,0,6

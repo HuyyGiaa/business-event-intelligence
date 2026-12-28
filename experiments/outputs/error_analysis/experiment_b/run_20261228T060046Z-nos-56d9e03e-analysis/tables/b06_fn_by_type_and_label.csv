@@ -1,0 +1,7 @@
+event_type,evidence_mismatch,missing,wrong_type
+business_deal,2,9,4
+corporate_change,0,3,2
+earnings,0,3,1
+legal_regulatory,3,10,2
+other,5,33,1
+product_operations,1,16,1

@@ -1,0 +1,83 @@
+{
+  "inner_train": {
+    "answer_tokens": {
+      "max": 1045,
+      "min": 6,
+      "n": 740,
+      "p50": 95,
+      "p95": 371,
+      "total": 93586
+    },
+    "articles": 736,
+    "chunk_targets": {
+      "chunks_with_empty_target": 6,
+      "events": 1044,
+      "events_dropped_unplaceable": 0,
+      "events_split_over_chunks": 0,
+      "excerpts_dropped_unplaceable": 0
+    },
+    "examples": 740,
+    "sequence_tokens": {
+      "max": 5520,
+      "min": 2288,
+      "n": 740,
+      "p50": 3277,
+      "p95": 4338,
+      "total": 2475279
+    }
+  },
+  "inner_val": {
+    "answer_tokens": {
+      "max": 621,
+      "min": 6,
+      "n": 186,
+      "p50": 96,
+      "p95": 379,
+      "total": 23358
+    },
+    "articles": 184,
+    "chunk_targets": {
+      "chunks_with_empty_target": 2,
+      "events": 257,
+      "events_dropped_unplaceable": 0,
+      "events_split_over_chunks": 0,
+      "excerpts_dropped_unplaceable": 0
+    },
+    "examples": 186,
+    "sequence_tokens": {
+      "max": 5136,
+      "min": 2400,
+      "n": 186,
+      "p50": 3289,
+      "p95": 4600,
+      "total": 628135
+    }
+  },
+  "train": {
+    "answer_tokens": {
+      "max": 1045,
+      "min": 6,
+      "n": 926,
+      "p50": 95,
+      "p95": 373,
+      "total": 116944
+    },
+    "articles": 920,
+    "chunk_targets": {
+      "chunks_with_empty_target": 8,
+      "events": 1301,
+      "events_dropped_unplaceable": 0,
+      "events_split_over_chunks": 0,
+      "excerpts_dropped_unplaceable": 0
+    },
+    "examples": 926,
+    "sequence_tokens": {
+      "max": 5520,
+      "min": 2288,
+      "n": 926,
+      "p50": 3277,
+      "p95": 4351,
+      "total": 3103414
+    }
+  }
+}

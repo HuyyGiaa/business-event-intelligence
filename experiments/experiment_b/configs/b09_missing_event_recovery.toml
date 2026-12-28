@@ -1,0 +1,68 @@
+# B09: POST-HOC EXPLORATORY experiment, proposed after the Experiment B Dev results and the Advanced Error
+# Analysis (owner approval 2026-12-28). One configuration, no search, no extra seed. Not part of the
+# pre-registered B00-B07 matrix. Target: B06 refit's missed events (74 of its 96 Dev FN had no prediction).
+#
+# Pass 1 = the official B06 refit Dev predictions (read, never regenerated). Pass 2 = the same B06 refit adapter,
+# B0 system prompt, B0 chunk plan and B01/B06 decoding, with the pass-1 events listed after the article and an
+# instruction to report only missing events. Merge (no reference used anywhere):
+#   * every pass-1 event is kept unchanged;
+#   * a pass-2 event is added only when every evidence excerpt is found verbatim in the article (grounding
+#     method exact, or normalized = whitespace/NFC only; casefold or ungrounded -> rejected);
+#   * and when it is not a duplicate: evidence overlap coefficient >= 0.5 (the evaluator's calibrated evidence
+#     similarity, computed between predictions only) with any pass-1 event or already-added pass-2 event, of
+#     any type -> rejected.
+# Grounding is a necessary condition, not evidence that an added event is correct.
+[experiment]
+id = "B09"
+name = "missing_event_recovery"
+display_name = "B06 refit + multi-pass missing-event recovery (post-hoc)"
+post_hoc = true
+approach = "second generation pass of the fine-tuned LLM conditioned on its own first-pass events"
+architecture = "Qwen3-4B BF16 + B06 refit LoRA adapter (vLLM), B0 prompt + B0 chunks, pass-1 list appended"
+research_question = "Post-hoc: does a recovery pass reduce B06's missing events without losing too much precision?"
+parent = "B06"
+
+[method]
+kind = "posthoc_b06"
+variant = "recovery"
+hint = "prompts/b09_missing_events_v1.md"
+pass1_predictions = "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl"
+pass1_predictions_sha256 = "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e"
+accept_grounding = ["exact", "normalized"]
+duplicate_evidence_overlap = 0.5
+
+[adapter]
+source_run = "B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full"
+variant = "refit"
+path = "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter"
+adapter_model_sha256 = "f408c2fa7b662fe4f13cd92fa15121d157466d0a7bf1c93aabb01c50687555a2"
+adapter_config_sha256 = "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62"
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+path = "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
+
+[data]
+eval_splits = ["dev"]
+
+# Decoding identical to B06 (B01 decoding on top of the B0 configuration).
+[baseline_overrides]
+generation = { temperature = 0.2, presence_penalty = 0.0 }
+
+[inference]
+backend = "vllm_lora"
+seed = 318
+
+[hardware]
+device = "cuda"
+gpu_hourly_usd = 0.401                   # dph_total of the rented offer (bandwidth billed separately)
+
+[profiles.smoke]
+inference = { backend = "scripted" }
+data = { limit_eval = 3 }
+hardware = { device = "cpu", allow_cpu = true, requires_gpu = false }
+
+[profiles.gpu_smoke]
+data = { limit_eval = 4 }

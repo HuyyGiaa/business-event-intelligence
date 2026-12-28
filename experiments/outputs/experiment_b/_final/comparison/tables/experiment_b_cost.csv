@@ -1,0 +1,7 @@
+phase,usd,source
+Dev campaign B01–B07: GPU uptime (4 instances),2.896,EXPERIMENT_B_DEV_RESULTS_vi.md §5 (uptime x price)
+"Dev campaign: storage, set-up and loading fees",0.2253,credit 5.4324 -> 2.3111 minus GPU uptime
+B05-R (post-hoc repair of B05),1.0984,credit 2.3012 -> 1.2028 (invoice 1.100; 0.83 bandwidth)
+"B08 + B09 (post-hoc, one instance)",0.0816,_posthoc_costs/b08_b09_gpu_cost.json (credit 1.1986 -> 1.1170)
+Final Test B00/B03/B06 (one instance),0.1265,_final/test_gpu_cost.json (credit 1.1170 -> 0.9905 after the invoice settled)
+Fees between phases (storage settling),0.0141,credit 2.3111 -> 2.3012 and 1.2028 -> 1.1986

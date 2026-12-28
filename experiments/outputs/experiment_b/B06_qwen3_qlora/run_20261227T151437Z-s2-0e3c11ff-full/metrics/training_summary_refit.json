@@ -1,0 +1,29 @@
+{
+  "best_epoch": 3,
+  "best_score": 3.0,
+  "completed": true,
+  "early_stopping": {
+    "bad_epochs": 0,
+    "patience": 3,
+    "stopped_early": false
+  },
+  "epoch_seconds": [
+    1441.559,
+    1439.257,
+    1439.287
+  ],
+  "epochs_planned": 3,
+  "epochs_run": 3,
+  "global_steps": 174,
+  "mode": "refit",
+  "peak_gpu_allocated_gib": 15.78,
+  "peak_gpu_reserved_gib": 23.045,
+  "phase": "refit",
+  "resumed": false,
+  "selection_metric": "last_epoch",
+  "steps_per_epoch": 58,
+  "stopped_by_budget": null,
+  "total_parameters": 2238840320,
+  "trainable_parameters": 33030144,
+  "training_seconds_measured": 4320.104
+}

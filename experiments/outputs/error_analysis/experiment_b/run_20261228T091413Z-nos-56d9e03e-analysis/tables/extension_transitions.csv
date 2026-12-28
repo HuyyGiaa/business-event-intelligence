@@ -1,0 +1,4 @@
+comparison,kept_tp,lost_tp,recovered,still_fn,base_fn,net_tp_change
+BX01 vs B06,63,0,12,84,96,12
+BX02 vs B06,55,8,39,57,96,31
+BX02 vs B06I,49,2,45,63,108,43

@@ -1,0 +1,9 @@
+metric,B05,B05R,B06
+typed_p,0.0,0.4861,0.6632
+typed_r,0.0,0.2201,0.3962
+typed_f1,0.0,0.303,0.4961
+detect_f1,0.0,0.3723,0.5827
+part_matched_f1,0.0,0.2456,0.6667
+evidence_token_f1,0.0,0.7635,0.752
+exact_verbatim_grounding_rate,,0.7654,0.9804
+article_failure_rate,1.0,0.2,0.0

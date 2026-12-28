@@ -1,0 +1,10 @@
+{
+  "inner": {
+    "passed": true,
+    "report": "experiments/model_artifacts/experiment_b/B05_vit5_sft/20261227T145123Z-s2-717a32c1-full__inner/verification/reload_cuda_20261227T151929.json"
+  },
+  "refit": {
+    "passed": true,
+    "report": "experiments/model_artifacts/experiment_b/B05_vit5_sft/20261227T145123Z-s2-717a32c1-full__refit/verification/reload_cuda_20261227T151952.json"
+  }
+}

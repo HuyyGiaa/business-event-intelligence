@@ -1,0 +1,4 @@
+experiment_id,typed_tp,typed_fp,typed_fn,detection_tp,detection_fp,detection_fn,official_typed,official_detection,identical
+B06,63,32,96,74,21,85,"(63, 32, 96)","(74, 21, 85)",True
+B08,59,48,100,71,36,88,"(59, 48, 100)","(71, 36, 88)",True
+B09,63,32,96,74,21,85,"(63, 32, 96)","(74, 21, 85)",True

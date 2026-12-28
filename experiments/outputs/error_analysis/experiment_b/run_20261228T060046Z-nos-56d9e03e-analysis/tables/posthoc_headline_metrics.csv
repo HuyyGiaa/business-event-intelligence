@@ -1,0 +1,4 @@
+experiment_id,typed_precision,typed_recall,typed_f1,typed_f1_ci_lo,typed_f1_ci_hi,tp,fp,fn,detection_precision,detection_recall,detection_f1,participants_matched_f1,participants_e2e_f1,exact_verbatim_grounding_rate,ungrounded_evidence_rate,zero_event_fp_rate,event_count_mae,predicted_events
+B06,0.6632,0.3962,0.4961,0.3896,0.5973,63,32,96,0.7789,0.4654,0.5827,0.6667,0.3629,0.9804,0.0098,0.1,0.6783,95
+B08,0.5514,0.3711,0.4436,0.3518,0.5364,59,48,100,0.6636,0.4465,0.5338,0.6625,0.3571,0.975,0.0167,0.15,0.8,107
+B09,0.6632,0.3962,0.4961,0.3896,0.5973,63,32,96,0.7789,0.4654,0.5827,0.6667,0.3629,0.9804,0.0098,0.1,0.6783,95

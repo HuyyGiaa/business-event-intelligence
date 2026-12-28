@@ -1,0 +1,37 @@
+grouping,group,experiment_id,support,tp,recall
+event_count_bin,>=3,B06,65,22,0.3385
+event_count_bin,"[1,2)",B06,62,33,0.5323
+event_count_bin,"[2,3)",B06,32,8,0.25
+event_count_bin,>=3,B08,65,24,0.3692
+event_count_bin,"[1,2)",B08,62,28,0.4516
+event_count_bin,"[2,3)",B08,32,7,0.2188
+event_count_bin,>=3,B09,65,22,0.3385
+event_count_bin,"[1,2)",B09,62,33,0.5323
+event_count_bin,"[2,3)",B09,32,8,0.25
+length_bin,<3021,B06,64,29,0.4531
+length_bin,>=4736,B06,43,12,0.2791
+length_bin,"[3021,4736)",B06,52,22,0.4231
+length_bin,<3021,B08,64,29,0.4531
+length_bin,>=4736,B08,43,12,0.2791
+length_bin,"[3021,4736)",B08,52,18,0.3462
+length_bin,<3021,B09,64,29,0.4531
+length_bin,>=4736,B09,43,12,0.2791
+length_bin,"[3021,4736)",B09,52,22,0.4231
+position,end,B06,31,7,0.2258
+position,middle,B06,32,8,0.25
+position,start,B06,95,47,0.4947
+position,title,B06,1,1,1.0
+position,end,B08,31,6,0.1935
+position,middle,B08,32,9,0.2812
+position,start,B08,95,43,0.4526
+position,title,B08,1,1,1.0
+position,end,B09,31,7,0.2258
+position,middle,B09,32,8,0.25
+position,start,B09,95,47,0.4947
+position,title,B09,1,1,1.0
+event_role,first event,B06,95,46,0.4842
+event_role,second or later,B06,64,17,0.2656
+event_role,first event,B08,95,42,0.4421
+event_role,second or later,B08,64,17,0.2656
+event_role,first event,B09,95,46,0.4842
+event_role,second or later,B09,64,17,0.2656

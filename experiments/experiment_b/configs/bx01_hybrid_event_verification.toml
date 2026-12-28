@@ -1,0 +1,70 @@
+# BX01: Experiment B Extension, exploratory (owner approval 2026-12-28). Train/Dev only, one configuration, no
+# search. Adapted from Reflective Agreement (EMNLP 2025, https://aclanthology.org/2025.emnlp-main.1550/); not a
+# reproduction. Target: B06 refit's recall, using the events B03 found and B06 missed, with false positives
+# controlled by a verifier.
+#
+# Pipeline (no Dev label anywhere before scoring):
+#   1. the official B06 refit and B03 Dev predictions are read (digests pinned, never regenerated);
+#   2. every B06 event is kept unchanged;
+#   3. every B03 event is a candidate;
+#   4. filter (deterministic): type in the taxonomy, evidence non-empty and every excerpt grounded exact or
+#      normalized (whitespace/NFC), not a duplicate of a B06 event or of an earlier candidate (evidence overlap
+#      coefficient >= 0.5, any type) - the B09 rule;
+#   5. verifier: Qwen3-4B base (BF16, no adapter), system = verifier role + the frozen guideline (the B0/B01
+#      guideline text, verbatim); user = whole article, the B06 event list, one candidate; constrained JSON
+#      {"reason", "decision": ACCEPT|REJECT}; greedy decoding; an invalid output counts as REJECT (logged);
+#   6. accepted candidates are appended to the B06 events.
+[experiment]
+id = "BX01"
+name = "hybrid_event_verification"
+display_name = "BX01 B06 + B03 candidates verified by Qwen3-4B (extension)"
+post_hoc = true
+extension = true
+approach = "hybrid of two systems with LLM verification of the disagreements (candidate events of B03 not in B06)"
+architecture = "B06 refit + B03 predictions (read) + Qwen3-4B BF16 verifier (vLLM), guideline in the system prompt"
+research_question = "Extension: does verifying B03-only events raise B06's recall without losing its precision?"
+parent = "B06"
+
+[method]
+kind = "bx01_verify"
+b06_predictions = "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl"
+b06_predictions_sha256 = "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e"
+b03_predictions = "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full/predictions/dev_predictions.jsonl"
+b03_predictions_sha256 = "36b1d8edf0860a927ca5092daf9c8ec805216c305643b92a0dfbcff0af8fdadf"
+accept_grounding = ["exact", "normalized"]
+duplicate_evidence_overlap = 0.5
+verifier_system = "prompts/bx01_verifier_system_v1.md"
+verifier_user = "prompts/bx01_verifier_v1.md"
+verifier_max_tokens = 256
+invalid_output = "reject"
+
+[model]
+repo = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+license = "apache-2.0"
+path = "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c"
+
+[data]
+eval_splits = ["dev"]
+
+# The verifier sees the whole article (title + full content): 16,384 tokens as B03 (checked per request).
+# Greedy decoding: a verdict, not a sample (the extraction systems keep their own decoding).
+[baseline_overrides]
+runtime = { n_ctx = 16384 }
+generation = { temperature = 0.0, presence_penalty = 0.0 }
+
+[inference]
+backend = "vllm"
+seed = 318
+
+[hardware]
+device = "cuda"
+gpu_hourly_usd = 0.45                   # dph_total of the rented offer (bandwidth billed separately)
+
+[profiles.smoke]
+inference = { backend = "scripted" }
+data = { limit_eval = 4 }
+hardware = { device = "cpu", allow_cpu = true, requires_gpu = false }
+
+[profiles.gpu_smoke]
+data = { limit_eval = 6 }

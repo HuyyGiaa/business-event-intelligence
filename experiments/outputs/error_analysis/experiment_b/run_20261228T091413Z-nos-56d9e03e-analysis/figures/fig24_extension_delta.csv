@@ -1,0 +1,5 @@
+experiment_id,family,difference,ci_lo,ci_hi
+BX01 − B06,extension,0.0124,-0.0247,0.0566
+BX02 − B06,extension,0.1046,0.0117,0.1984
+BX02 − B06I,extension,0.186,0.0998,0.28
+BX02 − BX01,extension,0.0922,0.0014,0.1787

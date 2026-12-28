@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "5daed525fe1ba9a6216143cbece247762ab035ca510f47789fab85db4829cc70",
+    "source": "experiments/experiment_b/configs/b09_missing_event_recovery.toml"
+  },
+  "adapter": {
+    "adapter_config_sha256": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62",
+    "adapter_model_sha256": "f408c2fa7b662fe4f13cd92fa15121d157466d0a7bf1c93aabb01c50687555a2",
+    "path": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter",
+    "source_run": "B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full",
+    "variant": "refit"
+  },
+  "baseline_overrides": {
+    "generation": {
+      "presence_penalty": 0.0,
+      "temperature": 0.2
+    }
+  },
+  "data": {
+    "eval_splits": [
+      "dev"
+    ]
+  },
+  "experiment": {
+    "approach": "second generation pass of the fine-tuned LLM conditioned on its own first-pass events",
+    "architecture": "Qwen3-4B BF16 + B06 refit LoRA adapter (vLLM), B0 prompt + B0 chunks, pass-1 list appended",
+    "display_name": "B06 refit + multi-pass missing-event recovery (post-hoc)",
+    "id": "B09",
+    "name": "missing_event_recovery",
+    "parent": "B06",
+    "post_hoc": true,
+    "research_question": "Post-hoc: does a recovery pass reduce B06's missing events without losing too much precision?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.401
+  },
+  "inference": {
+    "backend": "vllm_lora",
+    "seed": 318
+  },
+  "method": {
+    "accept_grounding": [
+      "exact",
+      "normalized"
+    ],
+    "duplicate_evidence_overlap": 0.5,
+    "hint": "prompts/b09_missing_events_v1.md",
+    "kind": "posthoc_b06",
+    "pass1_predictions": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl",
+    "pass1_predictions_sha256": "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e",
+    "variant": "recovery"
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

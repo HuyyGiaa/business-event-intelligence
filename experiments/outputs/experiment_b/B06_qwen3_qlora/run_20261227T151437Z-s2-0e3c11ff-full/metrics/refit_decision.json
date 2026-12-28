@@ -1,0 +1,8 @@
+{
+  "best_epoch": 3,
+  "epochs": 3,
+  "estimated_refit_seconds": 4617.8,
+  "inner_completed": true,
+  "reason": "allowed",
+  "refit": true
+}

@@ -1,0 +1,6 @@
+{
+  "inner": {
+    "passed": true,
+    "report": "experiments/model_artifacts/experiment_b/BX02_event_type_conditioned_qlora/20261228T075213Z-s2-d3dca715-full__inner/verification/reload_cuda_20261228T090656.json"
+  }
+}

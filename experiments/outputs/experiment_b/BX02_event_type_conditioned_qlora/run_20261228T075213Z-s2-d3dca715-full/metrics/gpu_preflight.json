@@ -1,0 +1,9 @@
+{
+  "budget_gib": 22.0,
+  "longest_sequence_tokens": 5685,
+  "measured": true,
+  "peak_gpu_allocated_gib": 15.023,
+  "peak_gpu_reserved_gib": 17.006,
+  "seconds": 10.44,
+  "within_budget": true
+}

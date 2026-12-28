@@ -1,0 +1,12 @@
+experiment_id,family,typed_f1,typed_f1_ci_low,typed_f1_ci_high
+B00,baseline,0.25,0.1867,0.3155
+B01,prompting,0.2601,0.1896,0.3394
+B02,prompting,0.1979,0.1425,0.2582
+B03,prompting,0.3168,0.2477,0.3946
+B04,prompting,0.2179,0.1589,0.291
+B07,prompting,0.2671,0.2102,0.3252
+B05,sft,0.0,0.0,0.0
+B05R,repair,0.303,0.2178,0.3925
+B06,sft,0.4961,0.3896,0.5973
+B08,posthoc,0.4436,0.3518,0.5364
+B09,posthoc,0.4961,0.3896,0.5973

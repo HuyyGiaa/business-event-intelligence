@@ -1,0 +1,85 @@
+{
+ "B09": {
+  "experiment_id": "B09",
+  "split": "dev",
+  "articles": 115,
+  "adapter": {
+   "path": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter",
+   "source_run": "B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full",
+   "variant": "refit",
+   "sha256": {
+    "adapter_model.safetensors": "f408c2fa7b662fe4f13cd92fa15121d157466d0a7bf1c93aabb01c50687555a2",
+    "adapter_config.json": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62"
+   }
+  },
+  "chunking": {
+   "max_text_tokens": 3000,
+   "overlap_tokens": 200
+  },
+  "requests": 117,
+  "requests_b06": 117,
+  "chunks_per_article": {
+   "mean": 1.017,
+   "max": 2,
+   "histogram": {
+    "1": 113,
+    "2": 2
+   }
+  },
+  "prompt_tokens": {
+   "max": 5186,
+   "median": 3337,
+   "total": 403625
+  },
+  "limit_prompt_tokens": 6592,
+  "n_ctx": 8192,
+  "max_output_tokens": 1536,
+  "requests_over_budget": 0,
+  "text_truncated": false,
+  "coverage_checked": "plan_article asserts full coverage of clean_content for every article",
+  "pass1_events": 95,
+  "pass1_articles": 115
+ },
+ "B08": {
+  "experiment_id": "B08",
+  "split": "dev",
+  "articles": 115,
+  "adapter": {
+   "path": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter",
+   "source_run": "B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full",
+   "variant": "refit",
+   "sha256": {
+    "adapter_model.safetensors": "f408c2fa7b662fe4f13cd92fa15121d157466d0a7bf1c93aabb01c50687555a2",
+    "adapter_config.json": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62"
+   }
+  },
+  "chunking": {
+   "max_text_tokens": 1024,
+   "overlap_tokens": 200
+  },
+  "requests": 203,
+  "requests_b06": 117,
+  "chunks_per_article": {
+   "mean": 1.765,
+   "max": 5,
+   "histogram": {
+    "1": 50,
+    "2": 47,
+    "3": 14,
+    "4": 3,
+    "5": 1
+   }
+  },
+  "prompt_tokens": {
+   "max": 3079,
+   "median": 2951,
+   "total": 574436
+  },
+  "limit_prompt_tokens": 6592,
+  "n_ctx": 8192,
+  "max_output_tokens": 1536,
+  "requests_over_budget": 0,
+  "text_truncated": false,
+  "coverage_checked": "plan_article asserts full coverage of clean_content for every article"
+ }
+}

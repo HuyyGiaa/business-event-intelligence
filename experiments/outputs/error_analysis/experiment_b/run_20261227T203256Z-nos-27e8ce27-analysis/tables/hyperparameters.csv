@@ -1,0 +1,10 @@
+experiment_id,approach,model,decoding,temperature,top_p,top_k,presence_penalty,max_tokens,sampling_seed,quantization,epochs_max,patience,lr,weight_decay,warmup_ratio,grad_accum,batch_tokens,training_seed,selection,window,max_new_tokens,num_beams,added_token_ids
+B00,"Qwen3-4B zero-shot, Phase 3.18 B0 run reused",Qwen/Qwen3-4B,"sampling (vLLM, constrained JSON)",0.7,0.8,20.0,1.5,1536.0,318.0,,,,,,,,,,,,,,
+B01,"Qwen3-4B zero-shot, temperature 0.2",Qwen/Qwen3-4B,"sampling (vLLM, constrained JSON)",0.2,0.8,20.0,0.0,1536.0,318.0,,,,,,,,,,,,,,
+B02,"Qwen3-4B, 3 fixed Train demonstrations",Qwen/Qwen3-4B,"sampling (vLLM, constrained JSON)",0.2,0.8,20.0,0.0,1536.0,318.0,,,,,,,,,,,,,,
+B03,"Qwen3-4B, 3 retrieved Train demonstrations (E5)",Qwen/Qwen3-4B,"sampling (vLLM, constrained JSON)",0.2,0.8,20.0,0.0,1536.0,318.0,,,,,,,,,,,,,,
+B04,Qwen3-4B zero-shot + A06 COMPANY candidates,Qwen/Qwen3-4B,"sampling (vLLM, constrained JSON)",0.2,0.8,20.0,0.0,1536.0,318.0,,,,,,,,,,,,,,
+B07,"Qwen3-4B, pass 1 evidence, pass 2 events",Qwen/Qwen3-4B,"sampling (vLLM, constrained JSON)",0.2,0.8,20.0,0.0,1536.0,318.0,,,,,,,,,,,,,,
+B05,"ViT5-base full fine-tuning, D2 tokenizer (new rows)",VietAI/vit5-base,,,,,,,,,30.0,4.0,0.0001,0.01,0.05,4.0,16384.0,2.0,val_loss,4096.0,1536.0,1.0,new_rows
+B05R,B05 with sentinel ids for added characters (post-hoc),VietAI/vit5-base,,,,,,,,,30.0,4.0,0.0001,0.01,0.05,4.0,16384.0,2.0,val_loss,4096.0,1536.0,1.0,sentinel
+B06,Qwen3-4B QLoRA SFT,Qwen/Qwen3-4B,,,,,,,,nf4,12.0,3.0,0.0001,0.0,0.05,16.0,,2.0,val_loss,,,,

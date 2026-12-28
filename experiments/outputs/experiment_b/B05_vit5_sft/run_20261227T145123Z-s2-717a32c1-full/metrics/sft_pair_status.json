@@ -1,0 +1,11 @@
+{
+  "experiment_id": "B05",
+  "refit_completed": true,
+  "refit_planned": true,
+  "refit_reason": "allowed",
+  "rule": "official = refit for both B05 and B06 if both refits completed, else inner-train for both",
+  "variants_with_dev_predictions": [
+    "inner",
+    "refit"
+  ]
+}

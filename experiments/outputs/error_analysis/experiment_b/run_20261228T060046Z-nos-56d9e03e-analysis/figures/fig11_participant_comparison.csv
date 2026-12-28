@@ -1,0 +1,10 @@
+experiment_id,matched_f1,e2e_f1,family
+B00,0.5594,0.1739,baseline
+B01,0.5286,0.162,prompting
+B02,0.6099,0.1456,prompting
+B03,0.6259,0.1807,prompting
+B04,0.5839,0.1475,prompting
+B07,0.6298,0.1409,prompting
+B05,0.0,0.0,sft
+B05R,0.2456,0.0628,repair
+B06,0.6667,0.3629,sft

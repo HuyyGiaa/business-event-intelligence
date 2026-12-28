@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "9a95dac76d6b758755a1bb9b94173d10909b0ab2daa389f7bf38b5414bcfa373",
+    "source": "experiments/experiment_b/configs/b01_zero_shot_low_temp.toml"
+  },
+  "baseline_overrides": {
+    "generation": {
+      "presence_penalty": 0.0,
+      "temperature": 0.2
+    }
+  },
+  "data": {
+    "eval_splits": [
+      "inner_val",
+      "dev"
+    ]
+  },
+  "experiment": {
+    "approach": "prompting (no training)",
+    "architecture": "Qwen3-4B BF16, vLLM, non-thinking, B0 chunk plan",
+    "display_name": "Qwen3-4B zero-shot, low temperature",
+    "id": "B01",
+    "name": "zero_shot_low_temp",
+    "parent": "B00",
+    "research_question": "Parent configuration of the prompting comparisons (decoding change vs B00)"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "requires_gpu": true
+  },
+  "inference": {
+    "backend": "vllm",
+    "engine": "vllm 0.35.0, BF16, constrained JSON (baseline backend)",
+    "seed": 318
+  },
+  "method": {
+    "kind": "prompting",
+    "variant": "zero_shot"
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

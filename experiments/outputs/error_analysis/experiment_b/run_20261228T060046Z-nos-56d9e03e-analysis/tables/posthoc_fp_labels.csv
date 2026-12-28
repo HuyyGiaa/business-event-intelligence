@@ -1,0 +1,4 @@
+experiment_id,in_base,duplicate,evidence_mismatch,spurious,wrong_type
+B08,False,2,6,16,3
+B08,True,0,5,7,9
+B09,True,0,11,10,11

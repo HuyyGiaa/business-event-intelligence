@@ -1,0 +1,67 @@
+{
+  "dev": {
+    "B05": {
+      "article_any_failure_rate": 1.0,
+      "article_failure_rate": 1.0,
+      "event_count_mae": 1.3826,
+      "event_detection_micro_f1": 0.0,
+      "event_detection_micro_precision": 0.0,
+      "event_detection_micro_recall": 0.0,
+      "evidence_tokens_on_detection_matches_f1": 0.0,
+      "evidence_tokens_on_detection_matches_precision": 0.0,
+      "evidence_tokens_on_detection_matches_recall": 0.0,
+      "exact_verbatim_grounding_rate": null,
+      "matched_event_type_accuracy": null,
+      "participants_end_to_end_f1": 0.0,
+      "participants_end_to_end_precision": 0.0,
+      "participants_end_to_end_recall": 0.0,
+      "participants_on_detection_matches_f1": 0.0,
+      "participants_on_detection_matches_precision": 0.0,
+      "participants_on_detection_matches_recall": 0.0,
+      "recall_articles_with_2_events": 0.0,
+      "recall_articles_with_3plus_events": 0.0,
+      "typed_event_macro_f1": 0.0,
+      "typed_event_micro_f1": 0.0,
+      "typed_event_micro_precision": 0.0,
+      "typed_event_micro_recall": 0.0,
+      "typed_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "ungrounded_evidence_rate": null,
+      "zero_event_false_positive_rate": 0.0
+    },
+    "B06": {
+      "article_any_failure_rate": 0.0,
+      "article_failure_rate": 0.0,
+      "event_count_mae": 0.6783,
+      "event_detection_micro_f1": 0.5827,
+      "event_detection_micro_precision": 0.7789,
+      "event_detection_micro_recall": 0.4654,
+      "evidence_tokens_on_detection_matches_f1": 0.752,
+      "evidence_tokens_on_detection_matches_precision": 0.8409,
+      "evidence_tokens_on_detection_matches_recall": 0.6801,
+      "exact_verbatim_grounding_rate": 0.9804,
+      "matched_event_type_accuracy": 0.8514,
+      "participants_end_to_end_f1": 0.3629,
+      "participants_end_to_end_precision": 0.4688,
+      "participants_end_to_end_recall": 0.2961,
+      "participants_on_detection_matches_f1": 0.6667,
+      "participants_on_detection_matches_precision": 0.7013,
+      "participants_on_detection_matches_recall": 0.6353,
+      "recall_articles_with_2_events": 0.25,
+      "recall_articles_with_3plus_events": 0.3385,
+      "typed_event_macro_f1": 0.5312,
+      "typed_event_micro_f1": 0.4961,
+      "typed_event_micro_precision": 0.6632,
+      "typed_event_micro_recall": 0.3962,
+      "typed_f1_ci95": [
+        0.3896,
+        0.5973
+      ],
+      "ungrounded_evidence_rate": 0.0098,
+      "zero_event_false_positive_rate": 0.1
+    }
+  },
+  "official_variant": "refit"
+}

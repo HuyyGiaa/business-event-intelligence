@@ -1,0 +1,4 @@
+experiment,question,comparison,recovered_fn,lost_tp,new_fp,delta_typed_f1,verdict
+BX01,Verifier thêm ứng viên B03 có tăng recall của B06 mà giữ precision?,BX01 − B06,12,0,28.0,0.0124,"chưa đủ bằng chứng (F1 tăng, CI còn chứa 0)"
+BX02,Prompt theo từng loại có cải thiện B06 (chính thức)?,BX02 − B06,39,8,47.0,0.1046,"ủng hộ (F1 tăng, CI không chứa 0)"
+BX02,So với adapter cùng dữ liệu train (B06 inner)?,BX02 − B06I,45,2,,0.186,"ủng hộ (F1 tăng, CI không chứa 0)"

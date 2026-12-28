@@ -1,0 +1,47 @@
+{
+  "config_sha256": "77b51023f099256a1e7b11549d90a8da2a946913b7838722f1a6b4ec118a2c27",
+  "dev": {
+    "article_any_failure_rate": 0.0,
+    "article_failure_rate": 0.0,
+    "event_count_mae": 1.2522,
+    "event_detection_micro_f1": 0.3312,
+    "event_detection_micro_precision": 0.3292,
+    "event_detection_micro_recall": 0.3333,
+    "evidence_tokens_on_detection_matches_f1": 0.6805,
+    "evidence_tokens_on_detection_matches_precision": 0.7054,
+    "evidence_tokens_on_detection_matches_recall": 0.6574,
+    "exact_verbatim_grounding_rate": 0.8543,
+    "matched_event_type_accuracy": 0.7358,
+    "participants_end_to_end_f1": 0.1739,
+    "participants_end_to_end_precision": 0.1647,
+    "participants_end_to_end_recall": 0.1842,
+    "participants_on_detection_matches_f1": 0.5594,
+    "participants_on_detection_matches_precision": 0.5,
+    "participants_on_detection_matches_recall": 0.6349,
+    "recall_articles_with_2_events": 0.2188,
+    "recall_articles_with_3plus_events": 0.1692,
+    "typed_event_macro_f1": 0.2871,
+    "typed_event_micro_f1": 0.25,
+    "typed_event_micro_precision": 0.2484,
+    "typed_event_micro_recall": 0.2516,
+    "typed_f1_ci95": [
+      0.1867,
+      0.3155
+    ],
+    "ungrounded_evidence_rate": 0.0754,
+    "zero_event_false_positive_rate": 0.55
+  },
+  "experiment_id": "B00",
+  "kind": "import",
+  "note": "Phase 3.18 B0 run reused unchanged (no Dev inference repeated); no inner-val run exists for B00",
+  "source": "data/phase3/initial_baseline/dev_vllm_bf16",
+  "source_checksums_ok": true,
+  "source_files_sha256": {
+    "b0_article_metrics.jsonl": "e212ef6f3244465229f3a1b8e4a3df17f23c42a2f1b267855d179eb114460edf",
+    "b0_error_records.jsonl": "1e276a10e4f654b61a3e9e9880bd560d86a141f2af84bab4e9059a5c4c8e652d",
+    "b0_metrics.json": "8673c0c3e591e39b0bc032a91a1bfc55c755aa5fefa4985bbe5b4e3fbd052fe3",
+    "b0_predictions.jsonl": "b9868fd353193c93f6cb7d94eda8e5910ca2adec987c9920b1ad822faf5ecc93",
+    "b0_raw_outputs.jsonl": "e50dac634f5584b8651595fd0b06f746b02dcd1d8ee6bc36790f7a70dd939033"
+  },
+  "split": "dev"
+}

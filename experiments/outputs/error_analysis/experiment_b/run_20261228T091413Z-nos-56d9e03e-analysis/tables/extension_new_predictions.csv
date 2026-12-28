@@ -1,0 +1,3 @@
+experiment_id,predicted,shared_with_b06,new_vs_b06,new_tp,new_fp,shared_fp
+BX01,136,95,41,13,28,33
+BX02,154,69,85,38,47,13

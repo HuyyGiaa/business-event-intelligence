@@ -1,0 +1,49 @@
+grouping,group,experiment_id,support,tp,recall
+event_count_bin,>=3,B06,65,22,0.3385
+event_count_bin,"[1,2)",B06,62,33,0.5323
+event_count_bin,"[2,3)",B06,32,8,0.25
+event_count_bin,>=3,B06I,65,20,0.3077
+event_count_bin,"[1,2)",B06I,62,23,0.371
+event_count_bin,"[2,3)",B06I,32,8,0.25
+event_count_bin,>=3,BX01,65,24,0.3692
+event_count_bin,"[1,2)",BX01,62,40,0.6452
+event_count_bin,"[2,3)",BX01,32,11,0.3438
+event_count_bin,>=3,BX02,65,33,0.5077
+event_count_bin,"[1,2)",BX02,62,44,0.7097
+event_count_bin,"[2,3)",BX02,32,17,0.5312
+length_bin,<3021,B06,64,29,0.4531
+length_bin,>=4736,B06,43,12,0.2791
+length_bin,"[3021,4736)",B06,52,22,0.4231
+length_bin,<3021,B06I,64,23,0.3594
+length_bin,>=4736,B06I,43,11,0.2558
+length_bin,"[3021,4736)",B06I,52,17,0.3269
+length_bin,<3021,BX01,64,34,0.5312
+length_bin,>=4736,BX01,43,16,0.3721
+length_bin,"[3021,4736)",BX01,52,25,0.4808
+length_bin,<3021,BX02,64,40,0.625
+length_bin,>=4736,BX02,43,24,0.5581
+length_bin,"[3021,4736)",BX02,52,30,0.5769
+position,end,B06,31,7,0.2258
+position,middle,B06,32,8,0.25
+position,start,B06,95,47,0.4947
+position,title,B06,1,1,1.0
+position,end,B06I,31,6,0.1935
+position,middle,B06I,32,7,0.2188
+position,start,B06I,95,37,0.3895
+position,title,B06I,1,1,1.0
+position,end,BX01,31,9,0.2903
+position,middle,BX01,32,11,0.3438
+position,start,BX01,95,54,0.5684
+position,title,BX01,1,1,1.0
+position,end,BX02,31,16,0.5161
+position,middle,BX02,32,15,0.4688
+position,start,BX02,95,62,0.6526
+position,title,BX02,1,1,1.0
+event_role,first event,B06,95,46,0.4842
+event_role,second or later,B06,64,17,0.2656
+event_role,first event,B06I,95,35,0.3684
+event_role,second or later,B06I,64,16,0.25
+event_role,first event,BX01,95,55,0.5789
+event_role,second or later,BX01,64,20,0.3125
+event_role,first event,BX02,95,68,0.7158
+event_role,second or later,BX02,64,26,0.4062

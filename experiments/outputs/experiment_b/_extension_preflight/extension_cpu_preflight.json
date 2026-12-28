@@ -1,0 +1,296 @@
+{
+ "BX01": {
+  "inputs": {
+   "b06_refit_dev": {
+    "path": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl",
+    "sha256": "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e"
+   },
+   "b03_dev": {
+    "path": "experiments/outputs/experiment_b/B03_fewshot_retrieval/run_20261227T150646Z-s318-e23f4362-full/predictions/dev_predictions.jsonl",
+    "sha256": "36b1d8edf0860a927ca5092daf9c8ec805216c305643b92a0dfbcff0af8fdadf"
+   }
+  },
+  "b03_candidates": 163,
+  "b06_events": 95,
+  "filter_reasons": {
+   "duplicate_of_b06": 35,
+   "new_grounded_candidate": 64,
+   "evidence_not_verbatim": 64
+  },
+  "schema_valid": 163,
+  "evidence_valid": 99,
+  "duplicates_of_b06": 35,
+  "to_verifier": 64,
+  "articles_with_candidates": 51,
+  "diagnostic": {
+   "note": "reads the Dev labels; diagnostic only, never an input of BX01",
+   "candidates_typed_tp_in_union": 15,
+   "candidates_fp_in_union": 49,
+   "b06_fn": 96,
+   "b06_fn_recoverable": 14,
+   "naive_union": {
+    "typed_event_micro_precision": 0.4843,
+    "typed_event_micro_recall": 0.4843,
+    "typed_event_micro_f1": 0.4843,
+    "event_detection_micro_precision": 0.5975,
+    "event_detection_micro_recall": 0.5975,
+    "event_detection_micro_f1": 0.5975,
+    "participants_end_to_end_precision": 0.3292,
+    "participants_end_to_end_recall": 0.3487,
+    "participants_end_to_end_f1": 0.3387,
+    "participants_on_detection_matches_precision": 0.6731,
+    "participants_on_detection_matches_recall": 0.6731,
+    "participants_on_detection_matches_f1": 0.6731,
+    "evidence_tokens_on_detection_matches_precision": 0.7706,
+    "evidence_tokens_on_detection_matches_recall": 0.6849,
+    "evidence_tokens_on_detection_matches_f1": 0.7252,
+    "typed_event_macro_f1": 0.4962,
+    "matched_event_type_accuracy": 0.8105,
+    "event_count_mae": 0.7304,
+    "zero_event_false_positive_rate": 0.35,
+    "exact_verbatim_grounding_rate": 0.983,
+    "ungrounded_evidence_rate": 0.0057,
+    "article_failure_rate": 0.0,
+    "article_any_failure_rate": 0.0,
+    "recall_articles_with_2_events": 0.3438,
+    "recall_articles_with_3plus_events": 0.3692,
+    "typed_f1_ci95": [
+     0.4,
+     0.5669
+    ]
+   },
+   "oracle_upper_bound": {
+    "typed_event_micro_precision": 0.7,
+    "typed_event_micro_recall": 0.4843,
+    "typed_event_micro_f1": 0.5725,
+    "event_detection_micro_precision": 0.8,
+    "event_detection_micro_recall": 0.5535,
+    "event_detection_micro_f1": 0.6543,
+    "participants_end_to_end_precision": 0.469,
+    "participants_end_to_end_recall": 0.3487,
+    "participants_end_to_end_f1": 0.4,
+    "participants_on_detection_matches_precision": 0.6667,
+    "participants_on_detection_matches_recall": 0.6526,
+    "participants_on_detection_matches_f1": 0.6596,
+    "evidence_tokens_on_detection_matches_precision": 0.771,
+    "evidence_tokens_on_detection_matches_recall": 0.6942,
+    "evidence_tokens_on_detection_matches_f1": 0.7306,
+    "typed_event_macro_f1": 0.604,
+    "matched_event_type_accuracy": 0.875,
+    "event_count_mae": 0.6174,
+    "zero_event_false_positive_rate": 0.1,
+    "exact_verbatim_grounding_rate": 0.9837,
+    "ungrounded_evidence_rate": 0.0081,
+    "article_failure_rate": 0.0,
+    "article_any_failure_rate": 0.0,
+    "recall_articles_with_2_events": 0.3438,
+    "recall_articles_with_3plus_events": 0.3692,
+    "typed_f1_ci95": [
+     0.4803,
+     0.6591
+    ]
+   },
+   "b06_refit": {
+    "typed_event_micro_precision": 0.6632,
+    "typed_event_micro_recall": 0.3962,
+    "typed_event_micro_f1": 0.4961,
+    "event_detection_micro_precision": 0.7789,
+    "event_detection_micro_recall": 0.4654,
+    "event_detection_micro_f1": 0.5827,
+    "participants_end_to_end_precision": 0.4688,
+    "participants_end_to_end_recall": 0.2961,
+    "participants_end_to_end_f1": 0.3629,
+    "participants_on_detection_matches_precision": 0.7013,
+    "participants_on_detection_matches_recall": 0.6353,
+    "participants_on_detection_matches_f1": 0.6667,
+    "evidence_tokens_on_detection_matches_precision": 0.8409,
+    "evidence_tokens_on_detection_matches_recall": 0.6801,
+    "evidence_tokens_on_detection_matches_f1": 0.752,
+    "typed_event_macro_f1": 0.5312,
+    "matched_event_type_accuracy": 0.8514,
+    "event_count_mae": 0.6783,
+    "zero_event_false_positive_rate": 0.1,
+    "exact_verbatim_grounding_rate": 0.9804,
+    "ungrounded_evidence_rate": 0.0098,
+    "article_failure_rate": 0.0,
+    "article_any_failure_rate": 0.0,
+    "recall_articles_with_2_events": 0.25,
+    "recall_articles_with_3plus_events": 0.3385,
+    "typed_f1_ci95": [
+     0.3896,
+     0.5973
+    ]
+   }
+  },
+  "verifier_requests": 64,
+  "verifier_prompt_tokens": {
+   "max": 4992,
+   "median": 3480,
+   "total": 222852
+  },
+  "limit_prompt_tokens": 16112,
+  "requests_over_budget": 0,
+  "temperature": 0.0
+ },
+ "BX02": {
+  "inner_train": {
+   "examples": 1173,
+   "articles": 736,
+   "negative_rate": 0.1,
+   "negative_seed": 2,
+   "positive_pairs": 794,
+   "negative_pairs_total": 3646,
+   "negative_pairs_kept": 379,
+   "per_type": {
+    "earnings": {
+     "positive": 51,
+     "negative_kept": 80,
+     "events": 103,
+     "multi_event_pairs": 11
+    },
+    "business_deal": {
+     "positive": 109,
+     "negative_kept": 59,
+     "events": 185,
+     "multi_event_pairs": 29
+    },
+    "legal_regulatory": {
+     "positive": 173,
+     "negative_kept": 62,
+     "events": 197,
+     "multi_event_pairs": 20
+    },
+    "product_operations": {
+     "positive": 150,
+     "negative_kept": 50,
+     "events": 192,
+     "multi_event_pairs": 29
+    },
+    "corporate_change": {
+     "positive": 39,
+     "negative_kept": 72,
+     "events": 51,
+     "multi_event_pairs": 8
+    },
+    "other": {
+     "positive": 272,
+     "negative_kept": 56,
+     "events": 316,
+     "multi_event_pairs": 29
+    }
+   },
+   "sequence_tokens": {
+    "n": 1173,
+    "min": 2441,
+    "p50": 3403,
+    "p95": 4438,
+    "max": 5685,
+    "total": 4084939
+   },
+   "answer_tokens": {
+    "n": 1173,
+    "min": 6,
+    "p50": 74,
+    "p95": 206,
+    "max": 1045,
+    "total": 95941
+   },
+   "chunk_targets": {
+    "events": 1044,
+    "events_split_over_chunks": 0,
+    "events_dropped_unplaceable": 0,
+    "excerpts_dropped_unplaceable": 0,
+    "chunks_with_empty_target": 6
+   }
+  },
+  "inner_val": {
+   "examples": 302,
+   "articles": 184,
+   "negative_rate": 0.1,
+   "negative_seed": 2,
+   "positive_pairs": 204,
+   "negative_pairs_total": 912,
+   "negative_pairs_kept": 98,
+   "per_type": {
+    "earnings": {
+     "positive": 16,
+     "negative_kept": 19,
+     "events": 26,
+     "multi_event_pairs": 4
+    },
+    "business_deal": {
+     "positive": 27,
+     "negative_kept": 18,
+     "events": 45,
+     "multi_event_pairs": 11
+    },
+    "legal_regulatory": {
+     "positive": 42,
+     "negative_kept": 16,
+     "events": 49,
+     "multi_event_pairs": 6
+    },
+    "product_operations": {
+     "positive": 37,
+     "negative_kept": 12,
+     "events": 47,
+     "multi_event_pairs": 7
+    },
+    "corporate_change": {
+     "positive": 11,
+     "negative_kept": 18,
+     "events": 13,
+     "multi_event_pairs": 2
+    },
+    "other": {
+     "positive": 71,
+     "negative_kept": 15,
+     "events": 77,
+     "multi_event_pairs": 6
+    }
+   },
+   "sequence_tokens": {
+    "n": 302,
+    "min": 2554,
+    "p50": 3389,
+    "p95": 4769,
+    "max": 5246,
+    "total": 1058893
+   },
+   "answer_tokens": {
+    "n": 302,
+    "min": 6,
+    "p50": 80,
+    "p95": 194,
+    "max": 452,
+    "total": 23989
+   },
+   "chunk_targets": {
+    "events": 257,
+    "events_split_over_chunks": 0,
+    "events_dropped_unplaceable": 0,
+    "excerpts_dropped_unplaceable": 0,
+    "chunks_with_empty_target": 2
+   }
+  },
+  "optimizer_steps_per_epoch": 74,
+  "max_epochs": 2,
+  "estimate": {
+   "basis": "B06 inner run on an RTX 4090: 0.456 ms per training token, about 0.152 ms per validation token",
+   "epoch_seconds": 2024,
+   "initial_val_seconds": 161,
+   "training_seconds_worst_case": 4208,
+   "all_negatives_epoch_seconds_reference": null
+  },
+  "dev_requests": 702,
+  "dev_requests_per_type": 117,
+  "dev_prompt_tokens": {
+   "max": 5205,
+   "median": 3299,
+   "total": 2417556
+  },
+  "limit_prompt_tokens": 6592,
+  "requests_over_budget": 0,
+  "vram_reference": "B06 inner: peak 15.8 GiB allocated / 19.4 GiB reserved at 5,520-token sequences (same model, LoRA, batch 1)"
+ }
+}

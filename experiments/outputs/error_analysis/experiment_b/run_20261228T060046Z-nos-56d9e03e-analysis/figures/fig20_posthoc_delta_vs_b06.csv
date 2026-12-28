@@ -1,0 +1,3 @@
+experiment_id,family,difference,ci_lo,ci_hi
+B08 − B06,posthoc,-0.0525,-0.0978,-0.0106
+B09 − B06 (trùng hệt B06),posthoc,0.0,0.0,0.0

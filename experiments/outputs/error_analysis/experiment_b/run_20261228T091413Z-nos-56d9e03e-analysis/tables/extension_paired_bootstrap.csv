@@ -1,0 +1,9 @@
+comparison,metric,difference,ci_lo,ci_hi,share_le_0,units,verdict
+BX01 − B06,typed F1,0.0124,-0.0247,0.0566,0.2535,103,chưa tách khỏi 0
+BX01 − B06,detection F1,0.0275,-0.0134,0.0761,0.0915,103,chưa tách khỏi 0
+BX02 − B06,typed F1,0.1046,0.0117,0.1984,0.012,103,khác (CI không chứa 0)
+BX02 − B06,detection F1,0.0563,-0.0319,0.1467,0.1035,103,chưa tách khỏi 0
+BX02 − B06I,typed F1,0.186,0.0998,0.28,0.0,103,khác (CI không chứa 0)
+BX02 − B06I,detection F1,0.143,0.0603,0.2337,0.0,103,khác (CI không chứa 0)
+BX02 − BX01,typed F1,0.0922,0.0014,0.1787,0.0225,103,khác (CI không chứa 0)
+BX02 − BX01,detection F1,0.0288,-0.0637,0.1181,0.2885,103,chưa tách khỏi 0

@@ -1,0 +1,309 @@
+{
+  "artifact_verification": {
+    "inner": {
+      "passed": true,
+      "report": "experiments/model_artifacts/experiment_b/B05R_vit5_sft_repair/20261227T192308Z-s2-f2dfcea8-full__inner/verification/reload_cuda_20261227T194337.json"
+    },
+    "refit": {
+      "passed": true,
+      "report": "experiments/model_artifacts/experiment_b/B05R_vit5_sft_repair/20261227T192308Z-s2-f2dfcea8-full__refit/verification/reload_cuda_20261227T194400.json"
+    }
+  },
+  "budget_guard": [
+    {
+      "allowed": true,
+      "at": 1798399409.0,
+      "deadline_in_s": 9091.0,
+      "epoch": 1,
+      "expected_epoch_s": 900.0,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399464.4,
+      "deadline_in_s": 9035.6,
+      "epoch": 2,
+      "expected_epoch_s": 51.8,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399521.0,
+      "deadline_in_s": 8979.0,
+      "epoch": 3,
+      "expected_epoch_s": 52.3,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399577.7,
+      "deadline_in_s": 8922.3,
+      "epoch": 4,
+      "expected_epoch_s": 52.3,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399634.0,
+      "deadline_in_s": 8866.0,
+      "epoch": 5,
+      "expected_epoch_s": 52.3,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399690.9,
+      "deadline_in_s": 8809.1,
+      "epoch": 6,
+      "expected_epoch_s": 52.5,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399744.7,
+      "deadline_in_s": 8755.3,
+      "epoch": 7,
+      "expected_epoch_s": 52.5,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399799.5,
+      "deadline_in_s": 8700.5,
+      "epoch": 8,
+      "expected_epoch_s": 52.7,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399853.9,
+      "deadline_in_s": 8646.1,
+      "epoch": 9,
+      "expected_epoch_s": 52.7,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399912.3,
+      "deadline_in_s": 8587.7,
+      "epoch": 0,
+      "expected_epoch_s": 329.2,
+      "phase": "refit_plan",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399914.5,
+      "deadline_in_s": 8585.5,
+      "epoch": 1,
+      "expected_epoch_s": 900.0,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798399977.9,
+      "deadline_in_s": 8522.1,
+      "epoch": 2,
+      "expected_epoch_s": 60.3,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798400042.1,
+      "deadline_in_s": 8457.9,
+      "epoch": 3,
+      "expected_epoch_s": 60.3,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798400106.1,
+      "deadline_in_s": 8393.9,
+      "epoch": 4,
+      "expected_epoch_s": 60.3,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    },
+    {
+      "allowed": true,
+      "at": 1798400169.5,
+      "deadline_in_s": 8330.5,
+      "epoch": 5,
+      "expected_epoch_s": 60.3,
+      "phase": "refit",
+      "reason": "allowed",
+      "tail_s": 3600.0
+    }
+  ],
+  "display_name": "ViT5-base full SFT, sentinel ids for added characters (post-hoc repair)",
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "B05R",
+  "experiment_name": "vit5_sft_repair",
+  "export": {
+    "inner": {
+      "dir": "experiments/model_artifacts/experiment_b/B05R_vit5_sft_repair/20261227T192308Z-s2-f2dfcea8-full__inner",
+      "sha256sums": "13590fcbcadb310bfab26e32a427b26b8c31c39688d411e758b6fddf20e45dd6",
+      "weights_sha256": "c3bff54eb85e910e7cff37fbe529b700410cbaf2dc5798a288b06e91478c85f3"
+    },
+    "refit": {
+      "dir": "experiments/model_artifacts/experiment_b/B05R_vit5_sft_repair/20261227T192308Z-s2-f2dfcea8-full__refit",
+      "sha256sums": "9df02261b15938f555e45c599c0785ff04a8fafd745ca9ced2cb1e6d993bbb3d",
+      "weights_sha256": "ff283c88a362414b70ff41db9d86598527a751a79e59ba8b14eafa5caefe728b"
+    }
+  },
+  "fallback_used": false,
+  "inner_val_diagnostic_metrics": {
+    "article_any_failure_rate": 0.0326,
+    "article_failure_rate": 0.0326,
+    "event_count_mae": 0.7337,
+    "event_detection_micro_f1": 0.3712,
+    "event_detection_micro_precision": 0.4598,
+    "event_detection_micro_recall": 0.3113,
+    "evidence_tokens_on_detection_matches_f1": 0.8027,
+    "evidence_tokens_on_detection_matches_precision": 0.8938,
+    "evidence_tokens_on_detection_matches_recall": 0.7285,
+    "exact_verbatim_grounding_rate": 0.8103,
+    "matched_event_type_accuracy": 0.8,
+    "participants_end_to_end_f1": 0.1114,
+    "participants_end_to_end_precision": 0.2088,
+    "participants_end_to_end_recall": 0.076,
+    "participants_on_detection_matches_f1": 0.4144,
+    "participants_on_detection_matches_precision": 0.5111,
+    "participants_on_detection_matches_recall": 0.3485,
+    "recall_articles_with_2_events": 0.2143,
+    "recall_articles_with_3plus_events": 0.0404,
+    "typed_event_macro_f1": 0.2143,
+    "typed_event_micro_f1": 0.297,
+    "typed_event_micro_precision": 0.3678,
+    "typed_event_micro_recall": 0.249,
+    "typed_f1_ci95": [
+      0.2379,
+      0.3623
+    ],
+    "ungrounded_evidence_rate": 0.1437,
+    "zero_event_false_positive_rate": 0.7742
+  },
+  "input": {
+    "batch_tokens": 16384,
+    "estimated_epoch_minutes": 0.66,
+    "grad_accum": 4,
+    "overlap": null,
+    "window": 4096
+  },
+  "pair_status": {
+    "experiment_id": "B05R",
+    "refit_completed": true,
+    "refit_planned": true,
+    "refit_reason": "allowed",
+    "rule": "official = refit for both B05 and B06 if both refits completed, else inner-train for both",
+    "variants_with_dev_predictions": [
+      "inner",
+      "refit"
+    ]
+  },
+  "profile": "full",
+  "reference_note": "scores measure agreement with LLM-generated reference annotations (not human gold)",
+  "refit": {
+    "best_epoch": 5,
+    "epochs": 5,
+    "estimated_refit_seconds": 313.5,
+    "inner_completed": true,
+    "reason": "allowed",
+    "refit": true
+  },
+  "run_id": "20261227T192308Z-s2-f2dfcea8-full",
+  "status": "completed",
+  "training_cost_usd": 0.0938,
+  "training_inner": {
+    "best_epoch": 5,
+    "best_score": -0.16075171347508171,
+    "completed": true,
+    "early_stopping": {
+      "bad_epochs": 4,
+      "patience": 4,
+      "stopped_early": true
+    },
+    "epoch_seconds": [
+      49.333,
+      49.774,
+      49.673,
+      49.418,
+      50.028,
+      49.081,
+      50.163,
+      49.683,
+      49.409
+    ],
+    "epochs_planned": 30,
+    "epochs_run": 9,
+    "global_steps": 171,
+    "mode": "inner",
+    "peak_gpu_allocated_gib": 9.53,
+    "peak_gpu_reserved_gib": 19.068,
+    "phase": "inner",
+    "resumed": false,
+    "selection_metric": "negative_inner_val_loss",
+    "steps_per_epoch": 19,
+    "stopped_by_budget": null,
+    "total_parameters": 225950976,
+    "trainable_parameters": 225950976,
+    "training_seconds_measured": 446.561
+  },
+  "training_refit": {
+    "best_epoch": 5,
+    "best_score": 5.0,
+    "completed": true,
+    "early_stopping": {
+      "bad_epochs": 0,
+      "patience": 4,
+      "stopped_early": false
+    },
+    "epoch_seconds": [
+      57.442,
+      57.373,
+      57.241,
+      56.802,
+      56.949
+    ],
+    "epochs_planned": 5,
+    "epochs_run": 5,
+    "global_steps": 116,
+    "mode": "refit",
+    "peak_gpu_allocated_gib": 10.952,
+    "peak_gpu_reserved_gib": 21.492,
+    "phase": "refit",
+    "resumed": false,
+    "selection_metric": "last_epoch",
+    "steps_per_epoch": 24,
+    "stopped_by_budget": null,
+    "total_parameters": 225950976,
+    "trainable_parameters": 225950976,
+    "training_seconds_measured": 285.807
+  }
+}

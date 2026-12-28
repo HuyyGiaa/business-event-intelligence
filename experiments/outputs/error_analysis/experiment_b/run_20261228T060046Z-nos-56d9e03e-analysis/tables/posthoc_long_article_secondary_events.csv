@@ -1,0 +1,4 @@
+experiment_id,support,tp,recall
+B06,14,1,0.0714
+B08,14,3,0.2143
+B09,14,1,0.0714

@@ -1,0 +1,37 @@
+{
+  "scope": "B08 + B09 post-hoc runs (one shared instance), 2026-12-28",
+  "approved_budget_usd": 0.40,
+  "instance": {
+    "contract_id": 68475985,
+    "offer_id": 65765530,
+    "gpu": "1x RTX 4090 (24 GB), driver CUDA 13.2",
+    "location": "Saskatchewan, CA",
+    "dph_total_usd": 0.401,
+    "inet_down_usd_per_gb": 0.0013,
+    "inet_up_usd_per_gb": 0.0026,
+    "disk_gb": 50,
+    "image": "vastai/base-image:cuda-13.2-mini-py312-2026-12-18",
+    "created_utc": "2026-12-28T05:34:50Z",
+    "destroyed_utc": "2026-12-28T05:44:50Z",
+    "after_destroy": "0 instances, 0 volumes (vastai show instances / volumes, 2026-12-28T05:45:04Z)"
+  },
+  "timeline_utc": {
+    "bundle_upload_and_gpu_check": "05:36:37-05:37:21",
+    "vllm_env_and_model_download": "05:37:21-05:39:59 (model 76 s)",
+    "B09_gpu_smoke": "05:40:13-05:41:22",
+    "B09_full": "05:41:22-05:42:01 (generation 15.9 s, engine load 20.2 s)",
+    "B08_gpu_smoke": "05:42:01-05:42:36",
+    "B08_full": "05:42:36-05:43:34 (generation 34.0 s, engine load 19.6 s)",
+    "fetch_verify_destroy": "05:43:34-05:44:50"
+  },
+  "vast_invoice_lines_usd": {
+    "gpu_hours": {"hours": 0.163, "amount": 0.063},
+    "storage": {"hours": 0.185, "amount": 0.003},
+    "host_download": {"gb": 11.8, "amount": 0.015},
+    "host_upload": {"gb": 0.195, "amount": 0.001},
+    "total": 0.082
+  },
+  "credit_usd": {"before": 1.1986, "after": 1.1170, "difference": 0.0816},
+  "allocation_after_run_usd": {"test_reserve": 0.65, "remaining_after_reserve": 0.467},
+  "checkpoints": "none created; the B06 refit adapter was uploaded inside the bundle and used in place (no copy kept)"
+}

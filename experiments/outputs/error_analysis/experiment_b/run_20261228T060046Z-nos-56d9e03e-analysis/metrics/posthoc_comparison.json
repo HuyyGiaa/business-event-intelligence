@@ -1,0 +1,425 @@
+{
+  "b08_by_n_chunks": [
+    {
+      "articles": 50,
+      "b06_fp": 16,
+      "b06_pred": 50,
+      "b06_tp": 34,
+      "b08_fp": 17,
+      "b08_pred": 51,
+      "b08_tp": 34,
+      "n_chunks": 1,
+      "reference_events": 76
+    },
+    {
+      "articles": 47,
+      "b06_fp": 9,
+      "b06_pred": 31,
+      "b06_tp": 22,
+      "b08_fp": 17,
+      "b08_pred": 35,
+      "b08_tp": 18,
+      "n_chunks": 2,
+      "reference_events": 63
+    },
+    {
+      "articles": 14,
+      "b06_fp": 6,
+      "b06_pred": 12,
+      "b06_tp": 6,
+      "b08_fp": 13,
+      "b08_pred": 19,
+      "b08_tp": 6,
+      "n_chunks": 3,
+      "reference_events": 17
+    },
+    {
+      "articles": 3,
+      "b06_fp": 1,
+      "b06_pred": 2,
+      "b06_tp": 1,
+      "b08_fp": 1,
+      "b08_pred": 2,
+      "b08_tp": 1,
+      "n_chunks": 4,
+      "reference_events": 2
+    },
+    {
+      "articles": 1,
+      "b06_fp": 0,
+      "b06_pred": 0,
+      "b06_tp": 0,
+      "b08_fp": 0,
+      "b08_pred": 0,
+      "b08_tp": 0,
+      "n_chunks": 5,
+      "reference_events": 1
+    }
+  ],
+  "b08_diagnostics": [
+    {
+      "item": "request (chunk)",
+      "value": "203"
+    },
+    {
+      "item": "B06 request",
+      "value": "117"
+    },
+    {
+      "item": "chunk mỗi bài (trung bình / tối đa)",
+      "value": "1.765 / 5"
+    },
+    {
+      "item": "bài nhiều chunk",
+      "value": "65"
+    },
+    {
+      "item": "request vượt context",
+      "value": "0"
+    },
+    {
+      "item": "finish_reason stop / length / error",
+      "value": "203/0/0"
+    },
+    {
+      "item": "merge: chunk_failures",
+      "value": "0"
+    },
+    {
+      "item": "merge: events_with_ungrounded_excerpts",
+      "value": "2"
+    },
+    {
+      "item": "merge: evidence_in_chunk_overlap",
+      "value": "11"
+    },
+    {
+      "item": "merge: folded",
+      "value": "1"
+    },
+    {
+      "item": "merge: kept",
+      "value": "107"
+    },
+    {
+      "item": "merge: kept_near_duplicate",
+      "value": "0"
+    },
+    {
+      "item": "merge: missing_from_merge",
+      "value": "0"
+    }
+  ],
+  "b09_diagnostics": [
+    {
+      "item": "request pass 2",
+      "value": "117"
+    },
+    {
+      "item": "request vượt context (bị bỏ qua, không cắt)",
+      "value": "0"
+    },
+    {
+      "item": "prompt dài nhất / giới hạn (token)",
+      "value": "5186 / 6592"
+    },
+    {
+      "item": "finish_reason stop / length / error",
+      "value": "117/0/0"
+    },
+    {
+      "item": "output đúng bằng {\"events\": []}",
+      "value": "117"
+    },
+    {
+      "item": "completion token (tổng / trung bình mỗi request)",
+      "value": "702 / 6.0"
+    },
+    {
+      "item": "candidate pass 2",
+      "value": "0"
+    },
+    {
+      "item": "sự kiện được thêm",
+      "value": "0"
+    },
+    {
+      "item": "sự kiện pass 1 (giữ nguyên)",
+      "value": "95"
+    }
+  ],
+  "conclusions": [
+    {
+      "delta_typed_f1": 0.0,
+      "experiment": "B09",
+      "lost_tp": 0,
+      "new_fp": 0,
+      "question": "Giải quyết lỗi missing event?",
+      "recovered_fn": 0,
+      "verdict": "không ủng hộ (không thay đổi prediction nào)"
+    },
+    {
+      "delta_typed_f1": -0.0525,
+      "experiment": "B08",
+      "lost_tp": 7,
+      "new_fp": 27,
+      "question": "Cải thiện sự kiện phụ trong bài dài?",
+      "recovered_fn": 3,
+      "verdict": "không ủng hộ (F1 giảm, CI không chứa 0)"
+    }
+  ],
+  "efficiency": [
+    {
+      "completion_tokens": NaN,
+      "dev_generation_seconds": 23.917,
+      "engine_load_seconds": NaN,
+      "experiment_id": "B06",
+      "prompt_tokens": NaN,
+      "requests": 117,
+      "seconds_per_article": 0.208
+    },
+    {
+      "completion_tokens": 9742.0,
+      "dev_generation_seconds": 34.034,
+      "engine_load_seconds": 19.628,
+      "experiment_id": "B08",
+      "prompt_tokens": 574436.0,
+      "requests": 203,
+      "seconds_per_article": 0.2959
+    },
+    {
+      "completion_tokens": 702.0,
+      "dev_generation_seconds": 15.884,
+      "engine_load_seconds": 20.204,
+      "experiment_id": "B09",
+      "prompt_tokens": 403625.0,
+      "requests": 117,
+      "seconds_per_article": 0.1381
+    }
+  ],
+  "gpu_cost": {
+    "allocation_after_run_usd": {
+      "remaining_after_reserve": 0.467,
+      "test_reserve": 0.65
+    },
+    "approved_budget_usd": 0.4,
+    "checkpoints": "none created; the B06 refit adapter was uploaded inside the bundle and used in place (no copy kept)",
+    "credit_usd": {
+      "after": 1.117,
+      "before": 1.1986,
+      "difference": 0.0816
+    },
+    "instance": {
+      "after_destroy": "0 instances, 0 volumes (vastai show instances / volumes, 2026-12-28T05:45:04Z)",
+      "contract_id": 68475985,
+      "created_utc": "2026-12-28T05:34:50Z",
+      "destroyed_utc": "2026-12-28T05:44:50Z",
+      "disk_gb": 50,
+      "dph_total_usd": 0.401,
+      "gpu": "1x RTX 4090 (24 GB), driver CUDA 13.2",
+      "image": "vastai/base-image:cuda-13.2-mini-py312-2026-12-18",
+      "inet_down_usd_per_gb": 0.0013,
+      "inet_up_usd_per_gb": 0.0026,
+      "location": "Saskatchewan, CA",
+      "offer_id": 65765530
+    },
+    "scope": "B08 + B09 post-hoc runs (one shared instance), 2026-12-28",
+    "timeline_utc": {
+      "B08_full": "05:42:36-05:43:34 (generation 34.0 s, engine load 19.6 s)",
+      "B08_gpu_smoke": "05:42:01-05:42:36",
+      "B09_full": "05:41:22-05:42:01 (generation 15.9 s, engine load 20.2 s)",
+      "B09_gpu_smoke": "05:40:13-05:41:22",
+      "bundle_upload_and_gpu_check": "05:36:37-05:37:21",
+      "fetch_verify_destroy": "05:43:34-05:44:50",
+      "vllm_env_and_model_download": "05:37:21-05:39:59 (model 76 s)"
+    },
+    "vast_invoice_lines_usd": {
+      "gpu_hours": {
+        "amount": 0.063,
+        "hours": 0.163
+      },
+      "host_download": {
+        "amount": 0.015,
+        "gb": 11.8
+      },
+      "host_upload": {
+        "amount": 0.001,
+        "gb": 0.195
+      },
+      "storage": {
+        "amount": 0.003,
+        "hours": 0.185
+      },
+      "total": 0.082
+    }
+  },
+  "headline": [
+    {
+      "detection_f1": 0.5827,
+      "detection_precision": 0.7789,
+      "detection_recall": 0.4654,
+      "event_count_mae": 0.6783,
+      "exact_verbatim_grounding_rate": 0.9804,
+      "experiment_id": "B06",
+      "fn": 96,
+      "fp": 32,
+      "participants_e2e_f1": 0.3629,
+      "participants_matched_f1": 0.6667,
+      "predicted_events": 95,
+      "tp": 63,
+      "typed_f1": 0.4961,
+      "typed_f1_ci_hi": 0.5973,
+      "typed_f1_ci_lo": 0.3896,
+      "typed_precision": 0.6632,
+      "typed_recall": 0.3962,
+      "ungrounded_evidence_rate": 0.0098,
+      "zero_event_fp_rate": 0.1
+    },
+    {
+      "detection_f1": 0.5338,
+      "detection_precision": 0.6636,
+      "detection_recall": 0.4465,
+      "event_count_mae": 0.8,
+      "exact_verbatim_grounding_rate": 0.975,
+      "experiment_id": "B08",
+      "fn": 100,
+      "fp": 48,
+      "participants_e2e_f1": 0.3571,
+      "participants_matched_f1": 0.6625,
+      "predicted_events": 107,
+      "tp": 59,
+      "typed_f1": 0.4436,
+      "typed_f1_ci_hi": 0.5364,
+      "typed_f1_ci_lo": 0.3518,
+      "typed_precision": 0.5514,
+      "typed_recall": 0.3711,
+      "ungrounded_evidence_rate": 0.0167,
+      "zero_event_fp_rate": 0.15
+    },
+    {
+      "detection_f1": 0.5827,
+      "detection_precision": 0.7789,
+      "detection_recall": 0.4654,
+      "event_count_mae": 0.6783,
+      "exact_verbatim_grounding_rate": 0.9804,
+      "experiment_id": "B09",
+      "fn": 96,
+      "fp": 32,
+      "participants_e2e_f1": 0.3629,
+      "participants_matched_f1": 0.6667,
+      "predicted_events": 95,
+      "tp": 63,
+      "typed_f1": 0.4961,
+      "typed_f1_ci_hi": 0.5973,
+      "typed_f1_ci_lo": 0.3896,
+      "typed_precision": 0.6632,
+      "typed_recall": 0.3962,
+      "ungrounded_evidence_rate": 0.0098,
+      "zero_event_fp_rate": 0.1
+    }
+  ],
+  "long_article_secondary": [
+    {
+      "experiment_id": "B06",
+      "recall": 0.0714,
+      "support": 14,
+      "tp": 1
+    },
+    {
+      "experiment_id": "B08",
+      "recall": 0.2143,
+      "support": 14,
+      "tp": 3
+    },
+    {
+      "experiment_id": "B09",
+      "recall": 0.0714,
+      "support": 14,
+      "tp": 1
+    }
+  ],
+  "new_predictions": [
+    {
+      "experiment_id": "B08",
+      "new_fp": 27,
+      "new_tp": 3,
+      "new_vs_b06": 30,
+      "predicted": 107,
+      "shared_fp": 21,
+      "shared_with_b06": 77
+    },
+    {
+      "experiment_id": "B09",
+      "new_fp": 0,
+      "new_tp": 0,
+      "new_vs_b06": 0,
+      "predicted": 95,
+      "shared_fp": 32,
+      "shared_with_b06": 95
+    }
+  ],
+  "note": "B08/B09 are post-hoc exploratory experiments (one configuration each) proposed after the Dev analysis",
+  "paired_bootstrap": [
+    {
+      "ci_hi": -0.0106,
+      "ci_lo": -0.0978,
+      "comparison": "B08 − B06",
+      "difference": -0.0525,
+      "metric": "typed F1",
+      "share_le_0": 0.9945,
+      "units": 103,
+      "verdict": "khác B06 (CI không chứa 0)"
+    },
+    {
+      "ci_hi": -0.006,
+      "ci_lo": -0.0911,
+      "comparison": "B08 − B06",
+      "difference": -0.0488,
+      "metric": "detection F1",
+      "share_le_0": 0.9865,
+      "units": 103,
+      "verdict": "khác B06 (CI không chứa 0)"
+    },
+    {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "comparison": "B09 − B06",
+      "difference": 0.0,
+      "metric": "typed F1",
+      "share_le_0": 1.0,
+      "units": 103,
+      "verdict": "trùng hệt B06"
+    },
+    {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "comparison": "B09 − B06",
+      "difference": 0.0,
+      "metric": "detection F1",
+      "share_le_0": 1.0,
+      "units": 103,
+      "verdict": "trùng hệt B06"
+    }
+  ],
+  "recommended_for_final_test": "B06 refit",
+  "transitions": [
+    {
+      "base_fn": 96,
+      "comparison": "B08 vs B06",
+      "kept_tp": 56,
+      "lost_tp": 7,
+      "net_tp_change": -4,
+      "recovered": 3,
+      "still_fn": 93
+    },
+    {
+      "base_fn": 96,
+      "comparison": "B09 vs B06",
+      "kept_tp": 63,
+      "lost_tp": 0,
+      "net_tp_change": 0,
+      "recovered": 0,
+      "still_fn": 96
+    }
+  ]
+}

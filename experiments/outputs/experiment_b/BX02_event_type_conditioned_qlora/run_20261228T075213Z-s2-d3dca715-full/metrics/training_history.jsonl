@@ -1,0 +1,2 @@
+{"epoch": 1, "global_step": 74, "improved": true, "lr_end_of_epoch": [5.24822695035461e-05], "peak_gpu_allocated_gib": 16.117, "peak_gpu_reserved_gib": 20.018, "phase": "inner", "train_loss": 0.046743, "train_seconds": 1959.737, "val_loss": 0.055955, "val_seconds": 149.141}
+{"epoch": 2, "global_step": 148, "improved": false, "lr_end_of_epoch": [0.0], "peak_gpu_allocated_gib": 16.117, "peak_gpu_reserved_gib": 20.018, "phase": "inner", "train_loss": 0.02661, "train_seconds": 1958.735, "val_loss": 0.059208, "val_seconds": 149.246}

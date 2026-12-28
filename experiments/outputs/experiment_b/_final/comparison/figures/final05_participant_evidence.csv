@@ -1,0 +1,7 @@
+experiment_id,split,participants_matched_f1,participants_e2e_f1,evidence_token_f1,exact_grounding_rate
+B00,dev,0.5594,0.1739,0.6805,0.8543
+B03,dev,0.6259,0.1807,0.6398,0.6712
+B06,dev,0.6667,0.3629,0.752,0.9804
+B00,test,0.4132,0.1235,0.743,0.7773
+B03,test,0.5,0.1157,0.6023,0.6177
+B06,test,0.6584,0.3175,0.8262,0.975

@@ -1,0 +1,38 @@
+{
+ "B00": {
+  "data_source": "test-bundle",
+  "labels_loaded": false,
+  "articles": 115,
+  "requests": 116,
+  "max_prompt_tokens": 5017,
+  "n_ctx": 8192,
+  "max_tokens": 1536,
+  "finish": {
+   "stop": 116
+  }
+ },
+ "B03": {
+  "data_source": "test-bundle",
+  "labels_loaded": false,
+  "articles": 115,
+  "requests": 116,
+  "max_prompt_tokens": 8633,
+  "n_ctx": 16384,
+  "max_tokens": 1536,
+  "finish": {
+   "stop": 116
+  }
+ },
+ "B06": {
+  "data_source": "test-bundle",
+  "labels_loaded": false,
+  "articles": 115,
+  "requests": 116,
+  "max_prompt_tokens": 5017,
+  "n_ctx": 8192,
+  "max_tokens": 1536,
+  "finish": {
+   "stop": 116
+  }
+ }
+}

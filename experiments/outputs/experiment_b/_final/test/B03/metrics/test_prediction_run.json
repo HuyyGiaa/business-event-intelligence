@@ -1,0 +1,20 @@
+{
+  "articles": 115,
+  "data_source": "test-bundle",
+  "ended_at": "2026-12-28T06:51:20Z",
+  "experiment_id": "B03",
+  "frozen_manifest_sha256": "baf6b1c1f681797c11e8ba1fb4dd98f91eaba06fddea3e2a98e211c2d7b4ec69",
+  "predictions_sha256": "bc665264c62cc9be9727bd27a8ddb40ee695f199c16524a1e9a22d09c8d0d9b6",
+  "reference_labels_loaded": false,
+  "requests": 116,
+  "seconds": 123.6,
+  "started_at": "2026-12-28T06:49:17Z",
+  "timing": {
+    "pass1": {
+      "generated": 116,
+      "requested": 116,
+      "reused": 0,
+      "seconds": 77.217
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "d3dca715b2faee15d5d101c5a614ab0b7c5ab40292f52a143ecb860d5cd634e2",
+    "source": "experiments/experiment_b/configs/bx02_event_type_conditioned_qlora.toml"
+  },
+  "baseline_overrides": {
+    "generation": {
+      "presence_penalty": 0.0,
+      "temperature": 0.2
+    }
+  },
+  "budget": {
+    "tail_minutes": 20,
+    "worst_epoch_minutes": 36
+  },
+  "data": {
+    "eval_splits": [
+      "dev"
+    ]
+  },
+  "experiment": {
+    "approach": "supervised fine-tuning of the LLM on per-event-type requests, continuing the B06 inner adapter",
+    "architecture": "Qwen3-4B NF4 + LoRA r16 (init B06 inner), one request per (chunk, event type), six requests merged",
+    "display_name": "BX02 event-type-conditioned QLoRA (extension)",
+    "extension": true,
+    "id": "BX02",
+    "name": "event_type_conditioned_qlora",
+    "parent": "B06",
+    "post_hoc": true,
+    "research_question": "Extension: does conditioning on one event type per request improve B06's recall?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.45,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "inference": {
+    "backend": "vllm_lora",
+    "seed": 318
+  },
+  "lora": {
+    "alpha": 32,
+    "dropout": 0.05,
+    "r": 16,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "method": {
+    "duplicate_evidence_overlap": 0.5,
+    "init_adapter": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__inner/adapter",
+    "init_adapter_config_sha256": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62",
+    "init_adapter_model_sha256": "83baad716a3019a2ccc691e22d6edefefefdbde260e3c443b98d9065be1461b7",
+    "instruction": "prompts/bx02_type_instruction_v1.md",
+    "kind": "bx02_type_qlora",
+    "negative_rate": 0.1,
+    "negative_seed": 2
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "quantization": "nf4",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "training": {
+    "batch_size": 1,
+    "bf16": true,
+    "epochs": 2,
+    "grad_accum": 16,
+    "gradient_checkpointing": true,
+    "log_every_steps": 5,
+    "lr": 0.0001,
+    "max_grad_norm": 1.0,
+    "patience": 1,
+    "seed": 2,
+    "selection": "val_loss",
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.0
+  }
+}

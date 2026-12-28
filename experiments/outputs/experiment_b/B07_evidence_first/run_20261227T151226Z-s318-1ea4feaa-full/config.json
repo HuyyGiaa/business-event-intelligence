@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "1ea4feaa19cf369cddc857d8fc4289c1f52fb9b31dd2a117a9de717f4f01f1d9",
+    "source": "experiments/experiment_b/configs/b07_evidence_first.toml"
+  },
+  "baseline_overrides": {
+    "generation": {
+      "presence_penalty": 0.0,
+      "temperature": 0.2
+    },
+    "runtime": {
+      "n_ctx": 16384
+    }
+  },
+  "data": {
+    "eval_splits": [
+      "inner_val",
+      "dev"
+    ]
+  },
+  "experiment": {
+    "approach": "prompting (no training)",
+    "architecture": "Qwen3-4B BF16, vLLM, non-thinking, B0 chunk plan",
+    "display_name": "Qwen3-4B evidence-first, two passes",
+    "id": "B07",
+    "name": "evidence_first",
+    "parent": "B01",
+    "research_question": "RQ4: does evidence-first decomposition beat direct extraction?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "requires_gpu": true
+  },
+  "inference": {
+    "backend": "vllm",
+    "engine": "vllm 0.35.0, BF16, constrained JSON (baseline backend)",
+    "seed": 318
+  },
+  "method": {
+    "kind": "prompting",
+    "variant": "evidence_first"
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

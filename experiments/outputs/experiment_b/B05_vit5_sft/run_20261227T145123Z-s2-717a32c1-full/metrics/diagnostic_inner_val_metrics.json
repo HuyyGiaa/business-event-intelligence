@@ -1,0 +1,313 @@
+{
+  "article_any_failure_rate": 1.0,
+  "article_failure_rate": 1.0,
+  "article_status": {
+    "failed": 184
+  },
+  "articles": 184,
+  "bootstrap": {
+    "event_detection_micro_f1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "point": 0.0,
+      "resamples": 2000,
+      "seed": 318,
+      "units": 170
+    },
+    "typed_event_micro_f1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "point": 0.0,
+      "resamples": 2000,
+      "seed": 318,
+      "units": 170
+    },
+    "unit": "leakage_group"
+  },
+  "by_event_count": {
+    "<1": {
+      "articles": 31,
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    ">=3": {
+      "articles": 23,
+      "f1": 0.0,
+      "fn": 99,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "[1,2)": {
+      "articles": 102,
+      "f1": 0.0,
+      "fn": 102,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "[2,3)": {
+      "articles": 28,
+      "f1": 0.0,
+      "fn": 56,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    }
+  },
+  "by_length": {
+    "<3021": {
+      "articles": 61,
+      "f1": 0.0,
+      "fn": 101,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    ">=4736": {
+      "articles": 62,
+      "f1": 0.0,
+      "fn": 80,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "[3021,4736)": {
+      "articles": 61,
+      "f1": 0.0,
+      "fn": 76,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    }
+  },
+  "by_source": {
+    "baodautu": {
+      "articles": 37,
+      "f1": 0.0,
+      "fn": 40,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "cafef": {
+      "articles": 37,
+      "f1": 0.0,
+      "fn": 87,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "thoibaonganhang": {
+      "articles": 37,
+      "f1": 0.0,
+      "fn": 42,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "tuoitre": {
+      "articles": 37,
+      "f1": 0.0,
+      "fn": 48,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    },
+    "vnexpress": {
+      "articles": 36,
+      "f1": 0.0,
+      "fn": 40,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+    }
+  },
+  "cross_chunk_merged": 0,
+  "evaluation_version": "phase3.18-eval-v3",
+  "event_count_mae": 1.3967,
+  "event_detection_micro": {
+    "f1": 0.0,
+    "fn": 257,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+  },
+  "event_type_confusion": {
+    "business_deal": {
+      "MISSING": 45
+    },
+    "corporate_change": {
+      "MISSING": 13
+    },
+    "earnings": {
+      "MISSING": 26
+    },
+    "legal_regulatory": {
+      "MISSING": 49
+    },
+    "other": {
+      "MISSING": 77
+    },
+    "product_operations": {
+      "MISSING": 47
+    }
+  },
+  "evidence_tokens_on_detection_matches": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+  },
+  "exact_duplicates_removed": 0,
+  "exact_verbatim_grounding_rate": null,
+  "invalid_items": 0,
+  "macro_types": [
+    "earnings",
+    "business_deal",
+    "legal_regulatory",
+    "product_operations",
+    "corporate_change",
+    "other"
+  ],
+  "matched_event_type_accuracy": null,
+  "matched_same_type": 0,
+  "matching": {
+    "assignment": "optimal one-to-one; maximum number of pairs, then maximum summed pair score",
+    "evidence_overlap_threshold": 0.5,
+    "participant_weight": 0.1
+  },
+  "missing_events": 257,
+  "missing_participants_on_matches": 0,
+  "normalized_grounding_breakdown": {
+    "lowercase": 0,
+    "whitespace_nfc": 0
+  },
+  "normalized_grounding_rate": null,
+  "participant_exact_set_match": null,
+  "participant_exact_set_match_count": 0,
+  "participants_end_to_end": {
+    "f1": 0.0,
+    "fn": 250,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+  },
+  "participants_on_detection_matches": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+  },
+  "predicted_events_without_grounded_evidence": 0,
+  "predicted_evidence_excerpts": 0,
+  "predicted_participants": 0,
+  "primary_metric": "typed_event_micro_f1",
+  "redundant_predictions": 0,
+  "reference_evidence_grounding": {
+    "casefold": 0,
+    "exact": 348,
+    "excerpts": 348,
+    "normalized": 0,
+    "ungrounded": 0
+  },
+  "reference_status": "preliminary scores against LLM-generated reference annotations, not human-verified gold",
+  "reference_zero_event_articles": 31,
+  "split": "inner_val",
+  "spurious_events": 0,
+  "spurious_participants_on_matches": 0,
+  "typed_event_macro_f1": 0.0,
+  "typed_event_micro": {
+    "f1": 0.0,
+    "fn": 257,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+  },
+  "typed_per_type": {
+    "business_deal": {
+      "f1": 0.0,
+      "fn": 45,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 45,
+      "tp": 0
+    },
+    "corporate_change": {
+      "f1": 0.0,
+      "fn": 13,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 13,
+      "tp": 0
+    },
+    "earnings": {
+      "f1": 0.0,
+      "fn": 26,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 26,
+      "tp": 0
+    },
+    "legal_regulatory": {
+      "f1": 0.0,
+      "fn": 49,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 49,
+      "tp": 0
+    },
+    "other": {
+      "f1": 0.0,
+      "fn": 77,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 77,
+      "tp": 0
+    },
+    "product_operations": {
+      "f1": 0.0,
+      "fn": 47,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 47,
+      "tp": 0
+    }
+  },
+  "ungrounded_evidence_rate": null,
+  "ungrounded_participants": 0,
+  "zero_event_articles_with_predictions": 0,
+  "zero_event_false_positive_rate": 0.0
+}

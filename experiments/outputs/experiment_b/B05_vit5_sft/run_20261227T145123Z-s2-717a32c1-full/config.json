@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "717a32c1e6395b5e5883d6c665107bdf28546ebce021e906e185b7f9af549e63",
+    "source": "experiments/experiment_b/configs/b05_vit5_sft.toml"
+  },
+  "budget": {
+    "preflight_max_epoch_minutes": 15,
+    "preflight_timing_batches": 8,
+    "role": "gpu2_vit5",
+    "tail_minutes": 40,
+    "worst_epoch_minutes": 15
+  },
+  "experiment": {
+    "approach": "supervised seq2seq fine-tuning (all weights)",
+    "architecture": "VietAI/vit5-base encoder-decoder, document -> JSON, extended tokenizer (D2)",
+    "display_name": "ViT5-base full SFT",
+    "id": "B05",
+    "name": "vit5_sft",
+    "research_question": "RQ2: does a fine-tuned Vietnamese seq2seq model beat prompting?"
+  },
+  "generation": {
+    "batch_tokens": 32768,
+    "max_new_tokens": 1536,
+    "num_beams": 1
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "gpu_memory_budget_gib": 22.0
+  },
+  "inference": {
+    "backend": "hf_generate"
+  },
+  "input": {
+    "fallback_overlap": 128,
+    "fallback_window": 2048,
+    "max_target_tokens": 1536,
+    "window": 4096
+  },
+  "method": {
+    "kind": "sft_vit5"
+  },
+  "model": {
+    "files": {
+      "config.json": "gitsha1:e11ca21d9736b336485e2f27855735475755ed19",
+      "pytorch_model.bin": "sha256:6e666460219d3495e6437ac09061425ccf896532c92ec00cd3e6130cc94f3f44",
+      "special_tokens_map.json": "gitsha1:e275265ea41d13990330cf0965737c212fdb1531",
+      "spiece.model": "sha256:59986b62f9f0b90edafb9b073ea7b93d21114a5841219a1ea2399ade73f729c6",
+      "tokenizer.json": "gitsha1:d99a8f7ac3c27503f4cb4736bd857f73aa701e82",
+      "tokenizer_config.json": "gitsha1:4a067aec6dd41b5bd582c9306d8c7f22cb20edc8"
+    },
+    "license": "mit",
+    "path": "data/models/vit5-base/2209a38d735ede63e88f5aa52bcdc11a05a37b85",
+    "repo": "VietAI/vit5-base",
+    "revision": "2209a38d735ede63e88f5aa52bcdc11a05a37b85"
+  },
+  "training": {
+    "batch_size": 1,
+    "batch_tokens": 16384,
+    "bf16": true,
+    "epochs": 30,
+    "grad_accum": 4,
+    "gradient_checkpointing": true,
+    "log_every_steps": 10,
+    "lr": 0.0001,
+    "max_grad_norm": 1.0,
+    "patience": 4,
+    "seed": 2,
+    "selection": "val_loss",
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01
+  }
+}

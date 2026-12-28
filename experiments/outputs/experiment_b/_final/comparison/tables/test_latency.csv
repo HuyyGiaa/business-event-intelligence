@@ -1,0 +1,4 @@
+experiment_id,requests,generation_seconds,seconds_with_engine_start,seconds_per_article
+B00,116,54.129,153.3,0.471
+B03,116,77.217,123.6,0.671
+B06,116,35.861,127.4,0.312

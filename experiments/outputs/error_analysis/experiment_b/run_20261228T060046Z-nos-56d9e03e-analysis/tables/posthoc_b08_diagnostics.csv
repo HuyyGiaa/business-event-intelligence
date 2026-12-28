@@ -1,0 +1,14 @@
+item,value
+request (chunk),203
+B06 request,117
+chunk mỗi bài (trung bình / tối đa),1.765 / 5
+bài nhiều chunk,65
+request vượt context,0
+finish_reason stop / length / error,203/0/0
+merge: chunk_failures,0
+merge: events_with_ungrounded_excerpts,2
+merge: evidence_in_chunk_overlap,11
+merge: folded,1
+merge: kept,107
+merge: kept_near_duplicate,0
+merge: missing_from_merge,0

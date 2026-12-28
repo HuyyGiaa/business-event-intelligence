@@ -1,0 +1,25 @@
+category,description,pool_size,article_id
+multi_event_b06_fn,"Bài ≥3 sự kiện, B06 bỏ sót",15,914f63acc21cf78017c02a5faccd2ee841155e52b43cbc4d238eb83d1b8ea37f
+multi_event_b06_fn,"Bài ≥3 sự kiện, B06 bỏ sót",15,64303694585552a4156168f2e90bcd78744a6052142f549376abab08af20c996
+long_article_b06_fn,"Bài dài nhất (≥4.736 ký tự), B06 bỏ sót",19,b8190c7290082b4ce21b399c700128c6483f262f6e1a0245bcb5652a60a5e5d7
+long_article_b06_fn,"Bài dài nhất (≥4.736 ký tự), B06 bỏ sót",19,24a65dde4753c4a98160db879431f30f95539c1e05de3e5b83b277f88390f548
+b06_missing,B06 không sinh sự kiện (missing),51,b167cb6f4be3555802129c8a28baddf0097b5915e06c361e929a2190b51d1e6a
+b06_missing,B06 không sinh sự kiện (missing),51,06bcc9e7748a1f3505b8c2649a3d84619736dab1e40cdd8b40f4eec7ce14b6af
+confusable_type,B06 sai event type,10,a9b5aa81eeb687cd8229d024bc0b6b06e1c4be2d8fff122cfe61bae49cfe4d8c
+confusable_type,B06 sai event type,10,96e842f146c16ceb8169dfe32e7f4c9de752b07d0ead45388d50b95538eb2af7
+b04_candidate_not_chosen,B04 có candidate đúng nhưng không chọn,34,af4460268d9f3842d8a71c874c035ef74391dc50af57e4262c75b4b6e522479e
+b04_candidate_not_chosen,B04 có candidate đúng nhưng không chọn,34,32020787dcbfe1b1084d98ddb22855a4e6c597fce84e60a8c5cc668d0c598265
+b02_overgeneration,B02 sinh thừa (≥2 spurious),34,46719c47985a7304ce6b3ab5fa2eb5a405ae783562261a67e3dcfbf8fcfea84e
+b02_overgeneration,B02 sinh thừa (≥2 spurious),34,26a85c27e5d6ca73f66df6594f9e58ee15edb9a09cedc65e328180b458c883df
+b03_better_than_b01,B03 có nhiều TP hơn B01,21,a135c4c462d41d254f0a57437416e051d0f0394c53c3c962dd034b1e2e7990ed
+b03_better_than_b01,B03 có nhiều TP hơn B01,21,a2285489f294cd02f59289b169e23ee73ce45331c7f12a8190014e842af05b00
+b07_decomposition_failed,B07 pass 1 lỗi hoặc B07 ít TP hơn B01,17,b1b51f275259eb68d5ea6872430c5f703edc53107fe84cb216629a6d3946834f
+b07_decomposition_failed,B07 pass 1 lỗi hoặc B07 ít TP hơn B01,17,cc5887016a8b5805b3601f5c2a324f21583debb9bb026352ccdc12b10766b1f2
+evidence_mismatch,"B06 lệch evidence (cùng loại, evidence < ngưỡng)",8,44cb5e48ef43fe3e41ee7e1d02ae723916817df9c355f9e3625db1d1c06d1dac
+evidence_mismatch,"B06 lệch evidence (cùng loại, evidence < ngưỡng)",8,c56616c836f538ebe77f9b0533bfd97f1a31dcb8be2be04d614869a02fe2714c
+possible_reference_ambiguity,"Không hệ thống nào khớp, ≥3 hệ thống sinh cùng loại ở đoạn khác",8,c86bce0fb309df4d8b0dd03e1a248122d541747e666e0a2d918fa7fd6fdc255d
+possible_reference_ambiguity,"Không hệ thống nào khớp, ≥3 hệ thống sinh cùng loại ở đoạn khác",8,09146c7f2801a50382ccbb13c35bf50f4e16c1b30a4c2921098f6db38c3760ab
+zero_event_fp,"Bài 0 sự kiện, B06 vẫn sinh",2,57f828d43b44d2c5b81f2cb4940f0780d2088561756e0145386f0263adcce8c5
+zero_event_fp,"Bài 0 sự kiện, B06 vẫn sinh",2,3428477068b2b173b28a4e6bd202a82ab920ff2df23b765725c9d41ffb4fdce1
+b05r_failure,B05-R output lỗi,23,f7d205fa7f559cd3d566f854fd5b9ab699916d3f27c4a10ea4d53836d7b9e939
+b05r_failure,B05-R output lỗi,23,b09234b6a6d9a2c39dcfbc44fd3f5a7c05fd54927e2d3fe9a78187ccb029c5db

@@ -1,0 +1,7 @@
+group,missing,evidence_mismatch,wrong_type
+<3021 · sự kiện thứ 2+,13,3,3
+<3021 · sự kiện đầu tiên,9,2,5
+"[3021,4736) · sự kiện thứ 2+",13,1,1
+"[3021,4736) · sự kiện đầu tiên",12,1,2
+>=4736 · sự kiện thứ 2+,12,1,0
+>=4736 · sự kiện đầu tiên,15,3,0

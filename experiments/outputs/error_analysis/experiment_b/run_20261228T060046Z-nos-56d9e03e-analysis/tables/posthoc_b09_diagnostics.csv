@@ -1,0 +1,10 @@
+item,value
+request pass 2,117
+"request vượt context (bị bỏ qua, không cắt)",0
+prompt dài nhất / giới hạn (token),5186 / 6592
+finish_reason stop / length / error,117/0/0
+"output đúng bằng {""events"": []}",117
+completion token (tổng / trung bình mỗi request),702 / 6.0
+candidate pass 2,0
+sự kiện được thêm,0
+sự kiện pass 1 (giữ nguyên),95

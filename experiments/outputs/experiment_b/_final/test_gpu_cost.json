@@ -1,0 +1,38 @@
+{
+  "scope": "Final Test of the frozen systems B00, B03, B06 (one shared instance), 2026-12-28",
+  "approved_budget_usd": 0.65,
+  "instance": {
+    "contract_id": 68484063,
+    "offer_id": 66717741,
+    "gpu": "1x RTX 4090 (24 GB), driver 595.112.07, CUDA 13.2",
+    "location": "New Jersey, US",
+    "dph_total_usd": 0.454,
+    "inet_down_usd_per_gb": 0.00065,
+    "inet_up_usd_per_gb": 0.00065,
+    "disk_gb": 50,
+    "image": "vastai/base-image:cuda-13.2-mini-py312-2026-12-18",
+    "created_utc": "2026-12-28T06:38:52Z",
+    "destroyed_utc": "2026-12-28T06:54:32Z",
+    "after_destroy": "0 instances, 0 volumes (vastai show instances / volumes, 2026-12-28T06:55:04Z)"
+  },
+  "timeline_utc": {
+    "bundle_and_test_inputs_upload_gpu_check": "06:40:10-06:42:03",
+    "test_inputs_reupload_after_script_fix": "06:42:03-06:43:33",
+    "vllm_env_and_model_download": "06:43:33-06:43:45 (Qwen3-4B snapshot verified, 21 s)",
+    "B00_test": "06:44:04-06:46:38 (generation 54.1 s, 153.3 s with engine start)",
+    "B03_first_attempt": "06:46:42-06:47:55 failed before generation: Train demos loaded from the repository path, absent on the instance (fixed, see deviations)",
+    "B03_test": "06:49:16-06:51:20 (generation 77.2 s, 123.6 s with engine start)",
+    "B06_test": "06:51:24-06:53:31 (generation 35.9 s, 127.4 s with engine start)",
+    "package_fetch_verify_destroy": "06:53:36-06:54:32"
+  },
+  "vast_invoice_lines_usd": {
+    "gpu_hours": {"hours": 0.262, "amount": 0.115},
+    "storage": {"hours": 0.272, "amount": 0.004},
+    "host_download": {"gb": 11.5, "amount": 0.007},
+    "host_upload": {"gb": "< 0.2", "amount": 0.0},
+    "total": 0.126,
+    "note": "settled invoice (read after destroy); the first reading right after destroy showed 0.249 GPU hours / 0.121 total"
+  },
+  "credit_usd": {"before": 1.1170, "after_destroy": 0.9962, "after_settlement": 0.9905, "difference": 0.1265},
+  "checkpoints": "none created; the B06 refit adapter was shipped in the bundle and used in place (digests checked by test-predict)"
+}

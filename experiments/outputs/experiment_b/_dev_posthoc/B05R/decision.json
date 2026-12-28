@@ -1,0 +1,18 @@
+{
+  "experiment_id": "B05R",
+  "note": "post-hoc repair of B05 decided after the B05 Dev result; not part of the B00-B07 matrix; B05 original results stay in _dev_official",
+  "official_variant": "refit",
+  "pair_decision_variant": "refit",
+  "post_hoc": true,
+  "status": {
+    "experiment_id": "B05R",
+    "refit_completed": true,
+    "refit_planned": true,
+    "refit_reason": "allowed",
+    "rule": "official = refit for both B05 and B06 if both refits completed, else inner-train for both",
+    "variants_with_dev_predictions": [
+      "inner",
+      "refit"
+    ]
+  }
+}

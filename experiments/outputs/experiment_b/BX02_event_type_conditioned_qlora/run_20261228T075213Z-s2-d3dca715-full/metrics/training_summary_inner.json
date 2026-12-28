@@ -1,0 +1,35 @@
+{
+  "best_epoch": 1,
+  "best_score": -0.055955253700071,
+  "completed": true,
+  "early_stopping": {
+    "bad_epochs": 1,
+    "patience": 1,
+    "stopped_early": false
+  },
+  "epoch_seconds": [
+    2108.878,
+    2107.981
+  ],
+  "epochs_planned": 2,
+  "epochs_run": 2,
+  "global_steps": 148,
+  "initial_val_loss": {
+    "epoch": 0,
+    "note": "initial adapter (B06 inner, or the fresh smoke LoRA) before any BX02 step; not selectable",
+    "phase": "inner",
+    "val_loss": 0.063053,
+    "val_seconds": 148.853
+  },
+  "mode": "inner",
+  "peak_gpu_allocated_gib": 16.117,
+  "peak_gpu_reserved_gib": 20.018,
+  "phase": "inner",
+  "resumed": false,
+  "selection_metric": "negative_inner_val_loss",
+  "steps_per_epoch": 74,
+  "stopped_by_budget": null,
+  "total_parameters": 2238840320,
+  "trainable_parameters": 33030144,
+  "training_seconds_measured": 4216.859
+}

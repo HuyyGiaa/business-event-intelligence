@@ -1,0 +1,133 @@
+{
+  "baseline_fingerprint": "ec6ef8b7b07a09e8e822d68168873f178518785327ca6ff63cf236601c2b9fb0",
+  "display_name": "Qwen3-4B few-shot, retrieved demos",
+  "engine": {
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "engine": "vllm",
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "torch_cuda": "13.0",
+    "torch_version": "2.14.0+cu130",
+    "vllm_version": "0.35.0"
+  },
+  "engine_load_seconds": 32.905,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "B03",
+  "experiment_name": "fewshot_retrieval",
+  "method": {
+    "kind": "prompting",
+    "variant": "fewshot_retrieval"
+  },
+  "profile": "full",
+  "reference_note": "scores measure agreement with LLM-generated reference annotations (not human gold)",
+  "run_id": "20261227T150646Z-s318-e23f4362-full",
+  "splits": {
+    "dev": {
+      "articles": 115,
+      "finish_reasons": {
+        "error": 0,
+        "length": 2
+      },
+      "generation_cost_usd": 0.0105,
+      "metrics": {
+        "article_any_failure_rate": 0.0174,
+        "article_failure_rate": 0.0174,
+        "event_count_mae": 0.9391,
+        "event_detection_micro_f1": 0.4224,
+        "event_detection_micro_precision": 0.4172,
+        "event_detection_micro_recall": 0.4277,
+        "evidence_tokens_on_detection_matches_f1": 0.6398,
+        "evidence_tokens_on_detection_matches_precision": 0.6268,
+        "evidence_tokens_on_detection_matches_recall": 0.6534,
+        "exact_verbatim_grounding_rate": 0.6712,
+        "matched_event_type_accuracy": 0.75,
+        "participants_end_to_end_f1": 0.1807,
+        "participants_end_to_end_precision": 0.1667,
+        "participants_end_to_end_recall": 0.1974,
+        "participants_on_detection_matches_f1": 0.6259,
+        "participants_on_detection_matches_precision": 0.5679,
+        "participants_on_detection_matches_recall": 0.697,
+        "recall_articles_with_2_events": 0.2812,
+        "recall_articles_with_3plus_events": 0.1692,
+        "typed_event_macro_f1": 0.3082,
+        "typed_event_micro_f1": 0.3168,
+        "typed_event_micro_precision": 0.3129,
+        "typed_event_micro_recall": 0.3208,
+        "typed_f1_ci95": [
+          0.2477,
+          0.3946
+        ],
+        "ungrounded_evidence_rate": 0.1963,
+        "zero_event_false_positive_rate": 0.7
+      },
+      "requests": 117,
+      "timing": {
+        "pass1": {
+          "generated": 117,
+          "requested": 117,
+          "reused": 0,
+          "seconds": 81.876
+        }
+      },
+      "tokens": {
+        "completion": 18557,
+        "prompt": 806769
+      }
+    },
+    "inner_val": {
+      "articles": 184,
+      "finish_reasons": {
+        "error": 0,
+        "length": 1
+      },
+      "generation_cost_usd": 0.0128,
+      "metrics": {
+        "article_any_failure_rate": 0.0054,
+        "article_failure_rate": 0.0054,
+        "event_count_mae": 0.9891,
+        "event_detection_micro_f1": 0.3792,
+        "event_detection_micro_precision": 0.363,
+        "event_detection_micro_recall": 0.3969,
+        "evidence_tokens_on_detection_matches_f1": 0.636,
+        "evidence_tokens_on_detection_matches_precision": 0.5541,
+        "evidence_tokens_on_detection_matches_recall": 0.7464,
+        "exact_verbatim_grounding_rate": 0.7204,
+        "matched_event_type_accuracy": 0.6373,
+        "participants_end_to_end_f1": 0.1347,
+        "participants_end_to_end_precision": 0.1185,
+        "participants_end_to_end_recall": 0.156,
+        "participants_on_detection_matches_f1": 0.5306,
+        "participants_on_detection_matches_precision": 0.471,
+        "participants_on_detection_matches_recall": 0.6075,
+        "recall_articles_with_2_events": 0.2143,
+        "recall_articles_with_3plus_events": 0.2222,
+        "typed_event_macro_f1": 0.2804,
+        "typed_event_micro_f1": 0.2454,
+        "typed_event_micro_precision": 0.2349,
+        "typed_event_micro_recall": 0.2568,
+        "typed_f1_ci95": [
+          0.1834,
+          0.3162
+        ],
+        "ungrounded_evidence_rate": 0.2015,
+        "zero_event_false_positive_rate": 0.7097
+      },
+      "requests": 186,
+      "timing": {
+        "pass1": {
+          "generated": 186,
+          "requested": 186,
+          "reused": 0,
+          "seconds": 99.808
+        }
+      },
+      "tokens": {
+        "completion": 30204,
+        "prompt": 1273662
+      }
+    }
+  },
+  "status": "completed"
+}

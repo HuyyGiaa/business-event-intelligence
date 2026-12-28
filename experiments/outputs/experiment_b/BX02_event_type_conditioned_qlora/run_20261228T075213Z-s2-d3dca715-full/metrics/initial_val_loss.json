@@ -1,0 +1,7 @@
+{
+  "epoch": 0,
+  "note": "initial adapter (B06 inner, or the fresh smoke LoRA) before any BX02 step; not selectable",
+  "phase": "inner",
+  "val_loss": 0.063053,
+  "val_seconds": 148.853
+}

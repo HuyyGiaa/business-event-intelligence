@@ -1,0 +1,10 @@
+experiment_id,dev_generation_seconds,dev_articles_per_second,dev_prompt_tokens,dev_completion_tokens,dev_generation_cost_usd,training_seconds,training_cost_usd,peak_gpu_reserved_gib,timing_basis
+B00,30.256,3.8009,383755.0,14125.0,0.0039,,,20.27,vLLM batch wall time (Phase 3.18)
+B01,45.563,2.524,383755.0,20218.0,0.0058,,,,vLLM pass wall time
+B02,39.394,2.919,833035.0,19122.0,0.005,,,,vLLM pass wall time
+B03,81.876,1.405,806769.0,18557.0,0.0105,,,,vLLM pass wall time
+B04,44.346,2.593,394864.0,21208.0,0.0057,,,,vLLM pass wall time
+B07,92.405,1.245,774340.0,53174.0,0.0118,,,,vLLM pass wall time (pass 1 + pass 2)
+B05,,,,,,736.6,0.0943,21.883,Dev generation time not recorded in the run summary (HF generate)
+B05R,,,,,,732.4,0.0938,21.492,Dev generation time not recorded in the run summary (HF generate)
+B06,23.917,4.808,,,0.0031,11678.7,1.4955,23.045,vLLM LoRA pass wall time

@@ -1,0 +1,183 @@
+{
+  "adapters": {
+    "inner": "experiments/model_artifacts/experiment_b/BX02_event_type_conditioned_qlora/20261228T075213Z-s2-d3dca715-full__inner"
+  },
+  "artifact_verification": {
+    "inner": {
+      "passed": true,
+      "report": "experiments/model_artifacts/experiment_b/BX02_event_type_conditioned_qlora/20261228T075213Z-s2-d3dca715-full__inner/verification/reload_cuda_20261228T090656.json"
+    }
+  },
+  "budget_guard": [
+    {
+      "allowed": true,
+      "at": 1798444505.2,
+      "deadline_in_s": 6054.8,
+      "epoch": 1,
+      "expected_epoch_s": 2160.0,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 1200.0
+    },
+    {
+      "allowed": true,
+      "at": 1798446614.8,
+      "deadline_in_s": 3945.2,
+      "epoch": 2,
+      "expected_epoch_s": 2214.3,
+      "phase": "inner",
+      "reason": "allowed",
+      "tail_s": 1200.0
+    }
+  ],
+  "display_name": "BX02 event-type-conditioned QLoRA (extension)",
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "BX02",
+  "experiment_name": "event_type_conditioned_qlora",
+  "extension": true,
+  "generation": {
+    "adapter_sha256": {
+      "README.md": "19c59b029194b7d7e0d0c329a4b59761461a68027d7ca3fc58621fd213a208dc",
+      "adapter_config.json": "cc295d820ffa6b4d1c0127e11107c22c3434c760ad871f66582004bc3a88ab65",
+      "adapter_model.safetensors": "fd8990dd883ae6cb2ff92715f23d755e711101fb094be087fd58558ff556d736"
+    },
+    "articles": 115,
+    "engine": {
+      "VLLM_NO_USAGE_STATS": "1",
+      "VLLM_USE_FLASHINFER_SAMPLER": "0",
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "engine": "vllm",
+      "gpu_capability": "8.9",
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "lora_adapter": "experiments/model_artifacts/experiment_b/BX02_event_type_conditioned_qlora/20261228T075213Z-s2-d3dca715-full__inner/adapter",
+      "torch_cuda": "13.0",
+      "torch_version": "2.14.0+cu130",
+      "vllm_version": "0.35.0"
+    },
+    "finish_reasons": {
+      "error": 0,
+      "length": 0,
+      "stop": 702
+    },
+    "limit_prompt_tokens": 6592,
+    "max_prompt_tokens": 5205,
+    "merge": {
+      "cross_type_near_duplicates_kept": 15,
+      "kept": 154,
+      "type_mismatch": 0
+    },
+    "requests": 702,
+    "requests_per_type": 117,
+    "skipped_context_budget": 0,
+    "timing": {
+      "generated": 702,
+      "requested": 702,
+      "reused": 0,
+      "seconds": 58.97
+    },
+    "tokens": {
+      "completion": 16617,
+      "prompt": 2417556
+    },
+    "wall_seconds": 59.009
+  },
+  "gpu_release": {
+    "allocated_gib": 0.016,
+    "device": "cuda",
+    "reserved_gib": 2.42
+  },
+  "init_adapter": {
+    "lora_config_matches": true,
+    "max_abs_difference_after_load": 0.0,
+    "missing_after_load": [],
+    "path": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__inner/adapter",
+    "sha256": {
+      "config": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62",
+      "model": "83baad716a3019a2ccc691e22d6edefefefdbde260e3c443b98d9065be1461b7"
+    },
+    "tensors": 504,
+    "torch": "2.14.1+cu126"
+  },
+  "method": {
+    "duplicate_evidence_overlap": 0.5,
+    "init_adapter": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__inner/adapter",
+    "init_adapter_config_sha256": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62",
+    "init_adapter_model_sha256": "83baad716a3019a2ccc691e22d6edefefefdbde260e3c443b98d9065be1461b7",
+    "instruction": "prompts/bx02_type_instruction_v1.md",
+    "kind": "bx02_type_qlora",
+    "negative_rate": 0.1,
+    "negative_seed": 2
+  },
+  "metrics": {
+    "article_any_failure_rate": 0.0,
+    "article_failure_rate": 0.0,
+    "event_count_mae": 0.5478,
+    "event_detection_micro_f1": 0.639,
+    "event_detection_micro_precision": 0.6494,
+    "event_detection_micro_recall": 0.6289,
+    "evidence_tokens_on_detection_matches_f1": 0.7588,
+    "evidence_tokens_on_detection_matches_precision": 0.8223,
+    "evidence_tokens_on_detection_matches_recall": 0.7044,
+    "exact_verbatim_grounding_rate": 0.9613,
+    "matched_event_type_accuracy": 0.89,
+    "participants_end_to_end_f1": 0.4648,
+    "participants_end_to_end_precision": 0.5,
+    "participants_end_to_end_recall": 0.4342,
+    "participants_on_detection_matches_f1": 0.7225,
+    "participants_on_detection_matches_precision": 0.7753,
+    "participants_on_detection_matches_recall": 0.6765,
+    "recall_articles_with_2_events": 0.5312,
+    "recall_articles_with_3plus_events": 0.5077,
+    "typed_event_macro_f1": 0.5896,
+    "typed_event_micro_f1": 0.6006,
+    "typed_event_micro_precision": 0.6104,
+    "typed_event_micro_recall": 0.5912,
+    "typed_f1_ci95": [
+      0.528,
+      0.6648
+    ],
+    "ungrounded_evidence_rate": 0.0221,
+    "zero_event_false_positive_rate": 0.3
+  },
+  "post_hoc": true,
+  "profile": "full",
+  "reference_note": "owner-annotated reference (initial labels LLM-assisted; all 1,150 articles reviewed and corrected by the project owner, owner attestation 2026-12-28); single annotator, no inter-annotator agreement measured",
+  "run_id": "20261228T075213Z-s2-d3dca715-full",
+  "status": "completed",
+  "training_cost_usd": 0.5457,
+  "training_inner": {
+    "best_epoch": 1,
+    "best_score": -0.055955253700071,
+    "completed": true,
+    "early_stopping": {
+      "bad_epochs": 1,
+      "patience": 1,
+      "stopped_early": false
+    },
+    "epoch_seconds": [
+      2108.878,
+      2107.981
+    ],
+    "epochs_planned": 2,
+    "epochs_run": 2,
+    "global_steps": 148,
+    "initial_val_loss": {
+      "epoch": 0,
+      "note": "initial adapter (B06 inner, or the fresh smoke LoRA) before any BX02 step; not selectable",
+      "phase": "inner",
+      "val_loss": 0.063053,
+      "val_seconds": 148.853
+    },
+    "mode": "inner",
+    "peak_gpu_allocated_gib": 16.117,
+    "peak_gpu_reserved_gib": 20.018,
+    "phase": "inner",
+    "resumed": false,
+    "selection_metric": "negative_inner_val_loss",
+    "steps_per_epoch": 74,
+    "stopped_by_budget": null,
+    "total_parameters": 2238840320,
+    "trainable_parameters": 33030144,
+    "training_seconds_measured": 4216.859
+  }
+}

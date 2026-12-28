@@ -1,0 +1,8 @@
+reference_type,earnings,business_deal,legal_regulatory,product_operations,corporate_change,other,MISSING
+earnings,12,0,0,0,0,1,3
+business_deal,0,13,1,3,0,0,11
+legal_regulatory,0,0,15,2,0,0,13
+product_operations,0,1,0,11,0,0,17
+corporate_change,0,0,1,0,3,1,3
+other,0,0,1,0,0,9,38
+SPURIOUS,0,7,6,3,1,4,0

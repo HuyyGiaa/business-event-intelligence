@@ -1,0 +1,119 @@
+{
+  "adapter": {
+    "path": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter",
+    "sha256": {
+      "adapter_config.json": "a98863f9689ef8ea58e3b5ea98cf41630a2088f4c4cd1b9927cd322328653b62",
+      "adapter_model.safetensors": "f408c2fa7b662fe4f13cd92fa15121d157466d0a7bf1c93aabb01c50687555a2"
+    },
+    "source_run": "B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full",
+    "variant": "refit"
+  },
+  "articles": 115,
+  "baseline_fingerprint": "455a4b51d414e5b7dd35323b3b350bd998746113276f27e6c58e5c630164b37c",
+  "chunks": {
+    "chunks_per_article": {
+      "max": 2,
+      "mean": 1.017,
+      "multi_chunk_articles": 2
+    },
+    "limit_prompt_tokens": 6592,
+    "max_prompt_tokens": 5186,
+    "requests": 117,
+    "skipped_context_budget": 0
+  },
+  "display_name": "B06 refit + multi-pass missing-event recovery (post-hoc)",
+  "engine": {
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "engine": "vllm",
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "lora_adapter": "experiments/model_artifacts/experiment_b/B06_qwen3_qlora/20261227T151437Z-s2-0e3c11ff-full__refit/adapter",
+    "torch_cuda": "13.0",
+    "torch_version": "2.14.0+cu130",
+    "vllm_version": "0.35.0"
+  },
+  "engine_load_seconds": 20.204,
+  "evaluation_version": "phase3.18-eval-v3",
+  "experiment_id": "B09",
+  "experiment_name": "missing_event_recovery",
+  "finish_reasons": {
+    "error": 0,
+    "length": 0,
+    "stop": 117
+  },
+  "generation_cost_usd": null,
+  "method": {
+    "accept_grounding": [
+      "exact",
+      "normalized"
+    ],
+    "duplicate_evidence_overlap": 0.5,
+    "hint": "prompts/b09_missing_events_v1.md",
+    "kind": "posthoc_b06",
+    "pass1_predictions": "experiments/outputs/experiment_b/B06_qwen3_qlora/run_20261227T151437Z-s2-0e3c11ff-full/predictions/refit_dev_predictions.jsonl",
+    "pass1_predictions_sha256": "fa7224e0e2a26a1d57ae5d6acdb77acffdaa303a6620e7fd0c4af688a86fe95e",
+    "variant": "recovery"
+  },
+  "metrics": {
+    "article_any_failure_rate": 0.0,
+    "article_failure_rate": 0.0,
+    "event_count_mae": 0.6783,
+    "event_detection_micro_f1": 0.5827,
+    "event_detection_micro_precision": 0.7789,
+    "event_detection_micro_recall": 0.4654,
+    "evidence_tokens_on_detection_matches_f1": 0.752,
+    "evidence_tokens_on_detection_matches_precision": 0.8409,
+    "evidence_tokens_on_detection_matches_recall": 0.6801,
+    "exact_verbatim_grounding_rate": 0.9804,
+    "matched_event_type_accuracy": 0.8514,
+    "participants_end_to_end_f1": 0.3629,
+    "participants_end_to_end_precision": 0.4688,
+    "participants_end_to_end_recall": 0.2961,
+    "participants_on_detection_matches_f1": 0.6667,
+    "participants_on_detection_matches_precision": 0.7013,
+    "participants_on_detection_matches_recall": 0.6353,
+    "recall_articles_with_2_events": 0.25,
+    "recall_articles_with_3plus_events": 0.3385,
+    "typed_event_macro_f1": 0.5312,
+    "typed_event_micro_f1": 0.4961,
+    "typed_event_micro_precision": 0.6632,
+    "typed_event_micro_recall": 0.3962,
+    "typed_f1_ci95": [
+      0.3896,
+      0.5973
+    ],
+    "ungrounded_evidence_rate": 0.0098,
+    "zero_event_false_positive_rate": 0.1
+  },
+  "post_hoc": true,
+  "post_hoc_note": "post-hoc exploratory experiment proposed after the Dev results; one configuration",
+  "profile": "full",
+  "prompt_sha256": {
+    "hint": "79270f558d44300a3bf48752d82837b9271f0a26f55de3f45300d88c84611023",
+    "system": "70c576eea2b01cedf86c21f1fca94ad9c52243bdd1f3619ff1794267a9b29fe1"
+  },
+  "recovery": {
+    "added": 0,
+    "articles_with_added_events": 0,
+    "decisions": {},
+    "pass1_events": 95,
+    "pass2_candidates": 0,
+    "pass2_failed_articles": 0
+  },
+  "reference_note": "scores measure agreement with LLM-generated reference annotations (not human gold)",
+  "run_id": "20261228T054122Z-s318-5daed525-full",
+  "split": "dev",
+  "status": "completed",
+  "timing": {
+    "generated": 117,
+    "requested": 117,
+    "reused": 0,
+    "seconds": 15.884
+  },
+  "tokens": {
+    "completion": 702,
+    "prompt": 403625
+  }
+}

@@ -1,0 +1,6 @@
+line,hours,amount,gb
+gpu_hours,0.163,0.063,
+storage,0.185,0.003,
+host_download,,0.015,11.8
+host_upload,,0.001,0.195
+total,,0.082,

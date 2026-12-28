@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "profile": "full",
+    "resolved_sha256": "e68f1d6ef5480235b6e9effca57e1e5531b5459bcbd1e6998c5a510f5eed0ded",
+    "source": "experiments/experiment_b/configs/b02_fewshot_fixed.toml"
+  },
+  "baseline_overrides": {
+    "generation": {
+      "presence_penalty": 0.0,
+      "temperature": 0.2
+    },
+    "runtime": {
+      "n_ctx": 16384
+    }
+  },
+  "data": {
+    "eval_splits": [
+      "inner_val",
+      "dev"
+    ]
+  },
+  "experiment": {
+    "approach": "prompting (no training)",
+    "architecture": "Qwen3-4B BF16, vLLM, non-thinking, B0 chunk plan",
+    "display_name": "Qwen3-4B few-shot, 3 fixed demos",
+    "id": "B02",
+    "name": "fewshot_fixed",
+    "parent": "B01",
+    "research_question": "RQ1a: do fixed in-context demonstrations help?"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_hourly_usd": 0.461,
+    "requires_gpu": true
+  },
+  "inference": {
+    "backend": "vllm",
+    "engine": "vllm 0.35.0, BF16, constrained JSON (baseline backend)",
+    "seed": 318
+  },
+  "method": {
+    "kind": "prompting",
+    "variant": "fewshot_fixed"
+  },
+  "model": {
+    "license": "apache-2.0",
+    "path": "data/models/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

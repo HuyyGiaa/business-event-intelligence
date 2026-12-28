@@ -1,0 +1,12 @@
+cause_code,cases
+type_boundary,5
+reference_granularity,4
+evidence_different_sentence,3
+secondary_event_omitted,2
+zero_event_policy,2
+over_generation_non_event,2
+output_truncation,2
+decomposition_type_drift,1
+candidate_noise,1
+invalid_output,1
+long_context_omission,1

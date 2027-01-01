@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SE363 – Công cụ gán nhãn (guideline v0.5)</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">SE363 · Gán nhãn thủ công <span class="muted" id="gl-version"></span></div>
+  <div class="top-controls">
+    <button id="btn-prev" title="Bài trước (Alt+←)">◀ Bài trước</button>
+    <button id="btn-next" title="Bài tiếp theo (Alt+→)">Bài tiếp ▶</button>
+    <button id="btn-undo" title="Hoàn tác (Ctrl+Z)">↶ Hoàn tác</button>
+    <button id="btn-redo" title="Làm lại (Ctrl+Y)">↷ Làm lại</button>
+    <span id="save-state" class="save-state">—</span>
+    <button id="btn-backup" title="Tạo bản sao lưu ngay">Sao lưu</button>
+    <button id="btn-export" class="primary" title="Xuất kết quả của dataset đang mở">Xuất kết quả</button>
+  </div>
+  <div class="who"><span id="who-annotator">chưa chọn annotator</span></div>
+</header>
+
+<main id="layout">
+  <nav id="sidebar">
+    <label>Dataset
+      <select id="dataset-select"></select>
+    </label>
+    <div id="progress">
+      <div class="bar"><div class="bar-done"></div><div class="bar-wip"></div></div>
+      <div id="progress-text" class="small"></div>
+    </div>
+    <label>Lọc
+      <select id="filter-select">
+        <option value="all">Tất cả</option>
+        <option value="not_started">Chưa làm</option>
+        <option value="in_progress">Đang làm</option>
+        <option value="completed">Đã hoàn thành</option>
+        <option value="needs_review">Cần review</option>
+      </select>
+    </label>
+    <label>Tìm theo article ID
+      <input id="search-id" placeholder="nhập vài ký tự đầu của ID">
+    </label>
+    <ol id="article-list"></ol>
+  </nav>
+
+  <section id="viewer">
+    <div id="article-meta" class="small muted"></div>
+    <div class="field-label">Tiêu đề (title)</div>
+    <div id="f-title" class="field title" data-field="title"></div>
+    <div class="field-label">Nội dung (clean_content)</div>
+    <div id="f-content" class="field content" data-field="clean_content"></div>
+    <div id="end-marker" class="small muted">— Hết bài —</div>
+  </section>
+
+  <aside id="workspace">
+    <div class="tabs" role="tablist">
+      <button data-tab="ner" class="active">NER</button>
+      <button data-tab="events">Sự kiện</button>
+      <button data-tab="check">Kiểm tra &amp; hoàn thành</button>
+      <button data-tab="guide">Guideline</button>
+    </div>
+    <div id="tab-ner" class="tab active">
+      <p class="hint">Bôi đen một đoạn trong bài, rồi chọn nhãn trên thanh công cụ nổi hoặc nhấn phím
+        <kbd>1</kbd> COMPANY, <kbd>2</kbd> PERSON, <kbd>3</kbd> LOCATION, <kbd>4</kbd> MONEY. Bấm vào một thực thể
+        đã gán trong bài để đổi nhãn hoặc xoá.</p>
+      <div id="label-help" class="label-help"></div>
+      <div class="list-head"><b>Thực thể đã gán</b> <span id="entity-count" class="muted"></span></div>
+      <table id="entity-table" class="grid"><thead><tr><th>#</th><th>Văn bản</th><th>Nhãn</th><th>Vị trí</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+    <div id="tab-events" class="tab">
+      <p class="hint">Tạo sự kiện, chọn loại, tick participant (chỉ từ các COMPANY bạn đã gán). Thêm evidence: chọn
+        sự kiện (nút tròn), bôi đen câu trong bài rồi bấm <b>Evidence</b> hoặc nhấn <kbd>E</kbd>. Với
+        <code>earnings</code> và <code>business_deal</code>, điền <b>Argument</b> ngay trong thẻ sự kiện: bôi đen giá
+        trị trong bài rồi bấm <b>⤓ vùng chọn</b>; bấm <b>∅ không có</b> nếu bài không có thông tin. Mọi trường phải
+        được xem xét trước khi hoàn thành bài.</p>
+      <button id="btn-add-event" class="primary">＋ Thêm sự kiện</button>
+      <label id="no-events-wrap" class="confirm"><input type="checkbox" id="no-events"> Tôi đã đọc hết bài và xác
+        nhận <b>bài không có sự kiện</b></label>
+      <div id="event-list"></div>
+    </div>
+    <div id="tab-check" class="tab">
+      <div id="check-body"></div>
+    </div>
+    <div id="tab-guide" class="tab">
+      <input id="guide-search" placeholder="Tìm trong guideline…">
+      <div id="guide-toc" class="small"></div>
+      <div id="guide-body" class="guide"></div>
+    </div>
+  </aside>
+</main>
+
+<div id="toolbar" class="floating hidden">
+  <span id="toolbar-text" class="sel-preview"></span>
+  <button data-label="COMPANY" class="lab COMPANY">1 COMPANY</button>
+  <button data-label="PERSON" class="lab PERSON">2 PERSON</button>
+  <button data-label="LOCATION" class="lab LOCATION">3 LOCATION</button>
+  <button data-label="MONEY" class="lab MONEY">4 MONEY</button>
+  <button id="tb-evidence">E Evidence</button>
+</div>
+<div id="entity-menu" class="floating hidden"></div>
+
+<div id="modal" class="modal hidden"><div class="modal-card" id="modal-card"></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

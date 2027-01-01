@@ -38,6 +38,9 @@ Cập nhật: 2026-12-28 (đợt Repository Cleanup).
 | `experiments/annotation/FULL_ANNOTATION_EXECUTION_PLAN.md` | Kế hoạch gán nhãn 1.050 bài còn lại | historical | GitHub | — |
 | `experiments/annotation/prompts/article_annotation_v0.{2,3,3.1,4}.md` | Prompt gán nhãn theo phiên bản; v0.4 là bản hiện hành | v0.4 official; còn lại superseded | GitHub | sha256 trong EFFECTIVE |
 | `experiments/annotation/reports/FINAL_ANNOTATION_REPORT_1150_vi.md` | Báo cáo cuối bộ nhãn 1.150 bài: thống kê, revision, validation (bản công khai, kèm đính chính) | official | GitHub | Bản gốc local: `data/phase3/annotations/v0.4-cumulative-1150/` |
+| `experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.5_vi.md` | Guideline v0.5-draft.2 cho Human Annotation V2: NER, Core Event và Argument (document-level, event-conditioned) trên cùng bộ bài | **draft — Pending Human Pilot** | GitHub | sha256 trong `DRAFT_v0.5.json`; CHANGELOG và REVIEW_NOTES cùng thư mục; bản ban đầu `ANNOTATION_GUIDELINES_v0.5-initial_vi.md` |
+| `experiments/annotation/human_annotation/` | Lấy mẫu V2 (seed 42), công cụ gán nhãn offline, validator, schema argument, đóng gói ZIP | draft | GitHub | ZIP có dữ liệu chỉ lưu local (`local_artifacts/annotation_packages/`) |
+| `experiments/outputs/annotation_v2/sampling_seed42/` | ID, cấu hình, phân phối, group mapping và audit leakage của mẫu V2 (không có văn bản hay nhãn) | official | GitHub | Dataset đầy đủ: `data/phase3/annotation_v2/sampling_seed42/` (local) |
 | `data/phase3/annotations/*/FINAL_REPORT_*`, `*/reports/*`, `pilot-*/` | Báo cáo từng batch, pilot, QC, revision | historical | Local | Thay bởi báo cáo 1.150 bài |
 | `experiments/dataset_split/README.md` | Công cụ chia split (Phase 3.17) | official | GitHub | — |
 | `experiments/dataset_split/reports/DATASET_SPLITTING_REPORT_vi.md` | Phân tích rò rỉ và chia Train/Dev/Test v1 (920/115/115) (bản công khai) | official | GitHub | Bản gốc local: `data/phase3/splits/v1/`; digest split ghi trong frozen manifest A/B |
@@ -82,6 +85,11 @@ Cập nhật: 2026-12-28 (đợt Repository Cleanup).
 | `experiments/experiment_a/vast/README_vi.md` | Chạy trên Vast.ai | official | GitHub | — |
 
 ## E–I. Experiment B (Business Event Extraction)
+
+Từ Human Annotation V2, Experiment B được tổ chức thành **Part I** Core Event Extraction (các tài liệu dưới đây), **Part II**
+Event Argument Extraction cho `earnings`/`business_deal` (nhãn lưu riêng trong `argument_annotations.jsonl`) và **Part III**
+End-to-end Evaluation. Part II và III mới ở giai đoạn chuẩn bị guideline, schema, công cụ và dữ liệu; chưa có training,
+inference hay kết quả.
 
 | Nhóm | Đường dẫn | Nội dung | Trạng thái | Nơi lưu | Thay thế / dependency |
 |---|---|---|---|---|---|

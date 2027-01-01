@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HuyyGiaa/business-event-intelligence/experiments/annotation/human_annotation/schemas/argument_annotation_v0.5-draft.schema.json",
+  "title": "Argument annotation sidecar record (guideline v0.5-draft.2, DRAFT - Pending Human Pilot)",
+  "description": "One record per earnings/business_deal event of a core v0.4 record (argument_annotations.jsonl). Document-level, event-conditioned: values may come from anywhere in title/clean_content and each extractive value is grounded by Argument Evidence spans whose text equals the value. 'unreviewed' exists only while an article is not completed. Cross-field rules (value == span text, offsets against the article, event_date needs time_expression, completion) are checked by human_annotation/validation.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "article_id", "event_uid", "event_index", "event_type", "core_event_sha256", "arguments", "flags"],
+  "properties": {
+    "schema_version": {"const": "argument-annotation-v0.5-draft.2"},
+    "article_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "event_uid": {"type": "string", "pattern": "^ev_[0-9a-f]{8,32}$"},
+    "event_index": {"type": "integer", "minimum": 0},
+    "event_type": {"enum": ["earnings", "business_deal"]},
+    "core_event_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "arguments": {"oneOf": [{"$ref": "#/$defs/earnings"}, {"$ref": "#/$defs/business_deal"}]},
+    "flags": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": ["ARG_ROLE_AMBIGUOUS", "ARG_VALUE_AMBIGUOUS", "ARG_DATE_AMBIGUOUS", "ARG_EVENT_ATTACHMENT_AMBIGUOUS"]}
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"event_type": {"const": "earnings"}}},
+     "then": {"properties": {"arguments": {"$ref": "#/$defs/earnings"}}}},
+    {"if": {"properties": {"event_type": {"const": "business_deal"}}},
+     "then": {"properties": {"arguments": {"$ref": "#/$defs/business_deal"}}}}
+  ],
+  "$defs": {
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["field", "start", "end", "text"],
+      "properties": {
+        "field": {"enum": ["title", "clean_content"]},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "text": {"type": "string", "minLength": 1}
+      }
+    },
+    "slot": {
+      "description": "An extractive field. filled: value equals the text of every evidence span; not_stated: reviewed, no information in the article; unreviewed: not decided yet.",
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "value", "evidence"],
+      "properties": {
+        "status": {"enum": ["filled", "not_stated", "unreviewed"]},
+        "value": {"type": ["string", "null"]},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/span"}}
+      },
+      "oneOf": [
+        {"properties": {"status": {"const": "filled"}, "value": {"type": "string", "minLength": 1},
+                        "evidence": {"minItems": 1}}},
+        {"properties": {"status": {"enum": ["not_stated", "unreviewed"]}, "value": {"type": "null"},
+                        "evidence": {"maxItems": 0}}}
+      ]
+    },
+    "date_slot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "value", "basis"],
+      "properties": {
+        "status": {"enum": ["filled", "not_stated", "unreviewed"]},
+        "value": {"type": ["string", "null"]},
+        "basis": {"enum": ["explicit", "relative_to_published_at", null]}
+      },
+      "oneOf": [
+        {"properties": {"status": {"const": "filled"},
+                        "value": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+                        "basis": {"enum": ["explicit", "relative_to_published_at"]}}},
+        {"properties": {"status": {"enum": ["not_stated", "unreviewed"]}, "value": {"type": "null"},
+                        "basis": {"type": "null"}}}
+      ]
+    },
+    "list_of": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "items"],
+      "properties": {
+        "status": {"enum": ["filled", "not_stated", "unreviewed"]},
+        "items": {"type": "array"}
+      },
+      "oneOf": [
+        {"properties": {"status": {"const": "filled"}, "items": {"minItems": 1}}},
+        {"properties": {"status": {"enum": ["not_stated", "unreviewed"]}, "items": {"maxItems": 0}}}
+      ]
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false,
+      "required": ["metric", "value", "period"],
+      "properties": {"metric": {"$ref": "#/$defs/slot"}, "value": {"$ref": "#/$defs/slot"},
+                     "period": {"$ref": "#/$defs/slot"}}
+    },
+    "party": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "role"],
+      "properties": {
+        "name": {"$ref": "#/$defs/slot"},
+        "role": {"enum": ["actor", "counterparty", "affected", "other", null, "unreviewed"]}
+      }
+    },
+    "earnings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["company", "reporting_period", "metrics"],
+      "properties": {
+        "company": {"$ref": "#/$defs/slot"},
+        "reporting_period": {"$ref": "#/$defs/slot"},
+        "metrics": {"allOf": [{"$ref": "#/$defs/list_of"},
+                              {"properties": {"items": {"items": {"$ref": "#/$defs/metric"}}}}]}
+      }
+    },
+    "business_deal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["parties", "deal_object", "deal_value", "time_expression", "event_date"],
+      "properties": {
+        "parties": {"allOf": [{"$ref": "#/$defs/list_of"},
+                              {"properties": {"items": {"items": {"$ref": "#/$defs/party"}}}}]},
+        "deal_object": {"$ref": "#/$defs/slot"},
+        "deal_value": {"$ref": "#/$defs/slot"},
+        "time_expression": {"$ref": "#/$defs/slot"},
+        "event_date": {"$ref": "#/$defs/date_slot"}
+      }
+    }
+  }
+}

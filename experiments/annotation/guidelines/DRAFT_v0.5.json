@@ -1,0 +1,23 @@
+{
+  "guideline_version": "v0.5-draft.2",
+  "status": "DRAFT — Pending Human Pilot",
+  "status_code": "DRAFT_NOT_FROZEN",
+  "recorded_at": "2027-01-01",
+  "path": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.5_vi.md",
+  "sha256": "1918ddd250ca04f451a13a94854d84b7928e2e4700c65695d6694055554c68a3",
+  "language": "vi",
+  "supersedes": {
+    "version": "v0.5 (initial, labelled v0.5-pilot)",
+    "path": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.5-initial_vi.md",
+    "sha256": "88e75831645912178fef1c15d598387412bc970740104b110fe997f151855312",
+    "source": "Provided by the project owner (2027-01-01); stored verbatim."
+  },
+  "changes": "Owner decisions of 2027-01-01: arguments for every earnings/business_deal event on the same 150 Main and 15 Pilot articles; document-level event-conditioned argument extraction (evidence-only withdrawn); Event Evidence vs Argument Evidence; span grounding; field review states; event_uid linking; Experiment B Part II. NER and core rules unchanged.",
+  "changelog": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.5_CHANGELOG_vi.md",
+  "intended_use": "Independent human annotation round V2 (two annotators, NER + core events + arguments): 15-article pilot, then the 150-article main sample.",
+  "freeze_condition": "Both annotators finish the pilot, disagreements are reviewed, the owner decides the open items of section 12 and approves; then a FREEZE_v0.5 record is written.",
+  "core_schema": "experiments/annotation/schemas/article_annotation_v0.4.schema.json (unchanged)",
+  "argument_schema_draft": "experiments/annotation/human_annotation/schemas/argument_annotation_v0.5-draft.schema.json",
+  "effective_for_v1_labels": "v0.4-rev1+add1 (EFFECTIVE_v0.4-rev1+add1.json); unchanged",
+  "review_notes": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.5_REVIEW_NOTES_vi.md"
+}

@@ -1,0 +1,54 @@
+{
+  "inputs": {
+    "annotations_v1": {
+      "path": "data/phase3/annotations/v0.4-cumulative-1150/annotations.jsonl",
+      "sha256": "d5000038e546995f6700395f84d24e59daedef8d6576c0b0b9145cb1bc16eff8"
+    },
+    "articles": {
+      "path": "data/phase3/dataset/articles.jsonl",
+      "sha256": "03963d46b7372684fea52c6ec0e569a9dbb505d42a9ff67283b5deb793993b4b"
+    },
+    "dataset_manifest": {
+      "path": "data/phase3/dataset/manifest.json",
+      "sha256": "05602c04fd69aa8f03967658883657792f6097b009c6ba3f68dd958b467b24e8"
+    },
+    "group_mapping": {
+      "path": "data/phase3/splits/v1/article_group_mapping.jsonl",
+      "sha256": "fbf683bedad9d45211872ee9bac192e3098efabd4bfe93726dfc29c5a44cccc2"
+    },
+    "guideline": {
+      "path": "experiments/annotation/guidelines/ANNOTATION_GUIDELINES_v0.5_vi.md",
+      "sha256": "88e75831645912178fef1c15d598387412bc970740104b110fe997f151855312"
+    },
+    "leakage_decisions": {
+      "path": "data/phase3/splits/v1/leakage_review_decisions.jsonl",
+      "sha256": "2058ed80819de23f97011b3d77217bacdde53d93843fa53caf0680a4add33efc"
+    },
+    "leakage_groups": {
+      "path": "data/phase3/splits/v1/leakage_groups.jsonl",
+      "sha256": "34f54ea4fe655be3fcaee8dab31663507b72b8bdba6c36c38954ef4974f62906"
+    },
+    "split_manifest": {
+      "path": "data/phase3/splits/v1/split_manifest.json",
+      "sha256": "5c1ff8af0f1bc323912de904b41f68bdd12b9b3a09603630ef0a5d772a59c764"
+    }
+  },
+  "length_tertile_edges_chars": [
+    3021,
+    4736
+  ],
+  "main_uses_labels": false,
+  "per_source": 30,
+  "pilot_kinds": [
+    "zero_event",
+    "earnings",
+    "business_deal",
+    "multi_event",
+    "empty_participant"
+  ],
+  "pilot_per_source": 3,
+  "pilot_uses_v1_labels_for_slot_selection_only": true,
+  "sampler_version": "v2-sampling-1",
+  "seed": 42,
+  "unit": "Phase 3.17 leakage group (whole groups only)"
+}

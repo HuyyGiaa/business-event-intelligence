@@ -1,0 +1,139 @@
+{
+  "articles": [
+    {
+      "article_id": "9179bcd92d727f09fa11cdd5f5ec67739a246bbcba625aeccb8a58aa53ea7398",
+      "clean_content_chars": 6502,
+      "group_id": "g-9179bcd92d72",
+      "length_bin": "long",
+      "published_month": "2026-10",
+      "source": "baodautu",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "c10d8ead2b6e7db208c3bc9abfcf1cae9450e9be1a6eb4fd7b029cb45fa3fce1",
+      "clean_content_chars": 2543,
+      "group_id": "g-c10d8ead2b6e",
+      "length_bin": "short",
+      "published_month": "2026-10",
+      "source": "baodautu",
+      "v1_split": "test"
+    },
+    {
+      "article_id": "a7257f9cd4dd1304245f46cdfc2fa810cae2059953a40db07cc2e39ff440d891",
+      "clean_content_chars": 3055,
+      "group_id": "g-a7257f9cd4dd",
+      "length_bin": "medium",
+      "published_month": "2026-10",
+      "source": "baodautu",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "e4b6765441477e4f4c754c4899d2a9346115e39118aa313aeb922ae6acf08430",
+      "clean_content_chars": 3322,
+      "group_id": "g-e4b676544147",
+      "length_bin": "medium",
+      "published_month": "2026-12",
+      "source": "cafef",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "aa25ffacd1bad907e9c889897a28be9a88e6c9cd8cb37c4d3bb6baa67e7e6057",
+      "clean_content_chars": 1716,
+      "group_id": "g-aa25ffacd1ba",
+      "length_bin": "short",
+      "published_month": "2026-10",
+      "source": "cafef",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "67e3480d8314954622dbc6aeb51c31739a8a255f0a60cc9b9d2dd6ec9fb7a011",
+      "clean_content_chars": 5980,
+      "group_id": "g-67e3480d8314",
+      "length_bin": "long",
+      "published_month": "2026-10",
+      "source": "cafef",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "5297ba25590051128bf0325586505fa6f87307dba6cd29c4886e7e32f669348e",
+      "clean_content_chars": 6513,
+      "group_id": "g-5297ba255900",
+      "length_bin": "long",
+      "published_month": "2026-12",
+      "source": "thoibaonganhang",
+      "v1_split": "test"
+    },
+    {
+      "article_id": "4595c998a945e24a0bc30fb6f0d6034aefc66b9057e919c52df36fe8614fc380",
+      "clean_content_chars": 4679,
+      "group_id": "g-4595c998a945",
+      "length_bin": "medium",
+      "published_month": "2026-12",
+      "source": "thoibaonganhang",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "455e0fdcd70d19a104267a3688a68ce06170ab5134c4e356195831af9bae26df",
+      "clean_content_chars": 2260,
+      "group_id": "g-455e0fdcd70d",
+      "length_bin": "short",
+      "published_month": "2026-12",
+      "source": "thoibaonganhang",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "3e9700a9791b8f3b883b257acd5ba4d741807e874584ad6112f6953602bf3dca",
+      "clean_content_chars": 3083,
+      "group_id": "g-3e9700a9791b",
+      "length_bin": "medium",
+      "published_month": "2026-12",
+      "source": "tuoitre",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "18d827bdf86c5fed3e84c2a59ce00cc1a6cd110692430ddd5e5550098dd287c6",
+      "clean_content_chars": 2862,
+      "group_id": "g-18d827bdf86c",
+      "length_bin": "short",
+      "published_month": "2026-12",
+      "source": "tuoitre",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "7f811f8fa9bcdc25d417df15dd8a183b84e03ffa50834f233c6d87aa119e2137",
+      "clean_content_chars": 6008,
+      "group_id": "g-7f811f8fa9bc",
+      "length_bin": "long",
+      "published_month": "2026-10",
+      "source": "tuoitre",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "3789d16512625f7e3a0115d38ca54748b390faaf444b12d2455bd657aab4130f",
+      "clean_content_chars": 3925,
+      "group_id": "g-3789d1651262",
+      "length_bin": "medium",
+      "published_month": "2026-12",
+      "source": "vnexpress",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "a00a62e454f1bb10d7438f9d7a8c1f11184d48f11d53f56ed57112453e0ccc99",
+      "clean_content_chars": 2360,
+      "group_id": "g-a00a62e454f1",
+      "length_bin": "short",
+      "published_month": "2026-12",
+      "source": "vnexpress",
+      "v1_split": "train"
+    },
+    {
+      "article_id": "6c8ce8783444edca9af1e0ada38871503ecbc6f883b8c2e20b03f51885f70b29",
+      "clean_content_chars": 3842,
+      "group_id": "g-6c8ce8783444",
+      "length_bin": "medium",
+      "published_month": "2026-12",
+      "source": "vnexpress",
+      "v1_split": "dev"
+    }
+  ]
+}

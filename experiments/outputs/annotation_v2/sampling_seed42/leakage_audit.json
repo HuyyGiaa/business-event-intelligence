@@ -1,0 +1,67 @@
+{
+  "cross_source_groups": 40,
+  "cross_source_linking_pairs": 64,
+  "cross_source_linking_pairs_in_same_group": 64,
+  "duplicate_article_ids": 0,
+  "duplicate_content_hash_groups": 1,
+  "duplicate_normalised_title_groups": [
+    {
+      "article_ids": [
+        "05fad7d9e4fec05386af3217b5207ff189dc418933a939451816562976a68bd7",
+        "3d1c0ea94affd44432ff9ff30c852bf89f2f1be3ff4cba85bae88726b38f143d"
+      ],
+      "same_v1_group": true
+    },
+    {
+      "article_ids": [
+        "3ee5f2299c17e4a3b8830960e026ba354d4cd9a6155971cc0636fac34eb073e0",
+        "9e8f907c0d8a2b4f0632fc5fe9a9a8d646d351f3e0317e7e510ef86d4696a81b"
+      ],
+      "same_v1_group": true
+    },
+    {
+      "article_ids": [
+        "62ae5b877fdd9a2a71d0c4d9b222b711ada0f71783d73207eb1af43803ca312a",
+        "9cdff060958cdd22122257c4b16d3821b20be8e61492532fab7fcea21c508549"
+      ],
+      "same_v1_group": true
+    }
+  ],
+  "largest_group_size": 9,
+  "linking_pairs": 116,
+  "linking_pairs_split_across_v1_groups": [],
+  "note": "Groups are connected components of reviewed exact/near-duplicate and same_event pairs (Phase 3.17). A multi-event article joins two groups only through such a pair, so components already merge them. Only TF-IDF candidate pairs were reviewed; unreviewed pairs cannot be judged here.",
+  "related_distinct_pairs_crossing_sample_boundary": 76,
+  "uncertain_pairs": [
+    {
+      "a_selected": false,
+      "b_selected": false,
+      "pair_id": "8b09e52345b6__c86bce0fb309",
+      "same_v1_group": false
+    },
+    {
+      "a_selected": false,
+      "b_selected": false,
+      "pair_id": "20863942f658__906bf38e0991",
+      "same_v1_group": false
+    },
+    {
+      "a_selected": false,
+      "b_selected": false,
+      "pair_id": "3ee5f2299c17__764fbafc819b",
+      "same_v1_group": false
+    },
+    {
+      "a_selected": false,
+      "b_selected": false,
+      "pair_id": "764fbafc819b__9e8f907c0d8a",
+      "same_v1_group": false
+    },
+    {
+      "a_selected": false,
+      "b_selected": false,
+      "pair_id": "906bf38e0991__d17e11b9a702",
+      "same_v1_group": false
+    }
+  ]
+}

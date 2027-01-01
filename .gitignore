@@ -135,3 +135,12 @@ experiments/outputs/**/*raw_outputs*.jsonl
 *~
 .tmp/
 scratch/
+
+# Human Annotation V2: annotator workspaces, exports, backups and hand-over packages (never commit)
+LOCAL_ANNOTATOR.json
+**/annotations/annotator_*/
+**/annotations/*/pilot/
+**/annotations/*/main/
+SE363_Human_Annotation_*.zip
+SE363_Human_Annotation_*.zip.sha256
+experiments/annotation/human_annotation/**/.venv/

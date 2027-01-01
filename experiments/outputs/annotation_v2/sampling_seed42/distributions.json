@@ -1,0 +1,102 @@
+{
+  "corpus": {
+    "articles": 1150,
+    "by_length_bin": {
+      "long": 384,
+      "medium": 384,
+      "short": 382
+    },
+    "by_month": {
+      "2026-04": 1,
+      "2026-05": 1,
+      "2026-06": 1,
+      "2026-07": 5,
+      "2026-08": 3,
+      "2026-09": 4,
+      "2026-10": 371,
+      "2026-11": 61,
+      "2026-12": 703
+    },
+    "by_source": {
+      "baodautu": 230,
+      "cafef": 230,
+      "thoibaonganhang": 230,
+      "tuoitre": 230,
+      "vnexpress": 230
+    },
+    "by_v1_split": {
+      "dev": 115,
+      "test": 115,
+      "train": 920
+    },
+    "clean_content_chars": {
+      "max": 20397,
+      "median": 3795,
+      "min": 608
+    },
+    "multi_article_groups": 60
+  },
+  "main": {
+    "articles": 150,
+    "by_length_bin": {
+      "long": 50,
+      "medium": 50,
+      "short": 50
+    },
+    "by_month": {
+      "2026-04": 1,
+      "2026-09": 2,
+      "2026-10": 50,
+      "2026-11": 13,
+      "2026-12": 84
+    },
+    "by_source": {
+      "baodautu": 30,
+      "cafef": 30,
+      "thoibaonganhang": 30,
+      "tuoitre": 30,
+      "vnexpress": 30
+    },
+    "by_v1_split": {
+      "dev": 13,
+      "test": 16,
+      "train": 121
+    },
+    "clean_content_chars": {
+      "max": 10509,
+      "median": 3768,
+      "min": 608
+    },
+    "multi_article_groups": 8
+  },
+  "pilot": {
+    "articles": 15,
+    "by_length_bin": {
+      "long": 4,
+      "medium": 6,
+      "short": 5
+    },
+    "by_month": {
+      "2026-10": 6,
+      "2026-12": 9
+    },
+    "by_source": {
+      "baodautu": 3,
+      "cafef": 3,
+      "thoibaonganhang": 3,
+      "tuoitre": 3,
+      "vnexpress": 3
+    },
+    "by_v1_split": {
+      "dev": 1,
+      "test": 2,
+      "train": 12
+    },
+    "clean_content_chars": {
+      "max": 6513,
+      "median": 3322,
+      "min": 1716
+    },
+    "multi_article_groups": 0
+  }
+}
